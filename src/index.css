@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+
+/* Light and dark mode follow the system setting (Tailwind's default `dark:` variant). */
+
+/* iPad in landscape and desktop: room for the prize ladder next to the game */
+@custom-variant wide (@media (min-width: 1024px) and (orientation: landscape));
+
+@theme {
+  /* the one accent colour of the clean UI (indigo) */
+  --color-accent-50: oklch(96.2% 0.018 272.314);
+  --color-accent-100: oklch(93% 0.034 272.788);
+  --color-accent-200: oklch(87% 0.065 274.039);
+  --color-accent-300: oklch(78.5% 0.115 274.713);
+  --color-accent-400: oklch(67.3% 0.182 276.935);
+  --color-accent-500: oklch(58.5% 0.233 277.117);
+  --color-accent-600: oklch(51.1% 0.262 276.966);
+  --color-accent-700: oklch(45.7% 0.24 277.023);
+  --color-accent-800: oklch(39.8% 0.195 277.366);
+  --color-accent-900: oklch(35.9% 0.144 278.697);
+  --color-accent-950: oklch(25.7% 0.09 281.288);
+
+  /* show look of the Millionär mode */
+  --color-show-night: #050816;
+  --color-show-navy: #0b1336;
+  --color-show-blue: #16245e;
+  --color-show-line: #7f93cf;
+  --color-show-gold: #f6b73c;
+  --color-show-locked: #f08a12;
+  --color-show-right: #1f9d55;
+  --color-show-wrong: #d83a3a;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-lock-pulse: lock-pulse 0.75s ease-in-out infinite alternate;
+  --animate-blink: blink 0.45s ease-in-out 4;
+  --animate-pop: pop 0.4s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes lock-pulse {
+    from {
+      filter: brightness(1);
+    }
+    to {
+      filter: brightness(1.18);
+    }
+  }
+  @keyframes blink {
+    50% {
+      filter: brightness(1.6);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.96);
+      opacity: 0;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition select-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+}
+
+/* elongated hexagon ("Raute") used for the question and the answers */
+@utility hex {
+  --hex-tip: 1.1rem;
+  clip-path: polygon(
+    var(--hex-tip) 0,
+    calc(100% - var(--hex-tip)) 0,
+    100% 50%,
+    calc(100% - var(--hex-tip)) 100%,
+    var(--hex-tip) 100%,
+    0 50%
+  );
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    overscroll-behavior-y: none;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-500;
+  }
+}
+
+@layer components {
+  /* padding that respects the iPhone/iPad safe areas (notch, home indicator) */
+  .safe-page {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+  }
+
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition select-none;
+  }
+
+  .link-back {
+    @apply -ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-accent-700 hover:bg-accent-50 dark:text-accent-300 dark:hover:bg-slate-800;
+  }
+
+  /* ---------- Millionär show look ---------- */
+
+  .show-bg {
+    background:
+      radial-gradient(120% 70% at 50% -10%, #23358f 0%, transparent 60%),
+      radial-gradient(80% 60% at 50% 120%, #1a1f5c 0%, transparent 70%), var(--color-show-night);
+    color: #eef2ff;
+  }
+
+  .hex-frame {
+    @apply hex p-[2px];
+    background: var(--hex-border, var(--color-show-line));
+  }
+  .hex-fill {
+    @apply hex;
+    --hex-tip: calc(1.1rem - 1px);
+    background: var(--hex-bg, linear-gradient(180deg, #17246a 0%, var(--color-show-navy) 55%, #091030 100%));
+  }
+
+  .answer[data-state='selected'] {
+    --hex-border: #ffffff;
+    --hex-bg: linear-gradient(180deg, #2b44b8 0%, #1b2c86 100%);
+  }
+  .answer[data-state='locked'] {
+    --hex-border: #ffd08a;
+    --hex-bg: linear-gradient(180deg, #ffa53a 0%, var(--color-show-locked) 100%);
+    color: #1b0f00;
+  }
+  .answer[data-state='right'] {
+    --hex-border: #a6f0c4;
+    --hex-bg: linear-gradient(180deg, #2fbf6d 0%, var(--color-show-right) 100%);
+    color: #ffffff;
+  }
+  .answer[data-state='wrong'] {
+    --hex-border: #ffb4b4;
+    --hex-bg: linear-gradient(180deg, #ee5a5a 0%, var(--color-show-wrong) 100%);
+    color: #ffffff;
+  }
+  .answer[data-state='removed'] {
+    --hex-border: #33406f;
+    --hex-bg: #070c24;
+    color: transparent;
+  }
+  .answer[data-state='dimmed'] {
+    opacity: 0.55;
+  }
+
+  .show-panel {
+    @apply rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm;
+  }
+
+  .joker {
+    @apply relative inline-flex h-12 min-w-16 items-center justify-center gap-1 rounded-full border-2 border-show-line/80 bg-show-navy px-3 text-sm font-bold text-white transition select-none;
+  }
+  .joker:not(:disabled):hover {
+    @apply border-white bg-show-blue;
+  }
+  .joker:disabled {
+    @apply cursor-not-allowed;
+  }
+  .joker[data-used='true'] {
+    @apply opacity-45;
+  }
+  .joker[data-unavailable='true'] {
+    @apply opacity-35 saturate-0;
+  }
+}
+
+/* KaTeX: display formulas may be wider than an iPhone screen */
+.math-display {
+  display: block;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.katex {
+  font-size: 1.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

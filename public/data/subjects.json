@@ -1,0 +1,9 @@
+[
+  { "id": "demo", "name": "Demo-Fach", "examThisTerm": false, "examDate": null },
+  { "id": "chemie", "name": "Chemie", "examThisTerm": true, "examDate": null },
+  { "id": "werkstofftechnik", "name": "Werkstofftechnik", "examThisTerm": true, "examDate": null },
+  { "id": "konstruktion", "name": "DG/Konstruktion I", "examThisTerm": true, "examDate": null },
+  { "id": "statik", "name": "Statik", "examThisTerm": true, "examDate": null },
+  { "id": "bwl", "name": "BWL im Ingenieurwesen", "examThisTerm": true, "examDate": null },
+  { "id": "mathe", "name": "Ingenieurmathematik", "examThisTerm": false, "examDate": null }
+]

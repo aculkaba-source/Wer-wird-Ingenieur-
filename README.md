@@ -1,1 +1,301 @@
-# Wer-wird-Ingenieur-
+# Wer wird Ingenieur?
+
+Persönliche Lern-App im Stil einer Quiz-Show für das Maschinenbaustudium (Hochschule Landshut).
+Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch auf iPhone und PC.
+
+**Stand: Phase 1** – Grundgerüst und Millionär-Modus. Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
+
+| Phase | Inhalt | Status |
+| --- | --- | --- |
+| 1 | Grundgerüst, Fragenformat, Fragen-Check, Millionär-Modus, lokaler Speicher | ✅ |
+| 2 | Karteikasten (Leitner) und Lernmodus | offen |
+| 3 | Login per E-Mail-Code und Sync zwischen Geräten | offen |
+| 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | offen |
+| 5 | Installierbare Web-App (offline), Animationen, Sounds | offen |
+
+---
+
+## Inhalt
+
+1. [Was die App kann (Phase 1)](#was-die-app-kann-phase-1)
+2. [Auf dem eigenen PC starten](#auf-dem-eigenen-pc-starten)
+3. [Befehle](#befehle)
+4. [Fragen hinzufügen](#fragen-hinzufügen)
+5. [Online stellen mit Vercel](#online-stellen-mit-vercel)
+6. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
+7. [Projektstruktur](#projektstruktur)
+
+---
+
+## Was die App kann (Phase 1)
+
+- **Startseite** mit allen Fächern, dem Kontostand und den letzten Runden.
+- **Fachseite** mit Kapitelfilter (mehrere Kapitel wählbar) und Modusauswahl.
+- **Millionär-Modus**
+  - 15 Fragen mit steigender Schwierigkeit (Stufe 1–3: Schwierigkeit 1, … Stufe 13–15: Schwierigkeit 5).
+    Fehlt ein Schwierigkeitsgrad, nimmt die App den nächstgelegenen. Fragen, die du länger nicht hattest, kommen bevorzugt.
+  - Gewinnleiter von 50 € bis 1.000.000 € mit Sicherheitsstufen bei 500 € und 16.000 €.
+  - Joker (je einmal pro Spiel): **50:50**, **Publikum** (Balkendiagramm bzw. Schätzbereich bei Rechenaufgaben), **Telefon** (zeigt den Tipp).
+    50:50 ist bei Rechenaufgaben ausgegraut und bleibt für später erhalten.
+  - Antwort antippen → **„Antwort einloggen“** → Feld wird orange → nach 1,5 s grün oder rot, dazu die Erklärung.
+  - Aussteigen ist jederzeit möglich, der aktuelle Gewinn bleibt.
+  - Hat die Auswahl weniger als 15 Fragen (z. B. nur ein Kapitel), wird das Spiel entsprechend kürzer.
+  - Am Ende eine Auswertung mit der falsch beantworteten Frage, der Frage beim Aussteigen und allen Fragen der Runde.
+- **Rechenaufgaben**: Komma und Punkt werden akzeptiert, die Einheit steht neben dem Feld, auf iPad/iPhone erscheint die
+  Zifferntastatur. Die **±-Taste** wechselt das Vorzeichen (die iPhone-Zifferntastatur hat kein Minus).
+- **Formeln** in Fragen, Antworten, Tipps und Erklärungen (KaTeX), auch chemische Formeln mit `\ce{…}`.
+- **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
+- **Hell- und Dunkelmodus** folgen der Systemeinstellung; die Show-Optik gibt es nur im Millionär-Modus.
+- Am PC: Tasten **A–D** (oder 1–4) wählen eine Antwort, **Enter** loggt ein.
+
+Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetypen, alle Schwierigkeitsgrade).
+
+---
+
+## Auf dem eigenen PC starten
+
+Das brauchst du nur, wenn du die App lokal ausprobieren oder Fragen vor dem Hochladen prüfen willst.
+Zum Benutzen reicht die Vercel-Adresse (siehe unten).
+
+1. **Node.js installieren** (Version 22 oder neuer): <https://nodejs.org> → „LTS“ herunterladen und installieren.
+2. **Repository herunterladen** – entweder mit Git:
+   ```bash
+   git clone https://github.com/aculkaba-source/Wer-wird-Ingenieur-.git
+   cd Wer-wird-Ingenieur-
+   ```
+   oder auf GitHub über **Code → Download ZIP** und den Ordner entpacken.
+3. Im Projektordner ein Terminal öffnen und die Abhängigkeiten installieren (nur einmal nötig):
+   ```bash
+   npm install
+   ```
+4. App starten:
+   ```bash
+   npm run dev
+   ```
+   Dann im Browser <http://localhost:5173> öffnen.
+
+**Auf dem iPad im selben WLAN testen:** `npm run dev -- --host` starten. Im Terminal steht dann eine Adresse wie
+`http://192.168.178.23:5173` – diese auf dem iPad in Safari öffnen.
+
+---
+
+## Befehle
+
+| Befehl | Was er macht |
+| --- | --- |
+| `npm run dev` | Startet die App lokal mit automatischem Neuladen bei Änderungen. |
+| `npm run build` | Prüft den Code (TypeScript) und baut die fertige App in den Ordner `dist/`. |
+| `npm run preview` | Startet die gebaute App aus `dist/` (so wie sie online läuft). |
+| `npm test` | Führt die automatischen Tests der Kernlogik aus. |
+| `npm run validate-questions` | Prüft alle Fragendateien und erklärt gefundene Fehler. |
+| `npm run lint` | Sucht nach typischen Programmierfehlern. |
+| `npm run format` | Formatiert den Code einheitlich. |
+
+---
+
+## Fragen hinzufügen
+
+### Wo die Dateien liegen
+
+```
+public/data/subjects.json                 ← Liste der Fächer
+public/data/questions/<fach-id>.json      ← Fragen eines Fachs, z. B. statik.json
+public/data/images/<fach-id>/<datei>      ← Bilder, z. B. images/statik/balken1.png
+```
+
+Für alle sechs Fächer liegen schon leere Dateien bereit (`"questions": []`). Du ersetzt sie einfach durch deine Fragen.
+
+### Aufbau einer Fragendatei
+
+```json
+{
+  "subject": "statik",
+  "version": 1,
+  "questions": [
+    {
+      "id": "statik-001",
+      "type": "mc",
+      "chapter": "Lagerreaktionen",
+      "difficulty": 1,
+      "question": "Wie viele Lagerreaktionen überträgt ein Festlager in der Ebene?",
+      "answers": ["1", "2", "3", "0"],
+      "correct": 1,
+      "hint": "Überlege, welche Verschiebungen und Verdrehungen das Lager verhindert.",
+      "explanation": "Ein Festlager verhindert Verschiebungen in x- und y-Richtung, lässt aber Verdrehung zu: 2 Lagerreaktionen.",
+      "image": null,
+      "source": "Skript Kap. 2"
+    },
+    {
+      "id": "statik-002",
+      "type": "numeric",
+      "chapter": "Lagerreaktionen",
+      "difficulty": 2,
+      "question": "Ein Einfeldträger ($l = 4\\,\\text{m}$) trägt in Feldmitte die Einzelkraft $F = 10\\,\\text{kN}$. Wie groß ist die Auflagerkraft $A$?",
+      "solution": 5,
+      "unit": "kN",
+      "tolerance": 0.01,
+      "hint": "Symmetrie!",
+      "explanation": "Wegen der Symmetrie gilt $A = B = F/2 = 5\\,\\text{kN}$.",
+      "image": null,
+      "source": "Übung 1, Aufgabe 3"
+    }
+  ]
+}
+```
+
+| Feld | Pflicht? | Bedeutung |
+| --- | --- | --- |
+| `id` | ja | Eindeutig und **für immer gleich**: `<fach-id>-<Nummer>`, z. B. `statik-001`. Der Lernstand hängt an der ID – eine ID nie ändern oder für eine andere Frage wiederverwenden. Neue Fragen bekommen einfach die nächste freie Nummer. |
+| `type` | ja | `"mc"` (Multiple Choice) oder `"numeric"` (Rechenaufgabe). |
+| `chapter` | ja | Kapitelname, wird für den Kapitelfilter verwendet. Immer gleich schreiben! |
+| `difficulty` | ja | 1 (leicht) bis 5 (schwer). |
+| `question` | ja | Fragetext. |
+| `answers` | bei `mc` | Genau 4 unterschiedliche Antworten. Die App mischt sie bei jeder Anzeige. |
+| `correct` | bei `mc` | Position der richtigen Antwort: **0** = erste, 1 = zweite, 2 = dritte, 3 = vierte. |
+| `solution` | bei `numeric` | Die Lösung als Zahl, **mit Punkt** und ohne Einheit, z. B. `26.57`. |
+| `unit` | nein | Einheit neben dem Eingabefeld, z. B. `"kN"` oder `"$\\text{mm}^2$"`. |
+| `tolerance` | nein | Erlaubte relative Abweichung, Standard `0.01` (±1 %). Ist die Lösung 0, gilt ±0,001. |
+| `hint` | ja | Tipp für den Telefonjoker. Er sollte helfen, aber die Lösung nicht verraten. |
+| `explanation` | ja | Erklärung, die nach der Antwort erscheint. |
+| `image` | nein | Bildpfad relativ zu `public/data/images/`, z. B. `"statik/balken1.png"`, sonst `null`. |
+| `source` | nein | Fundstelle, z. B. `"Skript Kap. 2"` – wird klein unter der Erklärung angezeigt. |
+
+### Formeln
+
+- `$…$` für Formeln im Text, `$$…$$` für abgesetzte Formeln in einer eigenen Zeile.
+- In JSON muss jeder Backslash **doppelt** geschrieben werden: `$\\frac{F}{2}$` statt `$\frac{F}{2}$`.
+- Chemische Formeln: `$\\ce{H2SO4 -> 2H+ + SO4^2-}$`.
+- Ein echtes Dollarzeichen schreibst du als `\\$`.
+- Dezimalkomma in Formeln: `$0{,}5$` (die geschweiften Klammern verhindern eine Lücke nach dem Komma).
+
+### Bilder
+
+Bild (PNG, JPG oder SVG) nach `public/data/images/<fach-id>/` legen und in der Frage z. B.
+`"image": "statik/balken1.png"` eintragen. Skizzen mit weißem Hintergrund sehen auch im Dunkelmodus gut aus.
+
+### Fragen prüfen
+
+- **Am PC:** `npm run validate-questions` prüft alle Dateien (Aufbau, doppelte IDs, Bildpfade, Formeln, Verteilung der
+  Schwierigkeitsgrade) und erklärt jeden Fehler mit Fragenummer.
+- **In der App:** Seite **Fragen-Check** (Link unten auf der Startseite). Fehlerhafte Fragen werden im Spiel übersprungen
+  und dort aufgelistet. Die App stürzt also nicht ab, wenn eine Frage kaputt ist.
+
+Für ein volles Millionär-Spiel braucht ein Fach mindestens 15 Fragen, ideal sind mindestens 3 pro Schwierigkeitsgrad.
+
+### Ein neues Fach anlegen
+
+1. In `public/data/subjects.json` einen Eintrag ergänzen:
+   ```json
+   { "id": "thermodynamik", "name": "Thermodynamik", "examThisTerm": false, "examDate": null }
+   ```
+   `id`: nur Kleinbuchstaben, Ziffern und Bindestriche. `examDate` ist optional, z. B. `"2027-02-10"`.
+2. Die Datei `public/data/questions/thermodynamik.json` anlegen (Aufbau wie oben, `"subject": "thermodynamik"`).
+
+Mehr ist nicht nötig – der Code muss nicht geändert werden.
+**Demo-Fach entfernen:** den Eintrag `demo` aus `subjects.json` löschen.
+
+### Vorlage für den Claude-Chat
+
+Diesen Text kannst du zusammen mit deinen Unterlagen (Skript, Übungsblätter) in den Claude-Chat geben:
+
+````text
+Erstelle aus den angehängten Unterlagen Prüfungsfragen für meine Lern-App als JSON-Datei.
+
+Fach-ID: statik            (für die Datei public/data/questions/statik.json)
+Erste freie ID: statik-001  (danach fortlaufend: statik-002, statik-003, …)
+
+Format:
+{
+  "subject": "statik",
+  "version": 1,
+  "questions": [ … ]
+}
+
+Jede Frage hat diese Felder:
+- "id": "<fach-id>-<dreistellige Nummer>", fortlaufend
+- "type": "mc" (Multiple Choice) oder "numeric" (Rechenaufgabe)
+- "chapter": Kapitelname aus dem Skript, immer gleich geschrieben
+- "difficulty": 1 (leicht) bis 5 (schwer), gut verteilt, mindestens 3 Fragen je Stufe
+- "question": Fragetext
+- bei "mc": "answers" (genau 4 verschiedene, plausible Antworten) und "correct" (Index 0–3 der richtigen)
+- bei "numeric": "solution" (Zahl mit Punkt, ohne Einheit), "unit" (z. B. "kN"), optional "tolerance" (Standard 0.01 = ±1 %)
+- "hint": Tipp, der hilft, aber die Lösung nicht verrät
+- "explanation": Erklärung bzw. Rechenweg
+- "image": null
+- "source": Fundstelle, z. B. "Skript Kap. 3.2" oder "Übung 4, Aufgabe 2"
+
+Formeln mit KaTeX: $…$ im Text, $$…$$ abgesetzt. In JSON jeden Backslash doppelt schreiben (\\frac, \\text, \\,).
+Dezimalkomma in Formeln als {,} schreiben, z. B. $0{,}5$. Chemische Formeln mit \\ce{…}.
+Ungefähr die Hälfte Rechenaufgaben, wo der Stoff das hergibt. Gib nur das JSON aus.
+````
+
+Danach die Datei ins Repo legen (auf GitHub: Ordner `public/data/questions` öffnen → **Add file → Upload files**),
+und im Fragen-Check bzw. mit `npm run validate-questions` prüfen.
+
+---
+
+## Online stellen mit Vercel
+
+Vercel baut die App automatisch aus dem GitHub-Repository und stellt sie unter einer festen Adresse bereit – kostenlos
+(Hobby-Plan). Jede Änderung auf `main` wird automatisch veröffentlicht. Für jeden anderen Branch und jeden Pull Request
+gibt es eine eigene **Vorschau-Adresse**, damit du Änderungen vor dem Übernehmen auf dem iPad testen kannst.
+
+### Einmalig einrichten (ca. 5 Minuten, am besten am PC)
+
+1. Öffne <https://vercel.com/signup> und wähle **Hobby** und dann **Continue with GitHub**. Melde dich mit deinem
+   GitHub-Konto an und erlaube Vercel den Zugriff.
+2. Klicke im Vercel-Dashboard auf **Add New… → Project**.
+3. Unter **Import Git Repository** erscheint `Wer-wird-Ingenieur-`. Falls nicht: **Adjust GitHub App Permissions**
+   anklicken und dem Repository den Zugriff erlauben.
+4. Bei `Wer-wird-Ingenieur-` auf **Import** klicken.
+5. Die Einstellungen erkennt Vercel selbst – bitte nur kontrollieren:
+   - **Framework Preset:** Vite
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Environment Variables:** für Phase 1 keine nötig.
+6. Auf **Deploy** klicken und ca. eine Minute warten. Danach zeigt Vercel die Adresse an,
+   z. B. `https://wer-wird-ingenieur.vercel.app`.
+7. Die Adresse auf dem iPad in Safari öffnen. Tipp: Über **Teilen → Zum Home-Bildschirm** bekommst du schon jetzt ein
+   Symbol. Als richtige, offline-fähige App mit eigenem Icon lässt sie sich ab Phase 5 installieren.
+
+### Vorschau eines Pull Requests auf dem iPad öffnen
+
+Sobald Vercel verbunden ist, schreibt es in jeden Pull Request auf GitHub einen Kommentar mit einem **Preview**-Link.
+Diesen Link auf dem iPad öffnen. Wenn alles passt, den Pull Request auf GitHub mit **Merge pull request** übernehmen –
+dann wird die Hauptadresse automatisch aktualisiert.
+
+---
+
+## Wo der Lernstand gespeichert wird
+
+Bis Phase 3 liegt alles **nur im Browser des jeweiligen Geräts** (IndexedDB): Kontostand, Spielergebnisse und wann du
+welche Frage zuletzt beantwortet hast. iPad und PC haben also noch getrennte Stände; der Sync folgt in Phase 3.
+
+Gut zu wissen: Safari kann gespeicherte Website-Daten löschen, wenn du die Seite etwa eine Woche lang nicht öffnest.
+Spiel also regelmäßig – ab Phase 3 liegt der Lernstand zusätzlich sicher in deinem Konto.
+
+Die Fragen selbst liegen als Dateien im Repository und werden bei jedem Start frisch geladen.
+
+---
+
+## Projektstruktur
+
+```
+public/data/                 Fächer, Fragen und Bilder (siehe „Fragen hinzufügen“)
+scripts/validate-questions.ts  Prüfskript für die Fragendateien
+src/
+  lib/                       Kernlogik ohne Oberfläche (mit Tests *.test.ts)
+    schema.ts                  Fragenformat (zod)
+    validate.ts                Prüfung der Dateien, verständliche Fehlermeldungen
+    millionaire.ts             Gewinnleiter, Sicherheitsstufen, Fragenauswahl
+    jokers.ts                  50:50, Publikum, Schätzbereich
+    numbers.ts                 Zahleneingabe, Toleranz, deutsche Zahlenformate
+    math.ts                    Formeln (KaTeX)
+  db/                        Lokaler Speicher (Dexie/IndexedDB)
+  data/                      Laden der Fragendateien
+  components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog …)
+  pages/                     Seiten: Start, Fach, Fragen-Check, Millionär
+vercel.json                  Weiterleitung aller Seiten auf die App (für Vercel)
+```
+
+Technik: Vite, React, TypeScript, Tailwind CSS, KaTeX, Dexie, zod, Vitest.
