@@ -30,6 +30,7 @@ export function McAnswers({ state, item, onSelect }: McAnswersProps) {
       {item.order.map((answerIndex, pos) => {
         const st = mcAnswerState(state, answerIndex, q)
         const removed = st === 'removed'
+        // flex + flex-1: the fill covers the whole frame even when the neighbouring answer makes the row taller
         return (
           <button
             key={answerIndex}
@@ -41,11 +42,11 @@ export function McAnswers({ state, item, onSelect }: McAnswersProps) {
             onClick={() => onSelect(answerIndex)}
             data-state={st}
             data-answer-index={answerIndex}
-            className={`answer hex-frame block w-full text-left transition-[filter,opacity] duration-300 ${
+            className={`answer hex-frame flex w-full text-left transition-[filter,opacity] duration-300 ${
               st === 'locked' ? 'animate-lock-pulse' : ''
             } ${st === 'right' && missed ? 'animate-blink' : ''} ${state.phase === 'answering' && !removed ? 'hover:brightness-125' : ''}`}
           >
-            <span className="hex-fill flex min-h-14 items-center gap-3 px-7 py-3 text-lg leading-snug sm:min-h-16">
+            <span className="hex-fill flex min-h-14 flex-1 items-center gap-3 px-7 py-3 text-lg leading-snug sm:min-h-16">
               <span
                 className={`font-bold ${st === 'idle' || st === 'selected' || st === 'dimmed' ? 'text-show-gold' : ''}`}
               >

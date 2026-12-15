@@ -73,11 +73,19 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
       subjectId: subject.id,
       score: state.prize,
       details,
-      answers: state.log.map((l) => ({ questionId: l.questionId, subjectId: subject.id, correct: l.correct })),
-    }).then(setKonto, (e: unknown) => {
-      console.error(e)
-      setSaveError(true)
-    })
+      answers: state.log.map((l) => ({
+        questionId: l.questionId,
+        subjectId: subject.id,
+        correct: l.correct,
+        withJoker: l.jokers.length > 0,
+      })),
+    }).then(
+      (r) => setKonto(r.konto),
+      (e: unknown) => {
+        console.error(e)
+        setSaveError(true)
+      },
+    )
   }, [state.outcome, state.log, state.prize, state.jokersThisQuestion, chapters, stages, subject.id, q.id])
 
   const applyJoker = useCallback(

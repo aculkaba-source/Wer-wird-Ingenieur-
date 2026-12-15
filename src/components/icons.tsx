@@ -100,6 +100,14 @@ export const Refresh = (p: IconProps) => (
   </svg>
 )
 
+/** stacked cards (Lernmodus) */
+export const Cards = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="3" y="7" width="14" height="14" rx="2" />
+    <path d="M7 3h12a2 2 0 0 1 2 2v12" />
+  </svg>
+)
+
 /** Own logo: a gear with a question mark (no TV-show artwork). */
 export const Logo = ({ size = 40, ...rest }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" {...rest}>

@@ -6,7 +6,7 @@ import type { JokerKind } from '../../lib/jokers.ts'
 import { MAX_STAGES, prizeForStage } from '../../lib/millionaire.ts'
 import { formatEuro } from '../../lib/numbers.ts'
 import type { Subject } from '../../lib/schema.ts'
-import type { AnswerLog, GameState, Outcome } from './gameState.ts'
+import { describeBoxMoves, type AnswerLog, type GameState, type Outcome } from './gameState.ts'
 
 /** Stored with every game result (game_results.details). */
 export interface MillionaireDetails {
@@ -66,6 +66,9 @@ export function MillionaireSummary({ subject, state, konto, saveError, onRestart
               ? 'Wird gespeichert …'
               : `Deinem Konto gutgeschrieben · Kontostand ${formatEuro(konto)}`}
         </p>
+        {konto !== null && state.log.length > 0 && (
+          <p className="mt-1 text-sm text-indigo-200">{describeBoxMoves(state.log)}</p>
+        )}
       </section>
 
       {wrong.length > 0 && (

@@ -1,18 +1,21 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
-import { Alert, Check, ChevronLeft, Trophy } from '../components/icons.tsx'
+import { Alert, Cards, Check, ChevronLeft, Trophy } from '../components/icons.tsx'
+import { BoxCounts, ProgressBar } from '../components/Progress.tsx'
 import { useSubject } from '../data/useAppData.ts'
+import { useLeitnerStates, useNewAllowance, useToday } from '../data/useProgress.ts'
 import { getBestScore } from '../db/repo.ts'
 import { chaptersFromSearch, chaptersToSearch, filterByChapters } from '../lib/chapters.ts'
-import { pluralize } from '../lib/format.ts'
+import { percentOf, pluralize } from '../lib/format.ts'
+import { planLearnSession } from '../lib/learn.ts'
+import { describeDue, summarizeProgress } from '../lib/leitner.ts'
 import { MAX_STAGES, prizeForStage } from '../lib/millionaire.ts'
 import { formatEuro } from '../lib/numbers.ts'
-import { ExamTag } from './HomePage.tsx'
+import { DueBadge, ExamTag } from './HomePage.tsx'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
 const UPCOMING_MODES = [
-  { name: 'Lernmodus', text: 'Karteikarten nach dem Leitner-System' },
   { name: 'Prüfungssimulation', text: 'Mit Zeitlimit und Note' },
   { name: 'Survival', text: 'Bis zum ersten Fehler' },
   { name: 'Schwächen-Training', text: 'Deine kniffligsten Fragen' },
@@ -27,6 +30,9 @@ export function SubjectPage() {
     subject ? chaptersFromSearch(searchParams, subject.chapters) : [],
   )
   const best = useLiveQuery(() => (subjectId ? getBestScore(subjectId, 'millionaire') : null), [subjectId], null)
+  const today = useToday()
+  const states = useLeitnerStates(subjectId)
+  const newAllowance = useNewAllowance(subjectId ?? '', today)
 
   if (!subject) return <NotFoundPage />
 
@@ -34,6 +40,14 @@ export function SubjectPage() {
   const pool = filterByChapters(questions, selected)
   const stages = Math.min(MAX_STAGES, pool.length)
   const errors = subject.issues.filter((i) => i.severity === 'error').length
+  const progress = states
+    ? summarizeProgress(
+        questions.map((q) => q.id),
+        states,
+        today,
+      )
+    : null
+  const plan = states && newAllowance ? planLearnSession(pool, states, today, newAllowance.allowance) : null
 
   const toggle = (chapter: string) => {
     setSelected((prev) => {
@@ -77,6 +91,27 @@ export function SubjectPage() {
         </section>
       ) : (
         <>
+          {progress && (
+            <section className="card mt-6" aria-labelledby="progress-title">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="progress-title" className="text-lg font-bold">
+                  Dein Fortschritt
+                </h2>
+                <span className="text-2xl font-bold tabular-nums">{percentOf(progress.weighted)}</span>
+              </div>
+              <ProgressBar value={progress.weighted} label="Fortschritt im Fach" className="mt-2" />
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span className="text-slate-600 dark:text-slate-300">
+                  {progress.mastered} von {progress.total} gemeistert
+                </span>
+                <DueBadge due={progress.due} />
+              </div>
+              <div className="mt-4">
+                <BoxCounts summary={progress} />
+              </div>
+            </section>
+          )}
+
           {chapters.length > 1 && (
             <section className="card mt-6" aria-labelledby="chapters-title">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -130,6 +165,13 @@ export function SubjectPage() {
                   Spiel starten
                 </span>
               </button>
+              <LearnCard
+                plan={plan}
+                newLimit={newAllowance?.limit ?? null}
+                nextDue={progress?.nextDue ?? null}
+                today={today}
+                onStart={() => navigate(`/fach/${subject.subject.id}/lernen${chaptersToSearch(selected)}`)}
+              />
               {UPCOMING_MODES.map((m) => (
                 <div
                   key={m.name}
@@ -144,6 +186,54 @@ export function SubjectPage() {
         </>
       )}
     </main>
+  )
+}
+
+function LearnCard({
+  plan,
+  newLimit,
+  nextDue,
+  today,
+  onStart,
+}: {
+  plan: ReturnType<typeof planLearnSession> | null
+  newLimit: number | null
+  nextDue: string | null
+  today: string
+  onStart: () => void
+}) {
+  const due = plan?.due.length ?? 0
+  const fresh = plan?.fresh.length ?? 0
+  const total = due + fresh
+  const limitReached = plan !== null && fresh === 0 && plan.freshAvailable > 0
+  return (
+    <div className="card flex flex-col md:col-span-2">
+      <p className="flex items-center gap-2 text-xl font-bold">
+        <Cards size={22} className="text-accent-600 dark:text-accent-400" /> Lernmodus
+      </p>
+      <p className="mt-1 text-slate-600 dark:text-slate-300">
+        Karteikarten nach dem Leitner-System: fällige Fragen und neue Fragen, ohne Zeitdruck und mit Erklärung nach
+        jeder Antwort.
+      </p>
+      {plan && (
+        <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200" aria-live="polite">
+          {total > 0
+            ? [due > 0 && `${due} fällig`, fresh > 0 && `${fresh} ${fresh === 1 ? 'neue Frage' : 'neue Fragen'}`]
+                .filter(Boolean)
+                .join(' · ')
+            : 'Für heute ist in dieser Auswahl alles erledigt.'}
+          {total === 0 && nextDue && ` Die nächsten Fragen sind ${describeDue(nextDue, today)} dran.`}
+          {limitReached && newLimit !== null && (
+            <span className="block font-normal text-slate-500 dark:text-slate-400">
+              Tageslimit von {newLimit} neuen Fragen erreicht – morgen kommen weitere dazu.
+            </span>
+          )}
+        </p>
+      )}
+      <button type="button" className="btn-primary mt-4 self-start" disabled={total === 0} onClick={onStart}>
+        Lernen starten
+      </button>
+    </div>
   )
 }
 

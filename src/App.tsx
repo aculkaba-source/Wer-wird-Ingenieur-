@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppDataProvider } from './data/AppDataContext.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { LearnPage } from './pages/learn/LearnPage.tsx'
 import { MillionairePage } from './pages/millionaire/MillionairePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { QuestionCheckPage } from './pages/QuestionCheckPage.tsx'
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/fach/:subjectId" element={<SubjectPage />} />
           <Route path="/fach/:subjectId/millionaer" element={<MillionairePage />} />
+          <Route path="/fach/:subjectId/lernen" element={<LearnPage />} />
           <Route path="/fragen-check" element={<QuestionCheckPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
