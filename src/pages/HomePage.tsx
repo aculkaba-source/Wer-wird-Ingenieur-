@@ -3,17 +3,22 @@ import { Link } from 'react-router'
 import { Alert, ChevronRight, ClipboardCheck, Logo } from '../components/icons.tsx'
 import { useAppData } from '../data/useAppData.ts'
 import type { SubjectData } from '../data/loader.ts'
+import { useLeitnerStates, useToday } from '../data/useProgress.ts'
+import { ProgressBar } from '../components/Progress.tsx'
 import { countResults, getKonto, getRecentResults } from '../db/repo.ts'
 import { formatDateTime, pluralize } from '../lib/format.ts'
+import { summarizeProgress, type LeitnerState } from '../lib/leitner.ts'
 import { formatEuro } from '../lib/numbers.ts'
 
-const MODE_NAMES: Record<string, string> = { millionaire: 'Millionär' }
+const MODE_NAMES: Record<string, string> = { millionaire: 'Millionär', learn: 'Lernmodus' }
 
 export function HomePage() {
   const { data } = useAppData()
   const konto = useLiveQuery(() => getKonto(), [], 0)
   const games = useLiveQuery(() => countResults(), [], 0)
   const recent = useLiveQuery(() => getRecentResults(5), [], [])
+  const states = useLeitnerStates()
+  const today = useToday()
 
   const errorCount =
     data.globalIssues.filter((i) => i.severity === 'error').length +
@@ -43,7 +48,7 @@ export function HomePage() {
         <ul className="grid gap-3 md:grid-cols-2">
           {data.subjects.map((s) => (
             <li key={s.subject.id}>
-              <SubjectCard data={s} />
+              <SubjectCard data={s} states={states} today={today} />
             </li>
           ))}
         </ul>
@@ -66,7 +71,10 @@ export function HomePage() {
                   </p>
                   <p className="text-sm text-slate-500 dark:text-slate-400">{formatDateTime(r.createdAt)}</p>
                 </div>
-                <span className="font-semibold tabular-nums">{formatEuro(r.score)}</span>
+                <span className="font-semibold tabular-nums">
+                  {r.mode === 'learn' ? '+' : ''}
+                  {formatEuro(r.score)}
+                </span>
               </li>
             ))}
           </ul>
@@ -86,9 +94,24 @@ export function HomePage() {
   )
 }
 
-function SubjectCard({ data: s }: { data: SubjectData }) {
+function SubjectCard({
+  data: s,
+  states,
+  today,
+}: {
+  data: SubjectData
+  states: Map<string, LeitnerState> | undefined
+  today: string
+}) {
   const errors = s.issues.filter((i) => i.severity === 'error').length
   const count = s.questions.length
+  const progress = states
+    ? summarizeProgress(
+        s.questions.map((q) => q.id),
+        states,
+        today,
+      )
+    : null
   return (
     <Link
       to={`/fach/${s.subject.id}`}
@@ -104,6 +127,17 @@ function SubjectCard({ data: s }: { data: SubjectData }) {
             ? `${pluralize(count, 'Frage', 'Fragen')} · ${pluralize(s.chapters.length, 'Kapitel', 'Kapitel')}`
             : 'Noch keine Fragen'}
         </p>
+        {progress && count > 0 && (
+          <div className="mt-3">
+            <ProgressBar value={progress.weighted} label={`Fortschritt ${s.subject.name}`} />
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span className="text-slate-600 dark:text-slate-300">
+                {progress.mastered} von {count} gemeistert
+              </span>
+              <DueBadge due={progress.due} />
+            </div>
+          </div>
+        )}
         {errors > 0 && (
           <p className="mt-1 flex items-center gap-1 text-sm font-medium text-red-600 dark:text-red-400">
             <Alert size={16} /> {pluralize(errors, 'Fehler', 'Fehler')} in der Fragendatei
@@ -112,6 +146,16 @@ function SubjectCard({ data: s }: { data: SubjectData }) {
       </div>
       <ChevronRight className="shrink-0 text-slate-400" />
     </Link>
+  )
+}
+
+export function DueBadge({ due }: { due: number }) {
+  return due > 0 ? (
+    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">
+      {due} heute fällig
+    </span>
+  ) : (
+    <span className="text-xs text-slate-500 dark:text-slate-400">nichts fällig</span>
   )
 }
 

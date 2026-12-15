@@ -1,3 +1,4 @@
+import { pluralize } from '../../lib/format.ts'
 import type { EstimateRange, JokerKind } from '../../lib/jokers.ts'
 import { prizeForStage, prizeOnQuit, prizeOnWrong } from '../../lib/millionaire.ts'
 import { isNumericCorrect } from '../../lib/numbers.ts'
@@ -165,4 +166,17 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
         jokersThisQuestion: [...s.jokersThisQuestion, 'phone'],
       }
   }
+}
+
+/** "Karteikasten: 4 Fragen ein Fach weiter · 1 zurück in Fach 1 · 2 mit Joker unverändert" */
+export function describeBoxMoves(log: readonly AnswerLog[]): string {
+  const up = log.filter((l) => l.correct && l.jokers.length === 0).length
+  const kept = log.filter((l) => l.correct && l.jokers.length > 0).length
+  const reset = log.filter((l) => !l.correct).length
+  const parts = [
+    up > 0 && `${pluralize(up, 'Frage', 'Fragen')} ein Fach weiter`,
+    reset > 0 && `${pluralize(reset, 'Frage', 'Fragen')} zurück in Fach 1`,
+    kept > 0 && `${pluralize(kept, 'Frage', 'Fragen')} mit Joker unverändert`,
+  ].filter(Boolean)
+  return `Karteikasten: ${parts.join(' · ')}`
 }

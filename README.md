@@ -3,12 +3,12 @@
 Persönliche Lern-App im Stil einer Quiz-Show für das Maschinenbaustudium (Hochschule Landshut).
 Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch auf iPhone und PC.
 
-**Stand: Phase 1** – Grundgerüst und Millionär-Modus. Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
+**Stand: Phase 2** – Millionär-Modus, Karteikasten und Lernmodus. Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 | Phase | Inhalt | Status |
 | --- | --- | --- |
 | 1 | Grundgerüst, Fragenformat, Fragen-Check, Millionär-Modus, lokaler Speicher | ✅ |
-| 2 | Karteikasten (Leitner) und Lernmodus | offen |
+| 2 | Karteikasten (Leitner) und Lernmodus | ✅ |
 | 3 | Login per E-Mail-Code und Sync zwischen Geräten | offen |
 | 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | offen |
 | 5 | Installierbare Web-App (offline), Animationen, Sounds | offen |
@@ -17,7 +17,8 @@ Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch au
 
 ## Inhalt
 
-1. [Was die App kann (Phase 1)](#was-die-app-kann-phase-1)
+1. [Was die App kann](#was-die-app-kann)
+   - [So funktioniert der Karteikasten](#so-funktioniert-der-karteikasten)
 2. [Auf dem eigenen PC starten](#auf-dem-eigenen-pc-starten)
 3. [Befehle](#befehle)
 4. [Fragen hinzufügen](#fragen-hinzufügen)
@@ -27,10 +28,11 @@ Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch au
 
 ---
 
-## Was die App kann (Phase 1)
+## Was die App kann
 
-- **Startseite** mit allen Fächern, dem Kontostand und den letzten Runden.
-- **Fachseite** mit Kapitelfilter (mehrere Kapitel wählbar) und Modusauswahl.
+- **Startseite** mit allen Fächern, dem Kontostand und den letzten Runden. Pro Fach: Fortschrittsbalken,
+  „X von Y gemeistert“ und wie viele Fragen heute fällig sind.
+- **Fachseite** mit Fortschritt (Fragen pro Fach im Karteikasten), Kapitelfilter (mehrere Kapitel wählbar) und Modusauswahl.
 - **Millionär-Modus**
   - 15 Fragen mit steigender Schwierigkeit (Stufe 1–3: Schwierigkeit 1, … Stufe 13–15: Schwierigkeit 5).
     Fehlt ein Schwierigkeitsgrad, nimmt die App den nächstgelegenen. Fragen, die du länger nicht hattest, kommen bevorzugt.
@@ -41,14 +43,41 @@ Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch au
   - Aussteigen ist jederzeit möglich, der aktuelle Gewinn bleibt.
   - Hat die Auswahl weniger als 15 Fragen (z. B. nur ein Kapitel), wird das Spiel entsprechend kürzer.
   - Am Ende eine Auswertung mit der falsch beantworteten Frage, der Frage beim Aussteigen und allen Fragen der Runde.
+  - Jede beantwortete Frage zählt auch für den Karteikasten (siehe unten).
+- **Lernmodus** (Karteikarten)
+  - Fragt alle heute fälligen Fragen des Fachs ab, dazu neue Fragen bis zum Tageslimit (15 pro Fach und Tag; einstellbar
+    ab Phase 4). Neue Fragen kommen in der Reihenfolge der Fragendatei, fällige Fragen gemischt.
+  - Multiple Choice: Antippen wertet sofort aus. Rechenaufgaben: Zahl eingeben → „Prüfen“.
+  - Nach jeder Antwort: richtig/falsch, die Lösung, die Erklärung und wohin die Frage im Karteikasten wandert.
+  - Falsch beantwortete Fragen kommen am Ende noch einmal (zählt nicht mehr für den Karteikasten).
+  - „Beenden“ ist jederzeit möglich – jede Antwort wird sofort gespeichert.
+  - Pro richtiger Antwort gibt es Schwierigkeit × 100 € aufs Konto.
 - **Rechenaufgaben**: Komma und Punkt werden akzeptiert, die Einheit steht neben dem Feld, auf iPad/iPhone erscheint die
   Zifferntastatur. Die **±-Taste** wechselt das Vorzeichen (die iPhone-Zifferntastatur hat kein Minus).
 - **Formeln** in Fragen, Antworten, Tipps und Erklärungen (KaTeX), auch chemische Formeln mit `\ce{…}`.
 - **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
 - **Hell- und Dunkelmodus** folgen der Systemeinstellung; die Show-Optik gibt es nur im Millionär-Modus.
-- Am PC: Tasten **A–D** (oder 1–4) wählen eine Antwort, **Enter** loggt ein.
+- Am PC: Tasten **A–D** (oder 1–4) wählen eine Antwort, **Enter** loggt ein bzw. geht weiter.
 
 Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetypen, alle Schwierigkeitsgrade).
+
+### So funktioniert der Karteikasten
+
+Der Karteikasten hat 5 Fächer. Je weiter hinten eine Frage liegt, desto seltener kommt sie dran:
+
+| Fach | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Wieder fällig nach | 1 Tag | 2 Tagen | 4 Tagen | 8 Tagen | 15 Tagen |
+
+- Neue Fragen liegen noch in keinem Fach („Neu“).
+- **Richtig:** ein Fach weiter (höchstens Fach 5), fällig nach dem Abstand des neuen Fachs.
+- **Falsch:** zurück in Fach 1, fällig morgen.
+- **Richtig mit Joker** (Millionär): Fach und Fälligkeit bleiben, wie sie sind.
+- Eine Frage in Fach 5 gilt als **gemeistert**.
+- Ein Lerntag endet erst um **4:00 Uhr nachts** – wer nach Mitternacht lernt, lernt noch für den Vortag.
+- Der Fortschrittsbalken gewichtet nach Fach: Neu zählt 0, Fach 1 zählt 1 … Fach 5 zählt 5 (100 % = alles in Fach 5).
+- Das Tageslimit für neue Fragen zählt nur Fragen, die der Lernmodus neu einführt. Neue Fragen, die du im Millionär
+  beantwortest, kommen ohne Limit in den Karteikasten.
 
 ---
 
@@ -256,7 +285,7 @@ gibt es eine eigene **Vorschau-Adresse**, damit du Änderungen vor dem Übernehm
    - **Application Preset:** **Vite** – steht dort „Other“, Vite aus der Liste auswählen. (Das passiert, solange die
      App noch nicht auf `main` liegt, also vor dem ersten Merge.)
    - **Build and Output Settings:** Build Command `npm run build`, Output Directory `dist`
-   - **Environment Variables:** für Phase 1 keine nötig.
+   - **Environment Variables:** bis Phase 2 keine nötig (ab Phase 3 kommen die Supabase-Schlüssel dazu).
 7. Auf **Deploy** tippen. Beim ersten Mal schickt Vercel eventuell einen **Bestätigungscode per E-Mail**, den du
    eingibst. Ist das Eingabefeld versehentlich verschwunden und meldet Vercel beim erneuten „Deploy“, dass das Projekt
    schon existiert: Das Projekt ist angelegt – einfach <https://vercel.com/dashboard> öffnen und dort weitermachen.
@@ -275,8 +304,8 @@ dann wird die Hauptadresse automatisch aktualisiert.
 
 ## Wo der Lernstand gespeichert wird
 
-Bis Phase 3 liegt alles **nur im Browser des jeweiligen Geräts** (IndexedDB): Kontostand, Spielergebnisse und wann du
-welche Frage zuletzt beantwortet hast. iPad und PC haben also noch getrennte Stände; der Sync folgt in Phase 3.
+Bis Phase 3 liegt alles **nur im Browser des jeweiligen Geräts** (IndexedDB): Kontostand, Spielergebnisse und der
+Karteikasten (Fach, Fälligkeit und Statistik jeder Frage). iPad und PC haben also noch getrennte Stände; der Sync folgt in Phase 3.
 
 Gut zu wissen: Safari kann gespeicherte Website-Daten löschen, wenn du die Seite etwa eine Woche lang nicht öffnest.
 Spiel also regelmäßig – ab Phase 3 liegt der Lernstand zusätzlich sicher in deinem Konto.
@@ -294,14 +323,16 @@ src/
   lib/                       Kernlogik ohne Oberfläche (mit Tests *.test.ts)
     schema.ts                  Fragenformat (zod)
     validate.ts                Prüfung der Dateien, verständliche Fehlermeldungen
+    leitner.ts                 Karteikasten: Fächer, Fälligkeit, Lerntag, Fortschritt
+    learn.ts                   Lernmodus: welche Fragen heute drankommen
     millionaire.ts             Gewinnleiter, Sicherheitsstufen, Fragenauswahl
     jokers.ts                  50:50, Publikum, Schätzbereich
     numbers.ts                 Zahleneingabe, Toleranz, deutsche Zahlenformate
     math.ts                    Formeln (KaTeX)
   db/                        Lokaler Speicher (Dexie/IndexedDB)
-  data/                      Laden der Fragendateien
+  data/                      Laden der Fragendateien, Hooks für den Lernstand
   components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog …)
-  pages/                     Seiten: Start, Fach, Fragen-Check, Millionär
+  pages/                     Seiten: Start, Fach, Fragen-Check, Millionär, Lernmodus
 vercel.json                  Weiterleitung aller Seiten auf die App (für Vercel)
 ```
 
