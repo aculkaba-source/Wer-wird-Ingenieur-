@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 205" width="480" height="205" role="img" aria-label="Einfeldträger mit Einzelkraft in Feldmitte">
+  <title>Einfeldträger mit Einzelkraft in Feldmitte</title>
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; fill: #0f172a; }
+    .beam { fill: #cbd5e1; stroke: #0f172a; stroke-width: 2; }
+    .line { stroke: #0f172a; stroke-width: 2; fill: none; }
+    .thin { stroke: #475569; stroke-width: 1.2; fill: none; }
+    .force { stroke: #dc2626; stroke-width: 3; fill: none; }
+    .head { fill: #dc2626; }
+    .ftext { fill: #b91c1c; font-weight: 700; }
+  </style>
+  <rect width="480" height="205" fill="#ffffff"/>
+  <path class="force" d="M240 18 V66"/><path class="head" d="M240 78 l-7 -14 h14 z"/><text class="ftext" x="250" y="32" font-size="17" text-anchor="start">F = 10 kN</text><rect class="beam" x="60" y="80" width="360" height="12" rx="2"/><path class="line" d="M60 92 L44 118 L76 118 Z" fill="#fff"/><circle cx="60" cy="92" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="2"/><path class="line" d="M34 118 H86"/><path class="thin" d="M42 118 l-8 8"/><path class="thin" d="M50 118 l-8 8"/><path class="thin" d="M58 118 l-8 8"/><path class="thin" d="M66 118 l-8 8"/><path class="thin" d="M74 118 l-8 8"/><path class="thin" d="M82 118 l-8 8"/><path class="line" d="M420 92 L404 114 L436 114 Z" fill="#fff"/><circle cx="420" cy="92" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="2"/><path class="line" d="M398 119 H442"/><path class="line" d="M394 125 H446"/><path class="thin" d="M402 125 l-8 8"/><path class="thin" d="M410 125 l-8 8"/><path class="thin" d="M418 125 l-8 8"/><path class="thin" d="M426 125 l-8 8"/><path class="thin" d="M434 125 l-8 8"/><path class="thin" d="M442 125 l-8 8"/><text x="30" y="110" font-size="17" font-weight="700">A</text><text x="440" y="110" font-size="17" font-weight="700">B</text><path class="thin" d="M60 165 V185 M420 165 V185 M60 175 H420"/><path class="thin" d="M60 175 l8 -4 v8 z M420 175 l-8 -4 v8 z" fill="#475569"/><text x="240.0" y="169" font-size="16" text-anchor="middle" font-style="italic">l = 4 m</text><path class="thin" d="M240 166 V184" stroke-dasharray="3 3"/><text x="150" y="196" font-size="13" text-anchor="middle" fill="#475569">l/2</text><text x="330" y="196" font-size="13" text-anchor="middle" fill="#475569">l/2</text>
+</svg>

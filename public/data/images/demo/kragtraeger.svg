@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200" width="460" height="200" role="img" aria-label="Links eingespannter Kragträger mit Einzelkraft am freien Ende">
+  <title>Links eingespannter Kragträger mit Einzelkraft am freien Ende</title>
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; fill: #0f172a; }
+    .beam { fill: #cbd5e1; stroke: #0f172a; stroke-width: 2; }
+    .line { stroke: #0f172a; stroke-width: 2; fill: none; }
+    .thin { stroke: #475569; stroke-width: 1.2; fill: none; }
+    .force { stroke: #dc2626; stroke-width: 3; fill: none; }
+    .head { fill: #dc2626; }
+    .ftext { fill: #b91c1c; font-weight: 700; }
+  </style>
+  <rect width="460" height="200" fill="#ffffff"/>
+  <rect x="40" y="40" width="16" height="96" fill="#fff"/><path class="line" d="M56 40 V136"/><path class="thin" d="M56 40 l-14 14"/><path class="thin" d="M56 50 l-14 14"/><path class="thin" d="M56 60 l-14 14"/><path class="thin" d="M56 70 l-14 14"/><path class="thin" d="M56 80 l-14 14"/><path class="thin" d="M56 90 l-14 14"/><path class="thin" d="M56 100 l-14 14"/><path class="thin" d="M56 110 l-14 14"/><path class="thin" d="M56 120 l-14 14"/><rect class="beam" x="56" y="80" width="344" height="12" rx="2"/><path class="force" d="M400 18 V66"/><path class="head" d="M400 78 l-7 -14 h14 z"/><text class="ftext" x="390" y="32" font-size="17" text-anchor="end">F = 4 kN</text><path class="thin" d="M56 165 V185 M400 165 V185 M56 175 H400"/><path class="thin" d="M56 175 l8 -4 v8 z M400 175 l-8 -4 v8 z" fill="#475569"/><text x="228.0" y="169" font-size="16" text-anchor="middle" font-style="italic">l = 3 m</text>
+</svg>
