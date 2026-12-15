@@ -240,25 +240,29 @@ Vercel baut die App automatisch aus dem GitHub-Repository und stellt sie unter e
 (Hobby-Plan). Jede Änderung auf `main` wird automatisch veröffentlicht. Für jeden anderen Branch und jeden Pull Request
 gibt es eine eigene **Vorschau-Adresse**, damit du Änderungen vor dem Übernehmen auf dem iPad testen kannst.
 
-### Einmalig einrichten (ca. 5 Minuten, am besten am PC)
+### Einmalig einrichten (ca. 5 Minuten)
 
 1. Öffne <https://vercel.com/signup> und wähle **Hobby** und dann **Continue with GitHub**. Melde dich mit deinem
    GitHub-Konto an und erlaube Vercel den Zugriff.
-2. Klicke im Vercel-Dashboard auf **Add New… → Project**.
-3. Unter **Import Git Repository** erscheint `Wer-wird-Ingenieur-`. Falls nicht: **Adjust GitHub App Permissions**
-   anklicken und dem Repository den Zugriff erlauben.
-4. Bei `Wer-wird-Ingenieur-` auf **Import** klicken.
-5. Einstellungen kontrollieren:
-   - **Framework Preset:** **Vite** – steht dort „Other“, Vite aus der Liste auswählen. (Das passiert, solange die App
-     noch nicht auf `main` liegt, also vor dem ersten Merge.)
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
+2. Öffne <https://vercel.com/new>.
+3. Unter **Import Git Repository** auf den Button **GitHub** tippen.
+   **Nicht** die Repository-Adresse in das Feld „Enter a git repository URL…“ einfügen – das legt eine *Kopie* des
+   Repositorys an, und Vercel würde dann die Kopie statt deines Repositorys bauen.
+4. GitHub fragt nach dem Zugriff: Konto **aculkaba-source** wählen, **Only select repositories** →
+   `Wer-wird-Ingenieur-` auswählen, mit **Install** bestätigen.
+5. Zurück bei Vercel steht `Wer-wird-Ingenieur-` in der Liste → **Import**.
+6. Einstellungen:
+   - **Project Name:** `wer-wird-ingenieur` (daraus wird die Adresse, z. B. `wer-wird-ingenieur.vercel.app`)
+   - **Application Preset:** **Vite** – steht dort „Other“, Vite aus der Liste auswählen. (Das passiert, solange die
+     App noch nicht auf `main` liegt, also vor dem ersten Merge.)
+   - **Build and Output Settings:** Build Command `npm run build`, Output Directory `dist`
    - **Environment Variables:** für Phase 1 keine nötig.
-   - Ist `main` noch leer, schlägt dieser erste Aufbau fehl („Error“). Das ist normal und erledigt sich mit dem Merge
-     des ersten Pull Requests.
-6. Auf **Deploy** klicken und ca. eine Minute warten. Danach zeigt Vercel die Adresse an,
-   z. B. `https://wer-wird-ingenieur.vercel.app`.
-7. Die Adresse auf dem iPad in Safari öffnen. Tipp: Über **Teilen → Zum Home-Bildschirm** bekommst du schon jetzt ein
+7. Auf **Deploy** tippen. Beim ersten Mal schickt Vercel eventuell einen **Bestätigungscode per E-Mail**, den du
+   eingibst. Ist das Eingabefeld versehentlich verschwunden und meldet Vercel beim erneuten „Deploy“, dass das Projekt
+   schon existiert: Das Projekt ist angelegt – einfach <https://vercel.com/dashboard> öffnen und dort weitermachen.
+8. Ist `main` noch leer, schlägt der erste Aufbau fehl („Error“) oder es gibt noch keinen. Das ist normal und erledigt
+   sich mit dem Merge des ersten Pull Requests.
+9. Die Adresse auf dem iPad in Safari öffnen. Tipp: Über **Teilen → Zum Home-Bildschirm** bekommst du schon jetzt ein
    Symbol. Als richtige, offline-fähige App mit eigenem Icon lässt sie sich ab Phase 5 installieren.
 
 ### Vorschau eines Pull Requests auf dem iPad öffnen
