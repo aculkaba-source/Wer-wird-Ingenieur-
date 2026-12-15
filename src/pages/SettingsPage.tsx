@@ -116,7 +116,7 @@ function SoundSetting() {
       )}
       {enabled && (
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Nichts zu hören? Lauter stellen – auf dem iPhone bleibt es stumm, solange der Stummschalter an ist.
+          Nichts zu hören? Lauter stellen und auf dem iPhone den Stummschalter prüfen.
         </p>
       )}
     </div>
