@@ -204,11 +204,12 @@ Freunde (z. B. aus dem Semester) lernen mit derselben App und spornen sich gegen
 - **Freiwillig und nur mit Spitznamen:** Wer mitmachen will, wählt einen Spitznamen. In der Bestenliste stehen nur Spitzname und Punkte, nie E-Mail-Adresse oder Lernstand der anderen. Den Spitznamen ändern und aus der Bestenliste austreten geht jederzeit.
 - **Wochenliga** als Hauptwertung: Punkte der laufenden Woche, gezählt wie beim Konto. Neustart jeden Montag um 4:00 Uhr deutscher Zeit (passend zum Lerntag). Dazu Ansichten für Streak und „% gemeistert“ pro Fach.
 - Eigene Seite „Bestenliste“, erreichbar von der Startseite. Der eigene Eintrag ist hervorgehoben.
-- **Mitmachen ohne Anmeldung:** Freunde bekommen im Hintergrund ein anonymes Supabase-Konto (Anonymous Sign-In). Sie sehen keinen Login, sondern geben einmal Spitzname und Beitrittscode ein. Ihr Lernstand gilt nur in diesem Browser; löscht Safari die Website-Daten, fangen sie neu an.
+- **Mitmachen ohne Anmeldung (entschieden):** Freunde bekommen im Hintergrund ein anonymes Supabase-Konto (Anonymous Sign-In). Sie sehen keinen Login, keine E-Mail und kein Passwort, sondern geben einmal Spitzname und Beitrittscode ein. Danach erscheinen sie automatisch in der Bestenliste.
+- **Ein Gerät pro Freund:** Konto und Lernstand gelten nur in diesem Browser. Kein Wechsel auf andere Geräte; löscht Safari die Website-Daten, fangen sie als neuer Spieler an. Der alte Eintrag fällt aus der Wochenliga, sobald er in einer Woche keine Punkte mehr hat.
+- Ohne Beitrittscode funktioniert die App für alle weiter wie bisher, nur lokal und ohne Bestenliste.
 - **Beitrittscode:** Nur wer den Code kennt, erscheint in der Bestenliste. Die Datenbank prüft den Code, nicht die App. Luca legt den Code in Supabase fest und kann ihn ändern.
-- Luca bleibt mit seinem normalen Konto (E-Mail-Code) angemeldet und steht ganz normal in der Bestenliste.
-- **Alternative**, falls Freunde auf mehreren Geräten lernen wollen: Passwort-Login, die Konten legt Luca in Supabase an. Zu Beginn der Phase mit Luca entscheiden.
-- Keine zusätzlichen Kosten: kein E-Mail-Versand an andere, keine eigene Domain.
+- Luca bleibt mit seinem normalen Konto (E-Mail-Code, Sync über alle seine Geräte) angemeldet und steht ganz normal in der Bestenliste.
+- **Keine zusätzlichen Kosten und kein E-Mail-Versand an andere:** keine eigene Domain, kein Passwort-Login, keine Konten, die Luca von Hand anlegt.
 
 ## 9. Design: modern und clean
 
@@ -240,7 +241,7 @@ Der Lernstand liegt in IndexedDB (Dexie). Die App funktioniert vollständig offl
 - Supabase-Projekt in der Region **EU (Frankfurt)**.
 - **Row Level Security** auf allen Tabellen: Jeder Nutzer liest und schreibt nur Zeilen mit `user_id = auth.uid()`.
 - Im Frontend nur der öffentliche Anon-Key (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`), **niemals** der Service-Role-Key.
-- Gespeichert werden nur die E-Mail-Adresse und der Lernstand (ab Phase 6 zusätzlich der freiwillige Spitzname), keine weiteren persönlichen Daten.
+- Gespeichert werden nur die E-Mail-Adresse und der Lernstand (ab Phase 6 zusätzlich der freiwillige Spitzname; von Freunden nur Spitzname und Lernstand, keine E-Mail-Adresse), keine weiteren persönlichen Daten.
 - Nach Lucas erster Anmeldung: Luca Schritt für Schritt anleiten, in Supabase neue Registrierungen zu deaktivieren (in Phase 6 wieder öffnen, siehe 10.5).
 
 ### 10.4 Pausieren verhindern
@@ -292,7 +293,7 @@ Supabase pausiert kostenlose Projekte nach einer Woche ohne Datenbankaktivität.
 
 - Setzt Phase 4 voraus (Punkte aus allen Modi, Streak).
 - Bestenliste nach Abschnitt 8.1 und 10.5: Spitzname, Wochenliga, Streak, „% gemeistert“ pro Fach
-- Mitmachen ohne Anmeldung (anonymes Konto im Hintergrund) mit Beitrittscode; Passwort-Login als Alternative, Entscheidung zu Beginn der Phase
+- Mitmachen ohne Anmeldung: anonymes Konto im Hintergrund, nur Spitzname und Beitrittscode, ein Gerät pro Freund, kein E-Mail-Versand, keine Kosten
 - Plausibilitätsprüfung der Punkte, Datenschutzhinweis, Konto löschen
 - Anleitung für Luca: anonyme Anmeldung aktivieren, Registrierungen wieder öffnen, Beitrittscode festlegen, Link an Freunde schicken
 
