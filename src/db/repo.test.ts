@@ -9,10 +9,11 @@ import {
   getLastAnswered,
   getProgress,
   getRecentResults,
+  finishLearnRound,
   getSettings,
   recordAnswer,
   saveGame,
-  saveResult,
+  type LearnAnswerInput,
 } from './repo.ts'
 
 let db: AppDatabase
@@ -28,6 +29,13 @@ afterEach(async () => {
 
 /** 15 Dec 2026, 18:00 local time */
 const evening = new Date(2026, 11, 15, 18, 0)
+
+const learnAnswer = (a: Omit<LearnAnswerInput, 'roundId' | 'chapters' | 'planned'>, roundId = 'round-1') => ({
+  ...a,
+  roundId,
+  chapters: [],
+  planned: 10,
+})
 
 describe('saveGame', () => {
   it('stores results and adds the winnings to the account', async () => {
@@ -102,7 +110,7 @@ describe('saveGame', () => {
 describe('Lernmodus', () => {
   it('stores each answer right away and credits its points', async () => {
     const r = await recordAnswer(
-      { questionId: 'demo-001', subjectId: 'demo', correct: true, points: 300, introduced: true },
+      learnAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 300, introduced: true }),
       db,
       evening,
     )
@@ -111,7 +119,7 @@ describe('Lernmodus', () => {
 
     const late = new Date(2026, 11, 16, 1, 30) // after midnight: still the learning day of 15 Dec
     await recordAnswer(
-      { questionId: 'demo-001', subjectId: 'demo', correct: true, points: 300, introduced: false },
+      learnAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 300, introduced: false }),
       db,
       late,
     )
@@ -126,7 +134,7 @@ describe('Lernmodus', () => {
 
   it('counts the new questions introduced per subject and learning day', async () => {
     const answer = (questionId: string, subjectId: string, introduced: boolean) =>
-      recordAnswer({ questionId, subjectId, correct: false, points: 0, introduced }, db, evening)
+      recordAnswer(learnAnswer({ questionId, subjectId, correct: false, points: 0, introduced }), db, evening)
     await answer('demo-001', 'demo', true)
     await answer('demo-002', 'demo', true)
     await answer('demo-003', 'demo', false)
@@ -138,30 +146,78 @@ describe('Lernmodus', () => {
     expect(await getProgress(undefined, db)).toHaveLength(4)
   })
 
-  it('stores session results without touching the account again', async () => {
-    await saveResult({ mode: 'learn', subjectId: 'demo', score: 700, details: {} }, db)
-    expect(await getKonto(db)).toBe(0)
-    expect((await getRecentResults(1, db))[0]).toMatchObject({ mode: 'learn', score: 700 })
+  it('grows one result per round answer by answer and adds the repetition at the end', async () => {
+    const answer = (questionId: string, correct: boolean, points: number) =>
+      recordAnswer(learnAnswer({ questionId, subjectId: 'demo', correct, points, introduced: false }), db, evening)
+    await answer('demo-001', true, 200)
+    await answer('demo-002', false, 0)
+    await answer('demo-003', true, 500)
+    await finishLearnRound('round-1', 1, 1, db)
+    const results = await getRecentResults(5, db)
+    expect(results).toHaveLength(1)
+    expect(results[0]).toMatchObject({
+      id: 'round-1',
+      mode: 'learn',
+      score: 700,
+      details: { answered: 3, correct: 2, planned: 10, repeated: 1, repeatedCorrect: 1 },
+    })
+    expect(await getKonto(db)).toBe(700)
+    // a round without answers leaves no result behind
+    await finishLearnRound('round-2', 1, 0, db)
+    expect(await db.gameResults.count()).toBe(1)
   })
 
-  it('keeps settings when the account changes and falls back to the default limit', async () => {
+  it('queues every change for the upload', async () => {
+    await recordAnswer(
+      learnAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 100, introduced: true }),
+      db,
+    )
+    const { changes } = await saveGame(
+      {
+        mode: 'millionaire',
+        subjectId: 'demo',
+        score: 50,
+        details: {},
+        answers: [{ questionId: 'demo-002', subjectId: 'demo', correct: true }],
+      },
+      db,
+    )
+    expect(changes).toHaveLength(1)
+    const keys = (await db.outbox.toArray()).map((e) => e.key).sort()
+    const millionaire = (await db.gameResults.toArray()).find((r) => r.mode === 'millionaire')!
+    expect(keys).toEqual(
+      [
+        'card_progress/demo-001',
+        'card_progress/demo-002',
+        'game_results/round-1',
+        `game_results/${millionaire.id}`,
+      ].sort(),
+    )
+  })
+
+  it('reads stored settings and falls back to the default limit', async () => {
     expect(await getSettings(db)).toEqual({ newPerDay: 15 })
     await db.userStats.put({ id: LOCAL_USER, konto: 0, settings: { newPerDay: 20 }, updatedAt: '' })
-    await recordAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 100, introduced: true }, db)
+    await recordAnswer(
+      learnAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 100, introduced: true }),
+      db,
+    )
     expect(await getSettings(db)).toEqual({ newPerDay: 20 })
     expect(await getKonto(db)).toBe(100)
   })
 })
 
 describe('database upgrade', () => {
-  it('treats questions answered before phase 2 as new', async () => {
+  const v1Stores = {
+    gameResults: 'id, mode, subjectId, createdAt',
+    cardProgress: 'questionId, subjectId',
+    userStats: 'id',
+  }
+
+  it('treats questions answered before phase 2 as new and keeps the balance', async () => {
     const name = `upgrade-${Math.random()}`
     const v1 = new Dexie(name)
-    v1.version(1).stores({
-      gameResults: 'id, mode, subjectId, createdAt',
-      cardProgress: 'questionId, subjectId',
-      userStats: 'id',
-    })
+    v1.version(1).stores(v1Stores)
     await v1.table('cardProgress').put({
       questionId: 'demo-001',
       subjectId: 'demo',
@@ -182,6 +238,46 @@ describe('database upgrade', () => {
       wrongCount: 1,
     })
     expect(await getKonto(upgraded)).toBe(1500)
+    await upgraded.delete()
+  })
+
+  it('turns the balance into the sum of all rounds, keeping what no round accounts for', async () => {
+    const name = `upgrade-${Math.random()}`
+    const v2 = new Dexie(name)
+    v2.version(1).stores(v1Stores)
+    v2.version(2).stores({})
+    const createdAt = '2026-12-15T10:00:00.000Z'
+    await v2.table('gameResults').bulkPut([
+      { id: 'a', mode: 'millionaire', subjectId: 'demo', score: 500, details: {}, createdAt },
+      { id: 'b', mode: 'learn', subjectId: 'demo', score: 300, details: {}, createdAt },
+    ])
+    // 200 € came from a Lernmodus round that was left without finishing it
+    await v2.table('userStats').put({ id: LOCAL_USER, konto: 1000, updatedAt: '' })
+    v2.close()
+
+    const upgraded = new AppDatabase(name)
+    expect(await getKonto(upgraded)).toBe(1000)
+    expect(await upgraded.gameResults.get('a')).toMatchObject({ updatedAt: createdAt })
+    const carryover = (await upgraded.gameResults.toArray()).find((r) => r.mode === 'carryover')
+    expect(carryover).toMatchObject({ score: 200 })
+    // the carryover is no round: not listed and not counted
+    expect((await getRecentResults(5, upgraded)).map((r) => r.id)).toEqual(['b', 'a'])
+    await upgraded.delete()
+  })
+
+  it('adds no carryover when the rounds already explain the balance', async () => {
+    const name = `upgrade-${Math.random()}`
+    const v2 = new Dexie(name)
+    v2.version(1).stores(v1Stores)
+    v2.version(2).stores({})
+    await v2
+      .table('gameResults')
+      .put({ id: 'a', mode: 'millionaire', subjectId: 'demo', score: 500, details: {}, createdAt: '2026-12-15' })
+    await v2.table('userStats').put({ id: LOCAL_USER, konto: 500, updatedAt: '' })
+    v2.close()
+
+    const upgraded = new AppDatabase(name)
+    expect(await upgraded.gameResults.count()).toBe(1)
     await upgraded.delete()
   })
 })

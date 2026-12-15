@@ -8,18 +8,6 @@ import { formatEuro } from '../../lib/numbers.ts'
 import type { Subject } from '../../lib/schema.ts'
 import { mainLog, type LearnState } from './learnState.ts'
 
-/** Stored with every Lernmodus result (game_results.details). */
-export interface LearnDetails {
-  /** selected chapters, empty = all */
-  chapters: string[]
-  /** questions planned for the session */
-  planned: number
-  answered: number
-  correct: number
-  repeated: number
-  repeatedCorrect: number
-}
-
 interface LearnSummaryProps {
   subject: Subject
   state: LearnState

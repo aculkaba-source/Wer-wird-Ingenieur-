@@ -1,22 +1,25 @@
 import Dexie, { type EntityTable } from 'dexie'
 
 /**
- * Local learning state (IndexedDB). Field names follow the planned Supabase tables
- * (card_progress, game_results, user_stats) so the sync in phase 3 can map them 1:1.
+ * Local learning state (IndexedDB). The app works fully offline with it; when signed in, the
+ * sync (src/sync) mirrors it to the Supabase tables card_progress, game_results and user_stats.
  */
 
-export type GameMode = 'millionaire' | 'learn'
+/** carryover: balance from before phase 3 that no stored round accounted for (hidden in lists) */
+export type GameMode = 'millionaire' | 'learn' | 'carryover'
 
 export interface GameResult<Details = unknown> {
-  /** UUID, so results from several devices never collide when synced later */
+  /** UUID, so results from several devices never collide */
   id: string
   mode: GameMode
   subjectId: string
-  /** euros won in this round */
+  /** euros earned in this round; the account balance is the sum of all scores */
   score: number
   details: Details
   /** ISO timestamp */
   createdAt: string
+  /** ISO timestamp of the last change (a Lernmodus round grows answer by answer) */
+  updatedAt: string
 }
 
 /** Learning state of one question: Leitner box, due date and answer statistics. */
@@ -47,13 +50,40 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = { newPerDay: 15 }
 
 export interface UserStats {
-  /** always LOCAL_USER until login exists */
+  /** always LOCAL_USER: the local database holds the state of one person */
   id: string
-  /** account balance in euros */
-  konto: number
+  /**
+   * account balance before phase 3; no longer maintained – the balance is now the sum of all
+   * game results (see getKonto)
+   */
+  konto?: number
   /** only stored values; missing ones fall back to DEFAULT_SETTINGS (settings page: phase 4) */
   settings?: Partial<Settings>
   updatedAt: string
+}
+
+export type SyncTable = 'card_progress' | 'game_results' | 'user_stats'
+
+/** A local change that still has to be uploaded. */
+export interface OutboxEntry {
+  /** `${table}/${rowKey}` */
+  key: string
+  table: SyncTable
+  /** questionId, result id or LOCAL_USER */
+  rowKey: string
+  /** ISO timestamp of the change; an entry is only removed if it was not changed again meanwhile */
+  queuedAt: string
+}
+
+export interface SyncMeta {
+  key: 'sync'
+  /** Supabase user the local state belongs to; null while signed out */
+  userId: string | null
+  email: string | null
+  /** per table: the highest server synced_at seen so far */
+  cursors: Partial<Record<SyncTable, string>>
+  /** ISO timestamp of the last completed sync */
+  lastSyncAt: string | null
 }
 
 export const LOCAL_USER = 'local'
@@ -62,6 +92,8 @@ export class AppDatabase extends Dexie {
   gameResults!: EntityTable<GameResult, 'id'>
   cardProgress!: EntityTable<CardProgress, 'questionId'>
   userStats!: EntityTable<UserStats, 'id'>
+  outbox!: EntityTable<OutboxEntry, 'key'>
+  meta!: EntityTable<SyncMeta, 'key'>
 
   constructor(name = 'wer-wird-ingenieur') {
     super(name)
@@ -83,7 +115,37 @@ export class AppDatabase extends Dexie {
             row.introducedOn ??= null
           }),
       )
+    // phase 3: sync. The balance becomes the sum of all results, so two devices can be merged
+    // without losing money; whatever the stored balance had in addition is kept as a carryover.
+    this.version(3)
+      .stores({ outbox: 'key, table', meta: 'key' })
+      .upgrade(async (tx) => {
+        const results = tx.table<GameResult>('gameResults')
+        await results.toCollection().modify((r: Partial<GameResult>) => {
+          r.updatedAt ??= r.createdAt
+        })
+        const stats = await tx.table<UserStats>('userStats').get(LOCAL_USER)
+        const sum = (await results.toArray()).reduce((s, r) => s + r.score, 0)
+        const missing = (stats?.konto ?? 0) - sum
+        if (missing > 0) {
+          const createdAt = new Date(0).toISOString()
+          await results.add({
+            id: newId(),
+            mode: 'carryover',
+            subjectId: '',
+            score: missing,
+            details: {},
+            createdAt,
+            updatedAt: new Date().toISOString(),
+          })
+        }
+      })
   }
 }
+
+export const newId = (): string =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
 
 export const db = new AppDatabase()
