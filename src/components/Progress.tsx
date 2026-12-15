@@ -13,7 +13,7 @@ export function ProgressBar({ value, label, className = '' }: { value: number; l
       className={`h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800 ${className}`}
     >
       <div
-        className="h-full rounded-full bg-accent-600 transition-[width] duration-500 dark:bg-accent-400"
+        className="h-full origin-left animate-bar-in rounded-full bg-accent-600 transition-[width] duration-500 dark:bg-accent-400"
         style={{ width: `${percent}%` }}
       />
     </div>

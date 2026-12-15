@@ -9,10 +9,12 @@ import { QuestionReview } from '../../components/QuestionReview.tsx'
 import { ChevronLeft, Shield } from '../../components/icons.tsx'
 import { newId } from '../../db/db.ts'
 import { getKonto, recordRoundAnswer, updateRoundDetails, type SurvivalDetails } from '../../db/repo.ts'
+import { celebrate } from '../../lib/confetti.ts'
 import { pluralize } from '../../lib/format.ts'
 import { formatEuro } from '../../lib/numbers.ts'
 import { pickSurvivalQuestion } from '../../lib/survival.ts'
 import type { Question, Subject } from '../../lib/schema.ts'
+import { playSound } from '../../lib/sound.ts'
 import { McChoices, NumericEntry } from '../learn/LearnAnswers.tsx'
 import {
   currentLevel,
@@ -84,6 +86,7 @@ export function SurvivalSession({ subject, pool, chapters, bestBefore, onRestart
     const last = after.log.at(-1)
     if (!last) return
     const correct = last.correct
+    playSound(correct ? 'right' : 'wrong')
     pending.current = pending.current
       .then(() =>
         recordRoundAnswer<SurvivalDetails>({
@@ -247,6 +250,11 @@ function SurvivalSummary({
   const wrong = state.outcome === 'wrong' ? state.log.at(-1) : undefined
   const wrongQuestion = wrong ? byId.get(wrong.questionId) : undefined
   const newRecord = run > bestBefore && run > 0
+  useEffect(() => {
+    if (!newRecord) return
+    playSound('win')
+    celebrate()
+  }, [newRecord])
   const title =
     state.outcome === 'exhausted'
       ? state.log.length === 0

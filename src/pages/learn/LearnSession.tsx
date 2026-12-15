@@ -8,6 +8,7 @@ import { AnswerFeedback } from '../../components/AnswerFeedback.tsx'
 import { ChevronLeft } from '../../components/icons.tsx'
 import { newId } from '../../db/db.ts'
 import { finishLearnRound, recordAnswer } from '../../db/repo.ts'
+import { playSound } from '../../lib/sound.ts'
 import { pointsFor } from '../../lib/learn.ts'
 import { applyAnswer, boxLabel, describeDue, type LeitnerState } from '../../lib/leitner.ts'
 import type { Subject } from '../../lib/schema.ts'
@@ -78,9 +79,10 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
     if (answeredRef.current === key) return
     answeredRef.current = key
     dispatch({ type: 'answer', given })
-    if (repeat) return
     const q = item.question
     const correct = isCorrectAnswer(q, given)
+    playSound(correct ? 'right' : 'wrong')
+    if (repeat) return
     recordAnswer({
       roundId,
       mode: kind,

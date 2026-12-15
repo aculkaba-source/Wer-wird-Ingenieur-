@@ -1,12 +1,15 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { QuestionList } from '../../components/QuestionList.tsx'
 import { QuestionReview } from '../../components/QuestionReview.tsx'
 import { Exam } from '../../components/icons.tsx'
 import type { SaveGameResult } from '../../db/repo.ts'
+import { celebrate } from '../../lib/confetti.ts'
 import { formatClock, formatGrade } from '../../lib/exam.ts'
 import { pluralize } from '../../lib/format.ts'
 import { formatEuro } from '../../lib/numbers.ts'
 import type { Subject } from '../../lib/schema.ts'
+import { playSound } from '../../lib/sound.ts'
 import { evaluateExam, type ExamState } from './examState.ts'
 
 interface ExamSummaryProps {
@@ -26,6 +29,13 @@ export function ExamSummary({ subject, state, gradeScale, saved, saveError, onRe
   const missed = state.items.map((item, i) => ({ item, entry: entries[i], n: i + 1 })).filter((x) => !x.entry.correct)
   const up = score.correct
   const down = score.answered - score.correct
+  // a very good grade (1,0 or 1,3) deserves a small celebration
+  const excellent = score.grade <= 1.3
+  useEffect(() => {
+    if (!excellent) return
+    playSound('win')
+    celebrate()
+  }, [excellent])
 
   return (
     <main className="safe-page mx-auto max-w-3xl">

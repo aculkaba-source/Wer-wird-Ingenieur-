@@ -8,9 +8,11 @@ interface MoneyLadderProps {
   current: number
   /** stages answered correctly */
   reached: number
+  /** stage that was just reached: glows briefly */
+  justReached?: number
 }
 
-export function MoneyLadder({ stages, current, reached }: MoneyLadderProps) {
+export function MoneyLadder({ stages, current, reached, justReached }: MoneyLadderProps) {
   const rows = Array.from({ length: stages }, (_, i) => stages - i)
   return (
     <ol className="flex flex-col gap-0.5 rounded-2xl border border-white/10 bg-black/25 p-2" aria-label="Gewinnleiter">
@@ -23,6 +25,8 @@ export function MoneyLadder({ stages, current, reached }: MoneyLadderProps) {
             key={stage}
             aria-current={isCurrent ? 'step' : undefined}
             className={`flex items-center justify-between rounded-lg px-3 py-1 text-sm tabular-nums transition-colors ${
+              stage === justReached ? 'animate-step-up' : ''
+            } ${
               isCurrent
                 ? 'bg-show-locked font-bold text-slate-950'
                 : safe

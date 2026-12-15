@@ -3,8 +3,9 @@
 Persönliche Lern-App im Stil einer Quiz-Show für das Maschinenbaustudium (Hochschule Landshut).
 Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch auf iPhone und PC.
 
-**Stand: Phase 4** – Millionär, Lernmodus, Prüfungssimulation, Survival und Schwächen-Training, dazu Karteikasten,
+**Stand: Phase 5** – Millionär, Lernmodus, Prüfungssimulation, Survival und Schwächen-Training, dazu Karteikasten,
 Konto mit Zielen, Streak, Abzeichen, Prüfungs-Countdown, Einstellungen sowie Login und Sync zwischen deinen Geräten.
+Die App lässt sich auf dem Home-Bildschirm installieren und funktioniert offline.
 Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 | Phase | Inhalt | Status |
@@ -13,7 +14,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 | 2 | Karteikasten (Leitner) und Lernmodus | ✅ |
 | 3 | Login und Sync zwischen Geräten | ✅ |
 | 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | ✅ |
-| 5 | Installierbare Web-App (offline), Animationen, Sounds | offen |
+| 5 | Installierbare Web-App (offline), Animationen, Sounds | ✅ |
 | 6 | Bestenliste mit Freunden | offen |
 
 ---
@@ -27,11 +28,12 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 3. [Befehle](#befehle)
 4. [Fragen hinzufügen](#fragen-hinzufügen)
 5. [Online stellen mit Vercel](#online-stellen-mit-vercel)
-6. [Login und Sync einrichten](#login-und-sync-einrichten)
+6. [Als App installieren und offline lernen](#als-app-installieren-und-offline-lernen)
+7. [Login und Sync einrichten](#login-und-sync-einrichten)
    - [So funktioniert der Sync](#so-funktioniert-der-sync)
    - [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
-7. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
-8. [Projektstruktur](#projektstruktur)
+8. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
+9. [Projektstruktur](#projektstruktur)
 
 ---
 
@@ -95,6 +97,13 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   Einrichtung: siehe [Login und Sync einrichten](#login-und-sync-einrichten).
 - **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
 - **Hell- und Dunkelmodus** folgen der Systemeinstellung; die Show-Optik gibt es nur im Millionär-Modus.
+- **Installierbar und offline nutzbar** (siehe [Als App installieren](#als-app-installieren-und-offline-lernen)).
+- **Animationen:** Seiten blenden weich ein, Balken wachsen, das Konto zählt nach einer Runde hoch, falsche Antworten
+  wackeln kurz, auf der Gewinnleiter leuchtet die erreichte Stufe auf. Konfetti gibt es für die Million, neue
+  Abzeichen, einen neuen Survival-Rekord und eine Prüfung mit 1,0 oder 1,3. Ist auf dem Gerät „Bewegung reduzieren“
+  eingeschaltet, bleiben die Animationen aus.
+- **Töne** (optional, standardmäßig aus): eigene, dezente Klänge beim Einloggen, bei richtigen und falschen Antworten,
+  Jokern, Gewinnen und Abzeichen. Einschalten unter Einstellungen → Töne; die Einstellung gilt pro Gerät.
 - Am PC: Tasten **A–D** (oder 1–4) wählen eine Antwort, **Enter** loggt ein bzw. geht weiter.
 
 Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetypen, alle Schwierigkeitsgrade).
@@ -256,6 +265,8 @@ Für alle sechs Fächer liegen schon leere Dateien bereit (`"questions": []`). D
 
 Bild (PNG, JPG oder SVG) nach `public/data/images/<fach-id>/` legen und in der Frage z. B.
 `"image": "statik/balken1.png"` eintragen. Skizzen mit weißem Hintergrund sehen auch im Dunkelmodus gut aus.
+Alle Bilder werden für den Offline-Modus auf dem Gerät gespeichert. Halte sie deshalb klein (unter 2 MB pro Bild;
+größere Bilder funktionieren nur online).
 
 ### Fragen prüfen
 
@@ -347,14 +358,49 @@ gibt es eine eigene **Vorschau-Adresse**, damit du Änderungen vor dem Übernehm
    schon existiert: Das Projekt ist angelegt – einfach <https://vercel.com/dashboard> öffnen und dort weitermachen.
 8. Ist `main` noch leer, schlägt der erste Aufbau fehl („Error“) oder es gibt noch keinen. Das ist normal und erledigt
    sich mit dem Merge des ersten Pull Requests.
-9. Die Adresse auf dem iPad in Safari öffnen. Tipp: Über **Teilen → Zum Home-Bildschirm** bekommst du schon jetzt ein
-   Symbol. Als richtige, offline-fähige App mit eigenem Icon lässt sie sich ab Phase 5 installieren.
+9. Die Adresse auf dem iPad in Safari öffnen und die App auf den Home-Bildschirm legen (siehe
+   [Als App installieren](#als-app-installieren-und-offline-lernen)).
 
 ### Vorschau eines Pull Requests auf dem iPad öffnen
 
 Sobald Vercel verbunden ist, schreibt es in jeden Pull Request auf GitHub einen Kommentar mit einem **Preview**-Link.
 Diesen Link auf dem iPad öffnen. Wenn alles passt, den Pull Request auf GitHub mit **Merge pull request** übernehmen –
 dann wird die Hauptadresse automatisch aktualisiert.
+
+---
+
+## Als App installieren und offline lernen
+
+**iPad und iPhone (Safari):**
+
+1. Die App-Adresse in Safari öffnen.
+2. Auf **Teilen** tippen (Quadrat mit Pfeil nach oben) und **„Zum Home-Bildschirm“** wählen. Den Namen
+   („Ingenieur“) kannst du dabei ändern. Dann **Hinzufügen**.
+3. Die App über das neue Symbol starten. Sie läuft im Vollbild ohne Safari-Leiste.
+4. **Einmal anmelden** (Startseite → oben „Anmelden“): Die installierte App hat ihren eigenen Speicher, getrennt
+   von Safari. Nach der Anmeldung ist dein Lernstand sofort wieder da.
+
+Hattest du schon ein altes Symbol auf dem Home-Bildschirm, lösche es (lange drücken → entfernen) und lege es wie oben
+neu an. Erst dann bekommt es das neue Icon und den Vollbild-Modus.
+
+**PC (Chrome oder Edge):** In der Adressleiste erscheint ein Installieren-Symbol, oder du nutzt den Knopf
+„App installieren“ auf der Startseite.
+
+**Offline:** Nach dem ersten Start speichert die App sich selbst, alle Fragen und Bilder auf dem Gerät. Ohne Internet
+funktioniert dann alles – nur der Sync wartet, bis du wieder online bist. Die Meldung „Die App funktioniert jetzt auch
+offline.“ zeigt an, dass das Speichern geklappt hat.
+
+**Updates:** Gibt es eine neue Version (z. B. nach einem Merge), erscheint oben **„Neue Version verfügbar“**. Mit
+**Aktualisieren** lädt die App neu; mit **Später** kommt die neue Version beim nächsten Start der App. Eine laufende
+Runde wird also nie mitten im Spiel unterbrochen. Welche Version gerade läuft, steht ganz unten in den Einstellungen.
+Neue Fragen erscheinen online auch ohne Aktualisieren: Die App lädt die Fragendateien bei jedem Start frisch und nimmt
+nur offline die zuletzt geladene Version.
+
+**App-Icon ändern:** Die Vorlage ist `public/icons/app-icon.svg`. Die PNG-Dateien daneben (`pwa-192.png`,
+`pwa-512.png`, `apple-touch-icon.png`, `favicon-32.png`) sind daraus erzeugt und müssen bei einer Änderung neu
+erzeugt werden (z. B. Claude Code darum bitten).
+
+---
 
 ## Login und Sync einrichten
 
@@ -506,7 +552,8 @@ Bist du angemeldet, liegt eine Kopie davon in deinem Supabase-Konto, und alle Ge
 Gut zu wissen: Safari kann gespeicherte Website-Daten löschen, wenn du die Seite mehrere Wochen nicht öffnest. Mit
 Anmeldung ist das kein Problem – einfach wieder anmelden, und der Lernstand ist zurück.
 
-Die Fragen selbst liegen als Dateien im Repository und werden bei jedem Start frisch geladen.
+Die Fragen selbst liegen als Dateien im Repository. Die App lädt sie bei jedem Start frisch und hält eine Kopie für
+den Offline-Modus bereit.
 
 ---
 
@@ -514,6 +561,7 @@ Die Fragen selbst liegen als Dateien im Repository und werden bei jedem Start fr
 
 ```
 public/data/                 Fächer, Fragen und Bilder (siehe „Fragen hinzufügen“)
+public/icons/                App-Icon (Vorlage app-icon.svg und daraus erzeugte PNG-Dateien)
 scripts/validate-questions.ts  Prüfskript für die Fragendateien
 src/
   lib/                       Kernlogik ohne Oberfläche (mit Tests *.test.ts)
@@ -531,10 +579,13 @@ src/
     jokers.ts                  50:50, Publikum, Schätzbereich
     numbers.ts                 Zahleneingabe, Toleranz, deutsche Zahlenformate
     math.ts                    Formeln (KaTeX)
+    sound.ts                   Optionale Töne (Web Audio, ohne Audiodateien)
+    confetti.ts                Konfetti für große Momente
+    install.ts                 Installiert? Wie installieren (iPad/iPhone, PC)?
   db/                        Lokaler Speicher (Dexie/IndexedDB)
   sync/                      Login und Sync mit Supabase (Abgleich mit Tests, Anmeldung, Status)
   data/                      Laden der Fragendateien, Hooks für den Lernstand
-  components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog …)
+  components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog, Update-Hinweis …)
   pages/                     Seiten: Start, Fach, Fragen-Check, Millionär, Lernmodus, Prüfung, Survival,
                              Schwächen-Training, Einstellungen, Abzeichen, Sync
 supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, siehe „Login und Sync einrichten“)
@@ -543,4 +594,4 @@ supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, sieh
 vercel.json                  Weiterleitung aller Seiten auf die App (für Vercel)
 ```
 
-Technik: Vite, React, TypeScript, Tailwind CSS, KaTeX, Dexie, Supabase, zod, Vitest.
+Technik: Vite, React, TypeScript, Tailwind CSS, KaTeX, Dexie, Supabase, zod, Vitest, vite-plugin-pwa (Workbox).

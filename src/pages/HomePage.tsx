@@ -6,6 +6,8 @@ import type { SubjectData } from '../data/loader.ts'
 import { useMotivation, type Motivation } from '../data/useMotivation.ts'
 import { useLeitnerStates, useToday } from '../data/useProgress.ts'
 import { useSettings } from '../data/useSettings.ts'
+import { CountUp } from '../components/CountUp.tsx'
+import { InstallHint } from '../components/InstallHint.tsx'
 import { ProgressBar } from '../components/Progress.tsx'
 import { SyncBadge } from '../components/SyncBadge.tsx'
 import type { GameResult } from '../db/db.ts'
@@ -67,6 +69,8 @@ export function HomePage() {
           </Link>
         </div>
       </header>
+
+      <InstallHint />
 
       {motivation && <Dashboard motivation={motivation} />}
 
@@ -146,7 +150,7 @@ function Dashboard({ motivation: m }: { motivation: Motivation }) {
           <div>
             <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Dein Konto</p>
             <p className="text-3xl font-bold tabular-nums sm:text-4xl" data-testid="konto">
-              {formatEuro(m.konto)}
+              <CountUp value={m.konto} memoryKey="konto" format={formatEuro} />
             </p>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">

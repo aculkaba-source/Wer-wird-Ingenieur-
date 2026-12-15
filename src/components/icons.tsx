@@ -178,6 +178,34 @@ export const Medal = (p: IconProps) => (
 )
 
 /** Own logo: a gear with a question mark (no TV-show artwork). */
+export const Share = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3v12M8 7l4-4 4 4" />
+    <path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" />
+  </svg>
+)
+
+export const Download = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3v12M7 10l5 5 5-5" />
+    <path d="M5 21h14" />
+  </svg>
+)
+
+export const Volume = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M11 5 6 9H3v6h3l5 4z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+  </svg>
+)
+
+export const Info = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 8h.01" />
+  </svg>
+)
+
 export const Logo = ({ size = 40, ...rest }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" {...rest}>
     {/* teeth: a thick dashed ring; 12 teeth on a circumference of 2·π·19 ≈ 119.4 */}

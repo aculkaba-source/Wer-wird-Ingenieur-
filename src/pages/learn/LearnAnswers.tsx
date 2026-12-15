@@ -56,7 +56,9 @@ export function McChoices({ question: q, order, entry, onAnswer }: McChoicesProp
             onClick={() => onAnswer(answerIndex)}
             data-state={st}
             data-answer-index={answerIndex}
-            className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-lg leading-snug transition select-none active:scale-[0.99] disabled:cursor-default disabled:active:scale-100 ${CHOICE_STYLES[st]}`}
+            className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-lg leading-snug transition select-none active:scale-[0.99] disabled:cursor-default disabled:active:scale-100 ${CHOICE_STYLES[st]} ${
+              st === 'wrong' ? 'animate-shake' : st === 'right' && entry?.correct ? 'animate-right-glow' : ''
+            }`}
           >
             <span
               className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${LETTER_STYLES[st]}`}
@@ -116,7 +118,11 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
         >
           ±
         </button>
-        <div className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl border-2 px-4 transition ${frame}`}>
+        <div
+          className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl border-2 px-4 transition ${frame} ${
+            !answered ? '' : entry.correct ? 'animate-right-glow' : 'animate-shake'
+          }`}
+        >
           <input
             id="learn-input"
             type="text"

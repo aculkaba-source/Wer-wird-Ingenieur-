@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMotivation } from '../data/useMotivation.ts'
 import { awardBadges } from '../db/repo.ts'
+import { celebrate } from '../lib/confetti.ts'
+import { playSound } from '../lib/sound.ts'
 
 /**
  * Stores badges as soon as they are reached (so they stay even if, say, mastered questions drop
@@ -20,7 +22,10 @@ export function BadgeWatcher() {
     awardBadges(fresh)
       .then((added) => {
         const shown = fresh.filter((b) => added.includes(b.id))
-        if (shown.length > 0) setAnnounced(shown.map((b) => ({ icon: b.icon, title: b.title })))
+        if (shown.length === 0) return
+        setAnnounced(shown.map((b) => ({ icon: b.icon, title: b.title })))
+        playSound('badge')
+        celebrate(70)
       })
       .catch((e: unknown) => console.error(e))
       .finally(() => {
