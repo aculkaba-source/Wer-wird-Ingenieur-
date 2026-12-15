@@ -248,11 +248,14 @@ gibt es eine eigene **Vorschau-Adresse**, damit du Änderungen vor dem Übernehm
 3. Unter **Import Git Repository** erscheint `Wer-wird-Ingenieur-`. Falls nicht: **Adjust GitHub App Permissions**
    anklicken und dem Repository den Zugriff erlauben.
 4. Bei `Wer-wird-Ingenieur-` auf **Import** klicken.
-5. Die Einstellungen erkennt Vercel selbst – bitte nur kontrollieren:
-   - **Framework Preset:** Vite
+5. Einstellungen kontrollieren:
+   - **Framework Preset:** **Vite** – steht dort „Other“, Vite aus der Liste auswählen. (Das passiert, solange die App
+     noch nicht auf `main` liegt, also vor dem ersten Merge.)
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
    - **Environment Variables:** für Phase 1 keine nötig.
+   - Ist `main` noch leer, schlägt dieser erste Aufbau fehl („Error“). Das ist normal und erledigt sich mit dem Merge
+     des ersten Pull Requests.
 6. Auf **Deploy** klicken und ca. eine Minute warten. Danach zeigt Vercel die Adresse an,
    z. B. `https://wer-wird-ingenieur.vercel.app`.
 7. Die Adresse auf dem iPad in Safari öffnen. Tipp: Über **Teilen → Zum Home-Bildschirm** bekommst du schon jetzt ein
