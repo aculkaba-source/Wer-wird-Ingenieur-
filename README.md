@@ -13,6 +13,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 | 3 | Login per E-Mail-Code und Sync zwischen Geräten | ✅ |
 | 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | offen |
 | 5 | Installierbare Web-App (offline), Animationen, Sounds | offen |
+| 6 | Bestenliste mit Freunden | offen |
 
 ---
 

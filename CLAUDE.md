@@ -8,7 +8,7 @@ Eine persönliche Lern-Web-App im Stil von „Wer wird Millionär?“ für Lucas
 
 - Hauptgerät: **iPad** (Safari, auch als Web-App auf dem Homescreen). Außerdem iPhone und PC.
 - Der Lernstand ist auf allen Geräten **synchron** (ab Phase 3).
-- Vorerst nur ein Nutzer (Luca). Die Architektur soll später weitere Nutzer zulassen, ohne Umbau.
+- Vorerst nur ein Nutzer (Luca). Ab Phase 6 können Freunde über die Bestenliste mitmachen. Die Architektur lässt weitere Nutzer ohne Umbau zu.
 
 ## 2. Arbeitsweise für Claude Code
 
@@ -197,6 +197,19 @@ Startseite → Fach wählen → optional Kapitel filtern → Modus wählen → s
 - **Abzeichen**, z. B. erste Million, 7-Tage-Streak, Fach zu 50 % / 100 % gemeistert, 100 / 1.000 beantwortete Fragen, fehlerfreie Prüfungssimulation.
 - **Startseite (Dashboard):** pro Fach Fortschrittsbalken, Anzahl heute fälliger Fragen und Countdown bis zur Prüfung, dazu Konto und Streak.
 
+### 8.1 Bestenliste (ab Phase 6)
+
+Freunde (z. B. aus dem Semester) lernen mit derselben App und spornen sich gegenseitig an.
+
+- **Freiwillig und nur mit Spitznamen:** Wer mitmachen will, wählt einen Spitznamen. In der Bestenliste stehen nur Spitzname und Punkte, nie E-Mail-Adresse oder Lernstand der anderen. Den Spitznamen ändern und aus der Bestenliste austreten geht jederzeit.
+- **Wochenliga** als Hauptwertung: Punkte der laufenden Woche, gezählt wie beim Konto. Neustart jeden Montag um 4:00 Uhr deutscher Zeit (passend zum Lerntag). Dazu Ansichten für Streak und „% gemeistert“ pro Fach.
+- Eigene Seite „Bestenliste“, erreichbar von der Startseite. Der eigene Eintrag ist hervorgehoben.
+- **Mitmachen ohne Anmeldung:** Freunde bekommen im Hintergrund ein anonymes Supabase-Konto (Anonymous Sign-In). Sie sehen keinen Login, sondern geben einmal Spitzname und Beitrittscode ein. Ihr Lernstand gilt nur in diesem Browser; löscht Safari die Website-Daten, fangen sie neu an.
+- **Beitrittscode:** Nur wer den Code kennt, erscheint in der Bestenliste. Die Datenbank prüft den Code, nicht die App. Luca legt den Code in Supabase fest und kann ihn ändern.
+- Luca bleibt mit seinem normalen Konto (E-Mail-Code) angemeldet und steht ganz normal in der Bestenliste.
+- **Alternative**, falls Freunde auf mehreren Geräten lernen wollen: Passwort-Login, die Konten legt Luca in Supabase an. Zu Beginn der Phase mit Luca entscheiden.
+- Keine zusätzlichen Kosten: kein E-Mail-Versand an andere, keine eigene Domain.
+
 ## 9. Design: modern und clean
 
 - Ruhige Oberfläche mit Karten, viel Weißraum und einer Akzentfarbe. Hell- und Dunkelmodus folgen der Systemeinstellung.
@@ -227,12 +240,20 @@ Der Lernstand liegt in IndexedDB (Dexie). Die App funktioniert vollständig offl
 - Supabase-Projekt in der Region **EU (Frankfurt)**.
 - **Row Level Security** auf allen Tabellen: Jeder Nutzer liest und schreibt nur Zeilen mit `user_id = auth.uid()`.
 - Im Frontend nur der öffentliche Anon-Key (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`), **niemals** der Service-Role-Key.
-- Gespeichert werden nur die E-Mail-Adresse und der Lernstand, keine weiteren persönlichen Daten.
-- Nach Lucas erster Anmeldung: Luca Schritt für Schritt anleiten, in Supabase neue Registrierungen zu deaktivieren.
+- Gespeichert werden nur die E-Mail-Adresse und der Lernstand (ab Phase 6 zusätzlich der freiwillige Spitzname), keine weiteren persönlichen Daten.
+- Nach Lucas erster Anmeldung: Luca Schritt für Schritt anleiten, in Supabase neue Registrierungen zu deaktivieren (in Phase 6 wieder öffnen, siehe 10.5).
 
 ### 10.4 Pausieren verhindern
 
 Supabase pausiert kostenlose Projekte nach einer Woche ohne Datenbankaktivität. Lege eine GitHub Action an, die alle 3 Tage eine leichte Anfrage an eine eigene `ping()`-Funktion schickt. Die Zugangsdaten liegen als GitHub-Secrets; erkläre Luca, wie er sie einträgt.
+
+### 10.5 Bestenliste (ab Phase 6)
+
+- Row Level Security auf den Lernstand-Tabellen bleibt unverändert. Die Bestenliste liest nur über eine eigene Tabelle bzw. Datenbankfunktion, die ausschließlich Spitzname und Punkte liefert.
+- Anonyme Konten gibt es nur, solange in Supabase neue Registrierungen erlaubt sind (der Schalter „Allow new users to sign up“ sperrt auch anonyme Konten). Für Phase 6 werden Registrierungen deshalb wieder geöffnet. Den Schutz übernimmt der Beitrittscode, optional zusätzlich ein kostenloses CAPTCHA (z. B. Cloudflare Turnstile) gegen Bots.
+- Plausibilitätsprüfung in der Datenbank: Unmögliche Punktzahlen werden abgelehnt (z. B. mehr als 1.000.000 € in einer Millionär-Runde). Vollständiger Schutz vor Schummeln ist nicht das Ziel.
+- Luca kann Einträge und Spitznamen in Supabase löschen.
+- Kurzer Datenschutzhinweis in der App. Jeder kann sein Konto samt aller Daten selbst löschen.
 
 ## 11. Phasen
 
@@ -267,6 +288,14 @@ Supabase pausiert kostenlose Projekte nach einer Woche ohne Datenbankaktivität.
 - PWA (Homescreen-Icon, offline), Animationen, optionale Sounds
 - Optional: Editor in der App für eigene Fragen (gespeichert in Supabase)
 
+**Phase 6 – Bestenliste mit Freunden**
+
+- Setzt Phase 4 voraus (Punkte aus allen Modi, Streak).
+- Bestenliste nach Abschnitt 8.1 und 10.5: Spitzname, Wochenliga, Streak, „% gemeistert“ pro Fach
+- Mitmachen ohne Anmeldung (anonymes Konto im Hintergrund) mit Beitrittscode; Passwort-Login als Alternative, Entscheidung zu Beginn der Phase
+- Plausibilitätsprüfung der Punkte, Datenschutzhinweis, Konto löschen
+- Anleitung für Luca: anonyme Anmeldung aktivieren, Registrierungen wieder öffnen, Beitrittscode festlegen, Link an Freunde schicken
+
 ## 12. Fertig heißt (für jede Phase)
 
 - `npm run build`, `npm test` und `npm run validate-questions` laufen ohne Fehler.
@@ -275,5 +304,5 @@ Supabase pausiert kostenlose Projekte nach einer Woche ohne Datenbankaktivität.
 
 ## 13. Bewusst nicht enthalten (vorerst)
 
-- Kein Mehrspieler-Modus und keine Teilen-Funktion
+- Kein Mehrspieler-Modus (live gegeneinander spielen) und keine Teilen-Funktion für einzelne Ergebnisse. Freunde machen nur über die Bestenliste (Phase 6) mit.
 - Keine Fragengenerierung per KI innerhalb der App
