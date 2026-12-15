@@ -4,13 +4,12 @@ import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
 import { MathText } from '../../components/MathText.tsx'
 import { ProgressBar } from '../../components/Progress.tsx'
 import { QuestionImage } from '../../components/QuestionImage.tsx'
-import { AnswerText } from '../../components/QuestionReview.tsx'
+import { AnswerFeedback } from '../../components/AnswerFeedback.tsx'
 import { ChevronLeft } from '../../components/icons.tsx'
 import { newId } from '../../db/db.ts'
 import { finishLearnRound, recordAnswer } from '../../db/repo.ts'
 import { pointsFor } from '../../lib/learn.ts'
 import { applyAnswer, boxLabel, describeDue, type LeitnerState } from '../../lib/leitner.ts'
-import { formatEuro } from '../../lib/numbers.ts'
 import type { Subject } from '../../lib/schema.ts'
 import { McChoices, NumericEntry } from './LearnAnswers.tsx'
 import {
@@ -20,8 +19,10 @@ import {
   initLearn,
   mainLog,
   reshuffle,
+  ROUND_NAMES,
   wrongItems,
   type LearnItem,
+  type LearnKind,
 } from './learnState.ts'
 import { LearnSummary } from './LearnSummary.tsx'
 
@@ -31,9 +32,11 @@ interface LearnSessionProps {
   chapters: string[]
   /** learning day the session belongs to */
   today: string
+  /** default: learn */
+  kind?: LearnKind
 }
 
-export function LearnSession({ subject, items, chapters, today }: LearnSessionProps) {
+export function LearnSession({ subject, items, chapters, today, kind = 'learn' }: LearnSessionProps) {
   const [state, dispatch] = useReducer(learnReducer, items, initLearn)
   const [confirmEnd, setConfirmEnd] = useState(false)
   const [saveError, setSaveError] = useState(false)
@@ -80,13 +83,14 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
     const correct = isCorrectAnswer(q, given)
     recordAnswer({
       roundId,
+      mode: kind,
       chapters,
       planned: state.items.length,
       questionId: q.id,
       subjectId: subject.id,
       correct,
       points: correct ? pointsFor(q) : 0,
-      introduced: item.start.box === 0,
+      introduced: kind === 'learn' && item.start.box === 0,
     }).catch((e: unknown) => {
       console.error(e)
       setSaveError(true)
@@ -112,7 +116,7 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
   }, [state.phase, item, confirmEnd])
 
   if (state.phase === 'finished') {
-    return <LearnSummary subject={subject} state={state} saveError={saveError} />
+    return <LearnSummary subject={subject} state={state} saveError={saveError} kind={kind} />
   }
 
   if (state.phase === 'intermission') {
@@ -205,55 +209,26 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
       )}
 
       {entry && (
-        <div
+        <AnswerFeedback
           ref={feedbackRef}
-          role="status"
-          className={`card animate-pop space-y-3 border-l-4 ${
-            entry.correct ? 'border-l-emerald-500' : 'border-l-red-500'
-          }`}
-        >
-          <p
-            className={`flex flex-wrap items-baseline gap-x-3 text-2xl font-bold ${
-              entry.correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'
-            }`}
-          >
-            {entry.correct ? 'Richtig!' : 'Leider falsch.'}
-            {entry.points > 0 && (
-              <span className="text-base font-semibold text-slate-600 dark:text-slate-300">
-                +{formatEuro(entry.points)}
-              </span>
-            )}
-          </p>
-          {!entry.correct && (
-            <p>
-              Richtig wäre: <AnswerText question={q} value={q.type === 'mc' ? q.correct : q.solution} />
-            </p>
-          )}
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            {repeat
+          question={q}
+          correct={entry.correct}
+          points={entry.points}
+          note={
+            repeat
               ? 'Wiederholung – zählt nicht für den Karteikasten.'
-              : describeMove(item.start, applyAnswer(item.start, entry.correct ? 'correct' : 'wrong', today), today)}
-          </p>
-          <div className="rounded-xl bg-slate-50 p-3 leading-relaxed text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
-            <MathText text={q.explanation} />
-            {q.source && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Quelle: {q.source}</p>}
-          </div>
-          <div className="flex justify-end pt-1">
-            <button
-              type="button"
-              autoFocus
-              className="btn-primary w-full sm:w-auto"
-              onClick={() => dispatch({ type: 'next' })}
-            >
-              {isLast ? (repeat || wrongItems(state).length === 0 ? 'Zur Auswertung' : 'Weiter') : 'Nächste Frage'}
-            </button>
-          </div>
-        </div>
+              : describeMove(item.start, applyAnswer(item.start, entry.correct ? 'correct' : 'wrong', today), today)
+          }
+          nextLabel={
+            isLast ? (repeat || wrongItems(state).length === 0 ? 'Zur Auswertung' : 'Weiter') : 'Nächste Frage'
+          }
+          onNext={() => dispatch({ type: 'next' })}
+        />
       )}
 
       <ConfirmDialog
         open={confirmEnd}
-        title="Lernrunde beenden?"
+        title={`${ROUND_NAMES[kind]} beenden?`}
         confirmLabel="Beenden"
         cancelLabel="Weiterlernen"
         onCancel={() => setConfirmEnd(false)}
@@ -262,7 +237,8 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
           dispatch({ type: 'finish' })
         }}
       >
-        Deine bisherigen Antworten sind schon gespeichert. Die übrigen Fragen bleiben fällig.
+        Deine bisherigen Antworten sind schon gespeichert.
+        {kind === 'learn' && ' Die übrigen Fragen bleiben fällig.'}
       </ConfirmDialog>
     </main>
   )

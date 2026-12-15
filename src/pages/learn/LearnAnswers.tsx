@@ -3,7 +3,12 @@ import { MathText } from '../../components/MathText.tsx'
 import { formatNumber, parseNumberInput } from '../../lib/numbers.ts'
 import type { McQuestion, NumericQuestion } from '../../lib/schema.ts'
 import { LETTERS } from '../millionaire/gameState.ts'
-import type { LearnLogEntry } from './learnState.ts'
+
+/** The answer once given: what was entered and whether it was right. */
+export interface GivenAnswer {
+  given: number
+  correct: boolean
+}
 
 type ChoiceState = 'idle' | 'right' | 'wrong' | 'dimmed'
 
@@ -26,7 +31,7 @@ interface McChoicesProps {
   question: McQuestion
   order: number[]
   /** the answer of this question once given */
-  entry: LearnLogEntry | undefined
+  entry: GivenAnswer | undefined
   onAnswer: (answerIndex: number) => void
 }
 
@@ -68,7 +73,7 @@ export function McChoices({ question: q, order, entry, onAnswer }: McChoicesProp
 
 interface NumericEntryProps {
   question: NumericQuestion
-  entry: LearnLogEntry | undefined
+  entry: GivenAnswer | undefined
   onAnswer: (value: number) => void
 }
 

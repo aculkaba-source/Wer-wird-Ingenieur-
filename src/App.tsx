@@ -1,12 +1,18 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { BadgeWatcher } from './components/BadgeWatcher.tsx'
 import { AppDataProvider } from './data/AppDataContext.tsx'
+import { BadgesPage } from './pages/BadgesPage.tsx'
+import { ExamPage } from './pages/exam/ExamPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LearnPage } from './pages/learn/LearnPage.tsx'
 import { MillionairePage } from './pages/millionaire/MillionairePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { QuestionCheckPage } from './pages/QuestionCheckPage.tsx'
+import { SettingsPage } from './pages/SettingsPage.tsx'
 import { SubjectPage } from './pages/SubjectPage.tsx'
+import { SurvivalPage } from './pages/survival/SurvivalPage.tsx'
 import { SyncPage } from './pages/SyncPage.tsx'
+import { WeaknessPage } from './pages/weakness/WeaknessPage.tsx'
 import { SyncProvider } from './sync/SyncProvider.tsx'
 import { ScrollToTop } from './components/ScrollToTop.tsx'
 
@@ -21,10 +27,16 @@ export default function App() {
             <Route path="/fach/:subjectId" element={<SubjectPage />} />
             <Route path="/fach/:subjectId/millionaer" element={<MillionairePage />} />
             <Route path="/fach/:subjectId/lernen" element={<LearnPage />} />
+            <Route path="/fach/:subjectId/pruefung" element={<ExamPage />} />
+            <Route path="/fach/:subjectId/survival" element={<SurvivalPage />} />
+            <Route path="/fach/:subjectId/schwaechen" element={<WeaknessPage />} />
             <Route path="/fragen-check" element={<QuestionCheckPage />} />
             <Route path="/sync" element={<SyncPage />} />
+            <Route path="/einstellungen" element={<SettingsPage />} />
+            <Route path="/abzeichen" element={<BadgesPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+          <BadgeWatcher />
         </AppDataProvider>
       </SyncProvider>
     </BrowserRouter>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import { MathText } from '../../components/MathText.tsx'
+import { QuestionList } from '../../components/QuestionList.tsx'
 import { QuestionReview } from '../../components/QuestionReview.tsx'
-import { Check, ChevronDown, Cross, Trophy } from '../../components/icons.tsx'
+import { Trophy } from '../../components/icons.tsx'
 import type { JokerKind } from '../../lib/jokers.ts'
 import { MAX_STAGES, prizeForStage } from '../../lib/millionaire.ts'
 import { formatEuro } from '../../lib/numbers.ts'
@@ -103,41 +103,22 @@ export function MillionaireSummary({ subject, state, konto, saveError, onRestart
       {state.log.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-3 text-lg font-bold">Alle Fragen dieser Runde</h2>
-          <ul className="card divide-y divide-slate-100 p-0 dark:divide-slate-800">
-            {state.log.map((l) => {
+          <QuestionList
+            entries={state.log.flatMap((l) => {
               const q = questionById.get(l.questionId)
-              if (!q) return null
-              return (
-                <li key={l.questionId}>
-                  <details className="group">
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
-                      {l.correct ? (
-                        <Check
-                          size={20}
-                          className="shrink-0 text-emerald-600 dark:text-emerald-400"
-                          aria-label="richtig"
-                        />
-                      ) : (
-                        <Cross size={20} className="shrink-0 text-red-600 dark:text-red-400" aria-label="falsch" />
-                      )}
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm text-slate-500 dark:text-slate-400">
-                          Frage {l.stage} · {formatEuro(prizeForStage(l.stage))} · {q.chapter}
-                        </span>
-                        <span className="line-clamp-2">
-                          <MathText text={q.question} />
-                        </span>
-                      </span>
-                      <ChevronDown size={18} className="shrink-0 text-slate-400 transition group-open:rotate-180" />
-                    </summary>
-                    <div className="px-5 pb-4">
-                      <QuestionReview question={q} given={l.given} correct={l.correct} />
-                    </div>
-                  </details>
-                </li>
-              )
+              return q
+                ? [
+                    {
+                      key: l.questionId,
+                      question: q,
+                      label: `Frage ${l.stage} · ${formatEuro(prizeForStage(l.stage))} · ${q.chapter}`,
+                      given: l.given,
+                      correct: l.correct,
+                    },
+                  ]
+                : []
             })}
-          </ul>
+          />
         </section>
       )}
 

@@ -128,6 +128,55 @@ export const CloudOff = (p: IconProps) => (
   </svg>
 )
 
+export const Clock = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+)
+
+export const Settings = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+)
+
+export const Flame = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.4 1.6 1.2 2.8 2.5 2.8Z" />
+  </svg>
+)
+
+export const Shield = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z" />
+  </svg>
+)
+
+export const Target = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1" />
+  </svg>
+)
+
+/** mortarboard (Prüfungssimulation) */
+export const Exam = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M21.4 10.9a1 1 0 0 0 0-1.8L12.8 5.2a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0Z" />
+    <path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+  </svg>
+)
+
+export const Medal = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M7.2 15 2.7 7.4a2 2 0 0 1 .2-2.3L4.4 3.6A2 2 0 0 1 5.8 3h12.4a2 2 0 0 1 1.4.6l1.5 1.5a2 2 0 0 1 .2 2.3L16.8 15M11 12 5.1 2.2M13 12l5.9-9.8M8 7h8" />
+    <circle cx="12" cy="17" r="5" />
+  </svg>
+)
+
 /** Own logo: a gear with a question mark (no TV-show artwork). */
 export const Logo = ({ size = 40, ...rest }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" {...rest}>

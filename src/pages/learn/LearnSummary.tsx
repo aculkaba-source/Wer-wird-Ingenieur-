@@ -6,15 +6,16 @@ import { getKonto } from '../../db/repo.ts'
 import { pluralize } from '../../lib/format.ts'
 import { formatEuro } from '../../lib/numbers.ts'
 import type { Subject } from '../../lib/schema.ts'
-import { mainLog, type LearnState } from './learnState.ts'
+import { mainLog, ROUND_NAMES, type LearnKind, type LearnState } from './learnState.ts'
 
 interface LearnSummaryProps {
   subject: Subject
   state: LearnState
   saveError: boolean
+  kind: LearnKind
 }
 
-export function LearnSummary({ subject, state, saveError }: LearnSummaryProps) {
+export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryProps) {
   const konto = useLiveQuery(() => getKonto(), [], null)
   const main = mainLog(state)
   const correct = main.filter((l) => l.correct).length
@@ -30,7 +31,11 @@ export function LearnSummary({ subject, state, saveError }: LearnSummaryProps) {
       <main className="safe-page mx-auto max-w-2xl">
         <section className="card mt-6 text-center">
           <h1 className="text-2xl font-bold">Keine Frage beantwortet</h1>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">Deine fälligen Fragen warten weiter auf dich.</p>
+          <p className="mt-2 text-slate-600 dark:text-slate-300">
+            {kind === 'learn'
+              ? 'Deine fälligen Fragen warten weiter auf dich.'
+              : 'Deine Schwächen warten weiter auf dich.'}
+          </p>
           <Link to={`/fach/${subject.id}`} className="btn-primary mt-6">
             Zur Fachübersicht
           </Link>
@@ -44,7 +49,7 @@ export function LearnSummary({ subject, state, saveError }: LearnSummaryProps) {
       <section className="card animate-pop text-center">
         <Check size={40} className="mx-auto text-emerald-600 dark:text-emerald-400" />
         <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-          {complete ? 'Lernrunde geschafft!' : 'Lernrunde beendet'}
+          {ROUND_NAMES[kind]} {complete ? 'geschafft!' : 'beendet'}
         </h1>
         <p className="mt-1 text-slate-600 dark:text-slate-300">
           {subject.name} · {pluralize(main.length, 'Frage', 'Fragen')} beantwortet
