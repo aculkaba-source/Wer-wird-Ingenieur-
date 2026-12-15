@@ -3,11 +3,13 @@ import {
   DEFAULT_SETTINGS,
   LOCAL_USER,
   db as defaultDb,
+  newId,
   type AppDatabase,
   type CardProgress,
   type GameMode,
   type GameResult,
   type Settings,
+  type SyncTable,
 } from './db.ts'
 
 export interface AnswerRecord {
@@ -39,16 +41,16 @@ export interface SaveGameResult {
   changes: LeitnerChange[]
 }
 
-const newId = (): string =>
-  typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
-
 export const outcomeOf = (a: Pick<AnswerRecord, 'correct' | 'withJoker'>): AnswerOutcome =>
   !a.correct ? 'wrong' : a.withJoker ? 'correctWithJoker' : 'correct'
 
 export const leitnerState = (row: Pick<CardProgress, 'box' | 'dueDate'> | undefined): LeitnerState =>
   row ? { box: row.box ?? 0, dueDate: row.dueDate ?? null } : NEW_CARD
+
+/** Remembers that a row has to be uploaded (must run inside a transaction that includes db.outbox). */
+export async function queueSync(db: AppDatabase, table: SyncTable, rowKey: string, at: string): Promise<void> {
+  await db.outbox.put({ key: `${table}/${rowKey}`, table, rowKey, queuedAt: at })
+}
 
 /** Applies one answer to the card box and the statistics of its question (inside a transaction). */
 async function updateCard(
@@ -73,72 +75,115 @@ async function updateCard(
     lastAnsweredAt: iso,
     updatedAt: iso,
   })
+  await queueSync(db, 'card_progress', answer.questionId, iso)
   return { questionId: answer.questionId, before, after }
 }
 
-async function addToKonto(db: AppDatabase, amount: number, now: Date): Promise<number> {
-  const stats = await db.userStats.get(LOCAL_USER)
-  const konto = (stats?.konto ?? 0) + amount
-  await db.userStats.put({ ...stats, id: LOCAL_USER, konto, updatedAt: now.toISOString() })
-  return konto
-}
-
 /**
- * Stores a finished round in one transaction: the result, the card box and statistics of every
- * answered question and the new account balance.
+ * Stores a finished round in one transaction: the result and the card box and statistics of
+ * every answered question. Returns the new balance.
  */
 export async function saveGame<Details>(
   input: SaveGameInput<Details>,
   db: AppDatabase = defaultDb,
   now: Date = new Date(),
 ): Promise<SaveGameResult> {
-  return db.transaction('rw', db.gameResults, db.cardProgress, db.userStats, async () => {
-    await db.gameResults.add(resultRow(input, now))
+  return db.transaction('rw', [db.gameResults, db.cardProgress, db.outbox], async () => {
+    const iso = now.toISOString()
+    const result: GameResult<Details> = {
+      id: newId(),
+      mode: input.mode,
+      subjectId: input.subjectId,
+      score: input.score,
+      details: input.details,
+      createdAt: iso,
+      updatedAt: iso,
+    }
+    await db.gameResults.add(result)
+    await queueSync(db, 'game_results', result.id, iso)
     const changes: LeitnerChange[] = []
     for (const a of input.answers) changes.push(await updateCard(db, a, now))
-    const konto = await addToKonto(db, input.score, now)
-    return { konto, changes }
+    return { konto: await getKonto(db), changes }
   })
 }
 
+/** Summary of a Lernmodus round, stored with its result (game_results.details). */
+export interface LearnDetails {
+  /** selected chapters, empty = all */
+  chapters: string[]
+  /** questions planned for the round */
+  planned: number
+  answered: number
+  correct: number
+  repeated: number
+  repeatedCorrect: number
+}
+
 export interface LearnAnswerInput extends AnswerRecord {
+  /** the round this answer belongs to (id of its result) */
+  roundId: string
+  chapters: string[]
+  planned: number
   /** euros credited to the account for this answer */
   points: number
   /** the question was new when the Lernmodus showed it (daily limit) */
   introduced: boolean
 }
 
-/** Stores a single answer of the Lernmodus right away, so nothing is lost if the app is closed. */
+/**
+ * Stores a single answer of the Lernmodus right away, so nothing is lost if the app is closed:
+ * the card box of the question and the result of the round, which grows answer by answer.
+ */
 export async function recordAnswer(
   input: LearnAnswerInput,
   db: AppDatabase = defaultDb,
   now: Date = new Date(),
 ): Promise<{ konto: number; change: LeitnerChange }> {
-  return db.transaction('rw', db.cardProgress, db.userStats, async () => {
+  return db.transaction('rw', [db.gameResults, db.cardProgress, db.outbox], async () => {
     const change = await updateCard(db, input, now, input.introduced)
-    const konto = input.points !== 0 ? await addToKonto(db, input.points, now) : await getKonto(db)
-    return { konto, change }
+    const iso = now.toISOString()
+    const existing = (await db.gameResults.get(input.roundId)) as GameResult<LearnDetails> | undefined
+    const details: LearnDetails = existing?.details ?? {
+      chapters: input.chapters,
+      planned: input.planned,
+      answered: 0,
+      correct: 0,
+      repeated: 0,
+      repeatedCorrect: 0,
+    }
+    await db.gameResults.put({
+      id: input.roundId,
+      mode: 'learn',
+      subjectId: input.subjectId,
+      score: (existing?.score ?? 0) + input.points,
+      details: { ...details, answered: details.answered + 1, correct: details.correct + (input.correct ? 1 : 0) },
+      createdAt: existing?.createdAt ?? iso,
+      updatedAt: iso,
+    })
+    await queueSync(db, 'game_results', input.roundId, iso)
+    return { konto: await getKonto(db), change }
   })
 }
 
-/** Stores the result of a round whose points were already credited answer by answer. */
-export async function saveResult<Details>(
-  input: Omit<SaveGameInput<Details>, 'answers'>,
+/** Adds the outcome of the repetition at the end of a Lernmodus round to its result. */
+export async function finishLearnRound(
+  roundId: string,
+  repeated: number,
+  repeatedCorrect: number,
   db: AppDatabase = defaultDb,
   now: Date = new Date(),
 ): Promise<void> {
-  await db.gameResults.add(resultRow(input, now))
-}
-
-function resultRow<Details>(input: Omit<SaveGameInput<Details>, 'answers'>, now: Date): GameResult<Details> {
-  return {
-    id: newId(),
-    mode: input.mode,
-    subjectId: input.subjectId,
-    score: input.score,
-    details: input.details,
-    createdAt: now.toISOString(),
-  }
+  await db.transaction('rw', [db.gameResults, db.outbox], async () => {
+    const existing = (await db.gameResults.get(roundId)) as GameResult<LearnDetails> | undefined
+    if (!existing) return
+    const iso = now.toISOString()
+    await db.gameResults.put({
+      ...existing,
+      details: { ...existing.details, repeated, repeatedCorrect },
+      updatedAt: iso,
+    })
+    await queueSync(db, 'game_results', roundId, iso)
+  })
 }
 
 /** Card box state of all answered questions of a subject (all subjects if omitted). */
@@ -162,8 +207,13 @@ export async function getSettings(db: AppDatabase = defaultDb): Promise<Settings
   return { ...DEFAULT_SETTINGS, ...stored }
 }
 
+/** The account balance: everything earned in all rounds on all synced devices. */
 export async function getKonto(db: AppDatabase = defaultDb): Promise<number> {
-  return (await db.userStats.get(LOCAL_USER))?.konto ?? 0
+  let sum = 0
+  await db.gameResults.each((r) => {
+    sum += r.score
+  })
+  return sum
 }
 
 /** When each question of a subject was last answered (ms since epoch). */
@@ -172,8 +222,10 @@ export async function getLastAnswered(subjectId: string, db: AppDatabase = defau
   return new Map(rows.map((r) => [r.questionId, Date.parse(r.lastAnsweredAt)]))
 }
 
+const isRound = (r: GameResult) => r.mode !== 'carryover'
+
 export async function getRecentResults(limit = 5, db: AppDatabase = defaultDb): Promise<GameResult[]> {
-  return db.gameResults.orderBy('createdAt').reverse().limit(limit).toArray()
+  return db.gameResults.orderBy('createdAt').reverse().filter(isRound).limit(limit).toArray()
 }
 
 export async function getBestScore(
@@ -190,5 +242,5 @@ export async function getBestScore(
 }
 
 export async function countResults(db: AppDatabase = defaultDb): Promise<number> {
-  return db.gameResults.count()
+  return db.gameResults.filter(isRound).count()
 }

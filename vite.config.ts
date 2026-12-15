@@ -12,6 +12,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'katex', test: /node_modules[\\/]katex/ },
+            // only loaded when login and sync are set up
+            { name: 'supabase', test: /node_modules[\\/]@supabase/ },
             { name: 'vendor', test: /node_modules/ },
           ],
         },

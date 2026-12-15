@@ -6,7 +6,8 @@ import { ProgressBar } from '../../components/Progress.tsx'
 import { QuestionImage } from '../../components/QuestionImage.tsx'
 import { AnswerText } from '../../components/QuestionReview.tsx'
 import { ChevronLeft } from '../../components/icons.tsx'
-import { recordAnswer, saveResult } from '../../db/repo.ts'
+import { newId } from '../../db/db.ts'
+import { finishLearnRound, recordAnswer } from '../../db/repo.ts'
 import { pointsFor } from '../../lib/learn.ts'
 import { applyAnswer, boxLabel, describeDue, type LeitnerState } from '../../lib/leitner.ts'
 import { formatEuro } from '../../lib/numbers.ts'
@@ -22,7 +23,7 @@ import {
   wrongItems,
   type LearnItem,
 } from './learnState.ts'
-import { LearnSummary, type LearnDetails } from './LearnSummary.tsx'
+import { LearnSummary } from './LearnSummary.tsx'
 
 interface LearnSessionProps {
   subject: Subject
@@ -36,6 +37,8 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
   const [state, dispatch] = useReducer(learnReducer, items, initLearn)
   const [confirmEnd, setConfirmEnd] = useState(false)
   const [saveError, setSaveError] = useState(false)
+  /** id of this round's result, which grows answer by answer */
+  const [roundId] = useState(newId)
   const navigate = useNavigate()
   const answeredRef = useRef<string | null>(null)
   const savedRef = useRef(false)
@@ -53,26 +56,17 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
     window.scrollTo({ top: 0 })
   }, [state.index, state.round])
 
-  // store the round once it is over (the answers themselves are already stored one by one)
+  // the answers are stored one by one; at the end only the repetition is added to the result
   useEffect(() => {
     if (state.phase !== 'finished' || savedRef.current) return
     savedRef.current = true
-    const main = mainLog(state)
-    if (main.length === 0) return
-    const details: LearnDetails = {
-      chapters,
-      planned: state.items.length,
-      answered: main.length,
-      correct: main.filter((l) => l.correct).length,
-      repeated: state.log.filter((l) => l.round === 'repeat').length,
-      repeatedCorrect: state.log.filter((l) => l.round === 'repeat' && l.correct).length,
-    }
-    const score = main.reduce((sum, l) => sum + l.points, 0)
-    saveResult({ mode: 'learn', subjectId: subject.id, score, details }).catch((e: unknown) => {
+    const repeat = state.log.filter((l) => l.round === 'repeat')
+    if (mainLog(state).length === 0 || repeat.length === 0) return
+    finishLearnRound(roundId, repeat.length, repeat.filter((l) => l.correct).length).catch((e: unknown) => {
       console.error(e)
       setSaveError(true)
     })
-  }, [state, chapters, subject.id])
+  }, [state, roundId])
 
   const answer = (given: number) => {
     if (state.phase !== 'answering') return
@@ -85,6 +79,9 @@ export function LearnSession({ subject, items, chapters, today }: LearnSessionPr
     const q = item.question
     const correct = isCorrectAnswer(q, given)
     recordAnswer({
+      roundId,
+      chapters,
+      planned: state.items.length,
       questionId: q.id,
       subjectId: subject.id,
       correct,

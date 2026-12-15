@@ -108,6 +108,26 @@ export const Cards = (p: IconProps) => (
   </svg>
 )
 
+export const Cloud = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z" />
+  </svg>
+)
+
+export const CloudCheck = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z" />
+    <path d="m9.5 14 2 2 3.5-3.5" />
+  </svg>
+)
+
+export const CloudOff = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m2 2 20 20" />
+    <path d="M5.8 5.8A7 7 0 0 0 9 19h8.5a4.4 4.4 0 0 0 1.7-.3M22 14.6a4.5 4.5 0 0 0-4.5-4.6h-1.8A7 7 0 0 0 10.3 5.1" />
+  </svg>
+)
+
 /** Own logo: a gear with a question mark (no TV-show artwork). */
 export const Logo = ({ size = 40, ...rest }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" {...rest}>

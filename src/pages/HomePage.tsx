@@ -5,6 +5,7 @@ import { useAppData } from '../data/useAppData.ts'
 import type { SubjectData } from '../data/loader.ts'
 import { useLeitnerStates, useToday } from '../data/useProgress.ts'
 import { ProgressBar } from '../components/Progress.tsx'
+import { SyncBadge } from '../components/SyncBadge.tsx'
 import { countResults, getKonto, getRecentResults } from '../db/repo.ts'
 import { formatDateTime, pluralize } from '../lib/format.ts'
 import { summarizeProgress, type LeitnerState } from '../lib/leitner.ts'
@@ -27,12 +28,15 @@ export function HomePage() {
 
   return (
     <main className="safe-page mx-auto max-w-4xl">
-      <header className="flex items-center gap-3 py-2">
-        <Logo size={44} />
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Wer wird Ingenieur?</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Spielerisch lernen fürs Maschinenbaustudium</p>
+      <header className="flex flex-wrap items-center justify-between gap-3 py-2">
+        <div className="flex items-center gap-3">
+          <Logo size={44} />
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Wer wird Ingenieur?</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Spielerisch lernen fürs Maschinenbaustudium</p>
+          </div>
         </div>
+        <SyncBadge />
       </header>
 
       <section className="card mt-4 flex flex-wrap items-end justify-between gap-4" aria-label="Konto">
