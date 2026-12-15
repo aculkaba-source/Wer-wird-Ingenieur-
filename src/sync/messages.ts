@@ -7,8 +7,6 @@ interface ErrorLike {
   status?: number
 }
 
-const NO_SIGNUP = 'Mit dieser E-Mail-Adresse ist keine Anmeldung möglich (neue Registrierungen sind gesperrt).'
-
 /** German text for problems while signing in. */
 export function authErrorMessage(error: unknown): string {
   const e = (typeof error === 'object' && error !== null ? error : { message: String(error) }) as ErrorLike
@@ -20,25 +18,19 @@ export function authErrorMessage(error: unknown): string {
     return 'Keine Verbindung zum Server. Bist du online?'
   }
   switch (e.code) {
-    case 'over_email_send_rate_limit':
-    case 'over_request_rate_limit':
-      return 'Gerade wurden zu viele Codes angefordert. Warte ein paar Minuten und versuche es dann noch einmal.'
-    case 'otp_expired':
-      return 'Der Code ist falsch oder abgelaufen. Prüfe ihn oder fordere einen neuen an.'
-    case 'signup_disabled':
-    case 'otp_disabled':
-    case 'user_not_found':
-      return NO_SIGNUP
-    case 'email_address_not_authorized':
-      return 'An diese Adresse darf Supabase noch keine E-Mails schicken. Der eigene E-Mail-Versand fehlt (README, „Login und Sync einrichten“, Schritt 3).'
+    case 'invalid_credentials':
+      return 'E-Mail-Adresse oder Passwort stimmt nicht.'
+    case 'email_not_confirmed':
+      return 'Das Konto ist noch nicht bestätigt. Lege es in Supabase mit dem Haken „Auto Confirm User“ an (README, Schritt 3).'
+    case 'user_banned':
+      return 'Dieses Konto ist gesperrt.'
     case 'email_address_invalid':
       return 'Bitte prüfe die E-Mail-Adresse.'
+    case 'over_request_rate_limit':
+      return 'Zu viele Versuche. Warte ein paar Minuten und versuche es dann noch einmal.'
   }
-  if (/signups not allowed/i.test(e.message ?? '')) return NO_SIGNUP
-  if (/error sending/i.test(e.message ?? '')) {
-    return 'Die E-Mail mit dem Code konnte nicht verschickt werden. Prüfe den E-Mail-Versand in Supabase (README, „Login und Sync einrichten“, Schritt 3).'
-  }
-  if (e.status === 429) return 'Gerade wurden zu viele Anfragen gestellt. Warte ein paar Minuten.'
+  if (/invalid login credentials/i.test(e.message ?? '')) return 'E-Mail-Adresse oder Passwort stimmt nicht.'
+  if (e.status === 429) return 'Zu viele Versuche. Warte ein paar Minuten und versuche es dann noch einmal.'
   return `Anmeldung fehlgeschlagen: ${e.message ?? 'unbekannter Fehler'}`
 }
 

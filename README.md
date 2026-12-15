@@ -10,9 +10,10 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 | --- | --- | --- |
 | 1 | Grundgerüst, Fragenformat, Fragen-Check, Millionär-Modus, lokaler Speicher | ✅ |
 | 2 | Karteikasten (Leitner) und Lernmodus | ✅ |
-| 3 | Login per E-Mail-Code und Sync zwischen Geräten | ✅ |
+| 3 | Login und Sync zwischen Geräten | ✅ |
 | 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | offen |
 | 5 | Installierbare Web-App (offline), Animationen, Sounds | offen |
+| 6 | Bestenliste mit Freunden | offen |
 
 ---
 
@@ -59,7 +60,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 - **Rechenaufgaben**: Komma und Punkt werden akzeptiert, die Einheit steht neben dem Feld, auf iPad/iPhone erscheint die
   Zifferntastatur. Die **±-Taste** wechselt das Vorzeichen (die iPhone-Zifferntastatur hat kein Minus).
 - **Formeln** in Fragen, Antworten, Tipps und Erklärungen (KaTeX), auch chemische Formeln mit `\ce{…}`.
-- **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit einem Code per E-Mail, danach ist der
+- **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit E-Mail-Adresse und Passwort, danach ist der
   Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
   Einrichtung: siehe [Login und Sync einrichten](#login-und-sync-einrichten).
 - **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
@@ -315,7 +316,7 @@ dann wird die Hauptadresse automatisch aktualisiert.
 
 Damit iPad, iPhone und PC denselben Lernstand haben, braucht die App ein kostenloses **Supabase**-Projekt (Datenbank und
 Login). Ohne diese Einrichtung läuft die App ganz normal weiter, nur ohne Sync. Du machst das **einmal**, Dauer etwa
-30 Minuten.
+15 Minuten. Es werden dabei keine E-Mails verschickt: Deine E-Mail-Adresse dient nur als Benutzername.
 
 > **Wichtig:** Schlüssel und Passwörter nie in den Chat, in eine Datei im Repository oder in ein Issue kopieren.
 > Nur an den Stellen eintragen, die hier beschrieben sind.
@@ -331,7 +332,8 @@ Falls du das schon gemacht hast: weiter mit Schritt 2.
    - **Database Password:** auf **Generate a password** tippen und das Passwort in deinem Passwort-Manager speichern.
      Die App braucht es nicht, aber Supabase fragt manchmal danach.
    - **Region:** **Central EU (Frankfurt)**
-   - Alles andere so lassen → **Create new project**. Das Einrichten dauert ein paar Minuten.
+   - Alles andere so lassen. Die Verbindung zu GitHub brauchst du nicht. → **Create new project**. Das Einrichten
+     dauert ein paar Minuten.
 
 ### Schritt 2: Tabellen anlegen
 
@@ -341,55 +343,22 @@ Falls du das schon gemacht hast: weiter mit Schritt 2.
 3. Unten erscheint „Success. No rows returned“. Unter **Table Editor** gibt es jetzt `card_progress`, `game_results` und
    `user_stats`.
 
-Das ist nur einmal nötig. Die Tabellen sind so eingestellt (Row Level Security), dass jeder Nutzer nur seine eigenen
-Zeilen lesen und schreiben kann.
+Das ist nur einmal nötig. Kommt beim Ausführen die Meldung `relation "card_progress" already exists`, wurde der Text
+schon einmal ausgeführt – dann ist alles fertig. Die Tabellen sind so eingestellt (Row Level Security), dass jeder
+Nutzer nur seine eigenen Zeilen lesen und schreiben kann.
 
-### Schritt 3: E-Mail-Versand für den Code einrichten
+### Schritt 3: Dein Konto anlegen und Registrierungen sperren
 
-Die App meldet dich mit einem **Code** an, nicht mit einem Link: Ein Link aus der E-Mail würde auf dem iPad Safari
-öffnen statt der App auf dem Homescreen, und die Anmeldung käme dort nie an. Supabase verschickt von sich aus aber
-einen Link. Die E-Mail-Vorlage lässt sich bei neuen kostenlosen Projekten nur ändern, wenn die E-Mails über einen
-eigenen Versanddienst laufen. Dafür nimmst du **Resend** (kostenlos). Ohne eigene Domain schickt Resend nur an deine
-eigene Adresse – das reicht, weil du der einzige Nutzer bist.
-
-**a) Resend-Konto und Schlüssel**
-
-1. <https://resend.com/signup> öffnen und ein Konto anlegen. Nimm dabei **dieselbe E-Mail-Adresse, mit der du dich
-   später in der App anmeldest** – nur an diese Adresse darf Resend ohne eigene Domain schicken.
-2. Links **API Keys** → **Create API Key**: Name `supabase`, Permission **Sending access** → **Add**.
-3. Den Schlüssel (beginnt mit `re_`) kopieren. Er wird nur einmal angezeigt – gleich im nächsten Schritt einfügen.
-
-**b) Resend in Supabase eintragen**
-
-1. In Supabase links **Authentication** → **Emails** → Reiter **SMTP Settings** → **Enable custom SMTP** einschalten.
+1. In Supabase links **Authentication** → **Users** → **Add user** → **Create new user**.
 2. Eintragen:
+   - **Email address:** deine E-Mail-Adresse (nur als Benutzername, es kommt keine Mail)
+   - **User Password:** ein langes Passwort – am besten von deinem Passwort-Manager erzeugen lassen und dort speichern
+   - Haken bei **Auto Confirm User** setzen
+3. **Create user**. In der Liste steht jetzt genau ein Nutzer mit deiner E-Mail-Adresse.
+4. Links **Authentication** → **Sign In / Providers** → bei „User Signups“ **Allow new users to sign up** ausschalten →
+   **Save changes**.
 
-   | Feld | Wert |
-   | --- | --- |
-   | Sender email | `onboarding@resend.dev` |
-   | Sender name | `Wer wird Ingenieur` |
-   | Host | `smtp.resend.com` |
-   | Port number | `465` |
-   | Username | `resend` |
-   | Password | dein `re_…`-Schlüssel |
-
-3. **Save changes**.
-
-**c) E-Mail-Vorlagen auf Code umstellen**
-
-1. **Authentication** → **Emails** → Reiter **Templates** → **Magic link or OTP** (heißt manchmal „Magic Link“).
-2. **Subject:** `Dein Code: {{ .Token }}`
-3. **Body** (bzw. „Source“): alles löschen und das hier einfügen:
-   ```html
-   <h2>Dein Anmeldecode</h2>
-   <p>Gib diesen Code in der App „Wer wird Ingenieur?“ ein:</p>
-   <p style="font-size: 28px; font-weight: bold; letter-spacing: 4px">{{ .Token }}</p>
-   <p>Der Code gilt nur kurz und nur einmal. Hast du ihn nicht angefordert, ignoriere diese E-Mail.</p>
-   ```
-4. **Save changes**.
-5. Dasselbe für die Vorlage **Confirm sign up** (die bekommst du bei der allerersten Anmeldung).
-
-In beiden Vorlagen darf **kein Link** mehr stehen, nur der Code.
+Dein Konto funktioniert auf allen Geräten, aber niemand sonst kann sich ein Konto anlegen.
 
 ### Schritt 4: Die beiden Werte in Vercel eintragen
 
@@ -416,24 +385,14 @@ Der Publishable key darf in der App stehen: Er ist öffentlich, die Daten schüt
 ### Schritt 5: Anmelden
 
 1. Die App auf dem iPad öffnen (am besten über das Symbol auf dem Homescreen) → oben rechts **Anmelden**.
-2. E-Mail-Adresse eingeben → **Code anfordern**.
-3. Den Code aus der E-Mail eingeben → **Anmelden**. Oben rechts steht jetzt **Synchronisiert**.
-4. Auf iPhone und PC genauso anmelden, mit derselben E-Mail-Adresse.
+2. E-Mail-Adresse und Passwort eingeben → **Anmelden**. Oben rechts steht jetzt **Synchronisiert**.
+   Fragt das iPad, ob es das Passwort sichern soll: **Ja**.
+3. Auf iPhone und PC genauso anmelden.
 
 Gut zu wissen: Auf iPad und iPhone haben die Homescreen-App und Safari getrennte Speicher. Melde dich dort an, wo du
 lernst – am besten in der Homescreen-App.
 
-### Schritt 6: Neue Registrierungen sperren
-
-Erst **nach** deiner ersten Anmeldung:
-
-1. In Supabase **Authentication** → **Users**: Dort steht genau ein Nutzer mit deiner E-Mail-Adresse.
-2. **Authentication** → **Sign In / Providers** → bei „User Signups“ **Allow new users to sign up** ausschalten →
-   **Save changes**.
-
-Dein Konto funktioniert weiter auf allen Geräten, aber niemand sonst kann sich ein Konto anlegen.
-
-### Schritt 7: Supabase wach halten
+### Schritt 6: Supabase wach halten
 
 Supabase pausiert kostenlose Projekte, wenn eine Woche lang niemand auf die Datenbank zugreift (z. B. in den
 Semesterferien). Dagegen ruft eine GitHub Action ([`.github/workflows/keep-alive.yml`](.github/workflows/keep-alive.yml))
@@ -443,7 +402,7 @@ alle 3 Tage eine kleine Funktion in der Datenbank auf. Dafür braucht sie die be
 1. Auf GitHub im Repository **Settings** → links **Secrets and variables** → **Actions** → **New repository secret**:
    - Name `SUPABASE_URL`, Secret: die Project URL → **Add secret**
    - Name `SUPABASE_ANON_KEY`, Secret: der Publishable key → **Add secret**
-2. Testen (geht erst, wenn der Pull Request gemergt ist): Reiter **Actions** → links **Supabase keep-alive** →
+2. Testen: Reiter **Actions** → links **Supabase keep-alive** →
    **Run workflow** → **Run workflow**. Nach etwa einer halben Minute erscheint ein grüner Haken.
 
 Wenn im Repository 60 Tage lang nichts passiert, schaltet GitHub geplante Actions ab und schickt dir vorher eine E-Mail.
@@ -463,19 +422,30 @@ werden, kannst du es im Supabase-Dashboard wieder starten (**Restore project**).
   Gewinn verloren.
 - **Abmelden** (auf der Seite „Geräte synchronisieren“) entfernt den Lernstand von diesem Gerät; im Konto bleibt er.
   Ist noch nicht alles hochgeladen, warnt die App vorher.
-- **Angemeldet bleiben:** Die Anmeldung gilt dauerhaft, du musst den Code nur einmal pro Gerät eingeben.
+- **Angemeldet bleiben:** Die Anmeldung gilt dauerhaft, du gibst das Passwort nur einmal pro Gerät ein.
 - **Gespeichert** werden nur deine E-Mail-Adresse und dein Lernstand, auf Servern in Frankfurt.
 
 ### Wenn etwas nicht klappt
 
 | Problem | Lösung |
 | --- | --- |
-| In der E-Mail steht ein Link statt eines Codes | Schritt 3c: beide Vorlagen ändern. |
-| Es kommt keine E-Mail | Spam-Ordner prüfen. Bei Resend unter **Emails** nachsehen, ob die Mail verschickt wurde. Die Adresse muss die deines Resend-Kontos sein. |
-| „Gerade wurden zu viele Codes angefordert“ | Ein paar Minuten warten. Neue Codes gibt es höchstens etwa einmal pro Minute. |
-| „Keine Anmeldung möglich (neue Registrierungen sind gesperrt)“ | Die E-Mail-Adresse ist eine andere als bei deiner ersten Anmeldung. Tippfehler? |
+| „E-Mail-Adresse oder Passwort stimmt nicht“ | Tippfehler? In Supabase unter **Authentication → Users** nachsehen, wie die Adresse genau lautet. Sonst das Passwort neu setzen (siehe unten). |
+| „Das Konto ist noch nicht bestätigt“ | Beim Anlegen fehlte der Haken **Auto Confirm User**. Solange du noch nie angemeldet warst: Nutzer unter **Authentication → Users** löschen und mit Haken neu anlegen (Schritt 3). |
+| „Zu viele Versuche“ | Ein paar Minuten warten. |
 | Oben rechts steht **Sync-Fehler** | Darauf tippen, die Meldung lesen. Häufig fehlen die Tabellen (Schritt 2) oder ein Wert in Vercel ist falsch (Schritt 4). |
 | Der Knopf **Anmelden** fehlt | Die Werte in Vercel fehlen oder es wurde danach nicht neu gebaut (Schritt 4). |
+
+**Passwort vergessen?** In Supabase im **SQL Editor** eine neue Abfrage öffnen, das hier einfügen, Passwort und
+E-Mail-Adresse ersetzen und **Run** tippen:
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('DEIN-NEUES-PASSWORT', extensions.gen_salt('bf'))
+where email = 'deine@adresse.de';
+```
+
+Danach die Abfrage links unter „Private“ löschen (**⋯ → Delete query**), damit das Passwort dort nicht gespeichert
+bleibt. Dein Lernstand bleibt erhalten. Auf Geräten, auf denen du angemeldet bist, bleibst du angemeldet.
 
 ---
 

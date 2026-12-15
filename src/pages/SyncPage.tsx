@@ -1,12 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { ChevronLeft, CloudCheck, CloudOff, Refresh } from '../components/icons.tsx'
 import { formatDateTime, pluralize } from '../lib/format.ts'
 import { useSync } from '../sync/useSync.ts'
-
-/** Seconds before another code may be requested. */
-const RESEND_AFTER_S = 60
 
 export function SyncPage() {
   const sync = useSync()
@@ -57,138 +54,97 @@ export function SyncPage() {
 }
 
 function SignInForm() {
-  const { requestCode, verifyCode } = useSync()
+  const { signIn } = useSync()
   const [email, setEmail] = useState('')
-  const [code, setCode] = useState('')
-  const [step, setStep] = useState<'email' | 'code'>('email')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [sentAt, setSentAt] = useState(0)
-  const [now, setNow] = useState(() => Date.now())
 
-  useEffect(() => {
-    if (step !== 'code') return
-    const t = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(t)
-  }, [step])
-  const wait = Math.max(0, RESEND_AFTER_S - Math.floor((now - sentAt) / 1000))
-
-  const send = async (e?: FormEvent) => {
-    e?.preventDefault()
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
     const address = email.trim()
     if (!/^\S+@\S+\.\S+$/.test(address)) {
       setError('Bitte gib eine gültige E-Mail-Adresse ein.')
       return
     }
-    setBusy(true)
-    setError(null)
-    try {
-      await requestCode(address)
-      setEmail(address)
-      setStep('code')
-      setCode('')
-      setSentAt(Date.now())
-      setNow(Date.now())
-    } catch (err) {
-      setError((err as Error).message)
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const verify = async (e: FormEvent) => {
-    e.preventDefault()
-    const token = code.replace(/\s/g, '')
-    if (!/^\d{6,10}$/.test(token)) {
-      setError('Der Code besteht nur aus Ziffern (meist 6), so wie in der E-Mail.')
+    if (!password) {
+      setError('Bitte gib dein Passwort ein.')
       return
     }
     setBusy(true)
     setError(null)
     try {
-      await verifyCode(email, token)
+      await signIn(address, password)
     } catch (err) {
       setError((err as Error).message)
       setBusy(false)
     }
   }
+
+  const inputClass =
+    'min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
 
   return (
     <section className="card mt-6" aria-labelledby="signin-title">
       <h2 id="signin-title" className="text-lg font-bold">
         Anmelden
       </h2>
-      {step === 'email' ? (
-        <form onSubmit={send} className="mt-3 space-y-3" noValidate>
+      <form onSubmit={submit} className="mt-3 space-y-3" noValidate>
+        <div className="space-y-1">
           <label htmlFor="email" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
-            Deine E-Mail-Adresse
+            E-Mail-Adresse
           </label>
           <input
             id="email"
+            name="email"
             type="email"
             inputMode="email"
-            autoComplete="email"
+            autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
-            enterKeyHint="send"
+            enterKeyHint="next"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900"
+            className={inputClass}
             placeholder="name@beispiel.de"
           />
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Du bekommst einen Code per E-Mail – ganz ohne Passwort.
-          </p>
-          <button type="submit" className="btn-primary w-full sm:w-auto" disabled={busy}>
-            {busy ? 'Wird gesendet …' : 'Code anfordern'}
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={verify} className="mt-3 space-y-3" noValidate>
-          <p className="text-slate-600 dark:text-slate-300">
-            Wir haben dir einen Code an <strong className="break-all">{email}</strong> geschickt. Schau auch im
-            Spam-Ordner nach.
-          </p>
-          <label htmlFor="code" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
-            Code aus der E-Mail
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="password" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+            Passwort
           </label>
-          <input
-            id="code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="[0-9]*"
-            maxLength={12}
-            enterKeyHint="done"
-            autoFocus
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            className="min-h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-center text-3xl font-semibold tracking-[0.4em] tabular-nums outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900"
-            placeholder="123456"
-          />
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Beim ersten Anmelden wird dein bisheriger Lernstand von diesem Gerät in dein Konto übernommen.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="submit" className="btn-primary" disabled={busy}>
-              {busy ? 'Wird geprüft …' : 'Anmelden'}
-            </button>
-            <button type="button" className="btn-secondary" disabled={busy || wait > 0} onClick={() => void send()}>
-              {wait > 0 ? `Neuer Code in ${wait} s` : 'Neuen Code anfordern'}
+          <div className="flex gap-2">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="go"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+            />
+            <button
+              type="button"
+              className="btn-secondary shrink-0 px-4"
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword((v) => !v)}
+            >
+              {showPassword ? 'Verbergen' : 'Anzeigen'}
             </button>
           </div>
-          <button
-            type="button"
-            className="link-back"
-            onClick={() => {
-              setStep('email')
-              setError(null)
-            }}
-          >
-            Andere E-Mail-Adresse
-          </button>
-        </form>
-      )}
+        </div>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Dein Konto legst du einmal in Supabase an (README, „Login und Sync einrichten“). Beim ersten Anmelden auf
+          einem Gerät wird der bisherige Lernstand dieses Geräts in dein Konto übernommen.
+        </p>
+        <button type="submit" className="btn-primary w-full sm:w-auto" disabled={busy}>
+          {busy ? 'Wird angemeldet …' : 'Anmelden'}
+        </button>
+      </form>
       {error && (
         <p
           role="alert"

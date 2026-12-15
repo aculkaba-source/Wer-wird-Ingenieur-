@@ -9,27 +9,24 @@ describe('authErrorMessage', () => {
     expect(authErrorMessage(new TypeError('Load failed'))).toMatch(/Keine Verbindung/)
   })
 
-  it('explains a wrong or expired code', () => {
-    expect(authErrorMessage({ code: 'otp_expired', message: 'Token has expired or is invalid', status: 403 })).toMatch(
-      /falsch oder abgelaufen/,
+  it('explains a wrong e-mail address or password', () => {
+    expect(authErrorMessage({ code: 'invalid_credentials', message: 'Invalid login credentials', status: 400 })).toBe(
+      'E-Mail-Adresse oder Passwort stimmt nicht.',
+    )
+    expect(authErrorMessage({ message: 'Invalid login credentials', status: 400 })).toBe(
+      'E-Mail-Adresse oder Passwort stimmt nicht.',
+    )
+  })
+
+  it('points to the setup when the account is not confirmed', () => {
+    expect(authErrorMessage({ code: 'email_not_confirmed', message: 'Email not confirmed', status: 400 })).toMatch(
+      /Auto Confirm User/,
     )
   })
 
   it('explains rate limits', () => {
-    expect(authErrorMessage({ code: 'over_email_send_rate_limit', status: 429 })).toMatch(/zu viele Codes/)
-    expect(authErrorMessage({ message: 'Too many requests', status: 429 })).toMatch(/zu viele Anfragen/)
-  })
-
-  it('explains disabled sign-ups', () => {
-    expect(authErrorMessage({ code: 'otp_disabled', message: 'Signups not allowed for otp', status: 422 })).toMatch(
-      /Registrierungen sind gesperrt/,
-    )
-    expect(authErrorMessage({ message: 'Signups not allowed for otp', status: 422 })).toMatch(/gesperrt/)
-  })
-
-  it('points to the email setup when sending fails', () => {
-    expect(authErrorMessage({ code: 'email_address_not_authorized', status: 400 })).toMatch(/E-Mail-Versand/)
-    expect(authErrorMessage({ message: 'Error sending magic link email', status: 500 })).toMatch(/Schritt 3/)
+    expect(authErrorMessage({ code: 'over_request_rate_limit', status: 429 })).toMatch(/Zu viele Versuche/)
+    expect(authErrorMessage({ message: 'Too many requests', status: 429 })).toMatch(/Zu viele Versuche/)
   })
 
   it('falls back to the original message', () => {
