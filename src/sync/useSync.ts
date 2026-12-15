@@ -16,10 +16,8 @@ export interface SyncContextValue {
   pending: number
   /** German error text of the last failed sync */
   error: string | null
-  /** Sends a sign-in code by e-mail; throws an Error with a German message. */
-  requestCode: (email: string) => Promise<void>
-  /** Signs in with the code from the e-mail; throws an Error with a German message. */
-  verifyCode: (email: string, code: string) => Promise<void>
+  /** Signs in with e-mail address and password; throws an Error with a German message. */
+  signIn: (email: string, password: string) => Promise<void>
   syncNow: () => Promise<void>
   /**
    * Signs out and removes the learning state from this device (it stays in the account).

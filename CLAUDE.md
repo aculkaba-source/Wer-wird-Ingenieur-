@@ -208,7 +208,7 @@ Freunde (z. B. aus dem Semester) lernen mit derselben App und spornen sich gegen
 - **Ein Gerät pro Freund:** Konto und Lernstand gelten nur in diesem Browser. Kein Wechsel auf andere Geräte; löscht Safari die Website-Daten, fangen sie als neuer Spieler an. Der alte Eintrag fällt aus der Wochenliga, sobald er in einer Woche keine Punkte mehr hat.
 - Ohne Beitrittscode funktioniert die App für alle weiter wie bisher, nur lokal und ohne Bestenliste.
 - **Beitrittscode:** Nur wer den Code kennt, erscheint in der Bestenliste. Die Datenbank prüft den Code, nicht die App. Luca legt den Code in Supabase fest und kann ihn ändern.
-- Luca bleibt mit seinem normalen Konto (E-Mail-Code, Sync über alle seine Geräte) angemeldet und steht ganz normal in der Bestenliste.
+- Luca bleibt mit seinem normalen Konto (E-Mail und Passwort, Sync über alle seine Geräte) angemeldet und steht ganz normal in der Bestenliste.
 - **Keine zusätzlichen Kosten und kein E-Mail-Versand an andere:** keine eigene Domain, kein Passwort-Login, keine Konten, die Luca von Hand anlegt.
 
 ## 9. Design: modern und clean
@@ -226,7 +226,7 @@ Der Lernstand liegt in IndexedDB (Dexie). Die App funktioniert vollständig offl
 
 ### 10.2 Sync (ab Phase 3)
 
-- **Login per E-Mail-Einmalcode (OTP)**, nicht per Magic Link: Auf dem iPad öffnet ein Link aus der Mail Safari statt der installierten Homescreen-App, und der Login käme dort nicht an. Die Sitzung bleibt dauerhaft angemeldet.
+- **Login mit E-Mail-Adresse und Passwort** (Entscheidung von Luca, Dezember 2026). Es werden keine E-Mails verschickt; die E-Mail-Adresse ist nur der Benutzername. Gründe: Ein Magic Link öffnet auf dem iPad Safari statt der installierten Homescreen-App, und der Login käme dort nicht an. Ein Einmalcode per Mail bräuchte bei neuen kostenlosen Supabase-Projekten einen eigenen Mailversand (z. B. Resend), weil sich die E-Mail-Vorlagen sonst nicht ändern lassen. Luca legt sein Konto im Supabase-Dashboard an („Auto Confirm User“), danach sind Registrierungen gesperrt. Die Sitzung bleibt dauerhaft angemeldet.
 - Tabellen (Vorschlag):
   - `card_progress`: user_id, question_id, subject_id, box, due_date, correct_count, wrong_count, last_answered_at, updated_at
   - `game_results`: id, user_id, mode, subject_id, score, details (jsonb), created_at
@@ -242,7 +242,7 @@ Der Lernstand liegt in IndexedDB (Dexie). Die App funktioniert vollständig offl
 - **Row Level Security** auf allen Tabellen: Jeder Nutzer liest und schreibt nur Zeilen mit `user_id = auth.uid()`.
 - Im Frontend nur der öffentliche Anon-Key (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`), **niemals** der Service-Role-Key.
 - Gespeichert werden nur die E-Mail-Adresse und der Lernstand (ab Phase 6 zusätzlich der freiwillige Spitzname; von Freunden nur Spitzname und Lernstand, keine E-Mail-Adresse), keine weiteren persönlichen Daten.
-- Nach Lucas erster Anmeldung: Luca Schritt für Schritt anleiten, in Supabase neue Registrierungen zu deaktivieren (in Phase 6 wieder öffnen, siehe 10.5).
+- Sobald Luca sein Konto angelegt hat, sind in Supabase neue Registrierungen deaktiviert (in Phase 6 wieder öffnen, siehe 10.5).
 
 ### 10.4 Pausieren verhindern
 
@@ -275,9 +275,9 @@ Supabase pausiert kostenlose Projekte nach einer Woche ohne Datenbankaktivität.
 
 **Phase 3 – Login und Sync**
 
-- Supabase: Login per E-Mail-Code, Tabellen, RLS, Sync, Übernahme des lokalen Lernstands
+- Supabase: Login mit E-Mail und Passwort, Tabellen, RLS, Sync, Übernahme des lokalen Lernstands
 - Keep-alive-Action
-- Anleitung für Luca: Supabase-Projekt anlegen, Umgebungsvariablen in Vercel setzen, Registrierungen deaktivieren
+- Anleitung für Luca: Supabase-Projekt anlegen, Konto anlegen, Registrierungen deaktivieren, Umgebungsvariablen in Vercel setzen
 
 **Phase 4 – Weitere Modi und Motivation**
 

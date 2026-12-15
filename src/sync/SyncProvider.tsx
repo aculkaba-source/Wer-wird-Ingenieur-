@@ -64,7 +64,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // verifyCode and the SIGNED_IN event both report the same sign-in: attach the user only once
+  // signIn and the SIGNED_IN event both report the same sign-in: attach the user only once
   const signedIn = useCallback(
     async (user: User) => {
       let attach = attaching.current
@@ -152,16 +152,10 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     }
   }, [runSync])
 
-  const requestCode = useCallback(async (email: string) => {
-    const client = await getSupabase()
-    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })
-    if (error) throw new Error(authErrorMessage(error))
-  }, [])
-
-  const verifyCode = useCallback(
-    async (email: string, code: string) => {
+  const signIn = useCallback(
+    async (email: string, password: string) => {
       const client = await getSupabase()
-      const { data, error } = await client.auth.verifyOtp({ email, token: code, type: 'email' })
+      const { data, error } = await client.auth.signInWithPassword({ email, password })
       if (error) throw new Error(authErrorMessage(error))
       if (data.user) await signedIn(data.user)
     },
@@ -194,12 +188,11 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       lastSyncAt: meta?.lastSyncAt ?? null,
       pending,
       error,
-      requestCode,
-      verifyCode,
+      signIn,
       syncNow: runSync,
       signOut,
     }),
-    [status, meta, pending, error, requestCode, verifyCode, runSync, signOut],
+    [status, meta, pending, error, signIn, runSync, signOut],
   )
 
   return <SyncContext value={value}>{children}</SyncContext>
