@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="662" height="784" viewBox="0 0 662 784" font-family="-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Inter, Roboto, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="38" font-size="20" font-weight="700" fill="#0f172a">Hollerbach Handels-AG</text>
+<rect x="275.5" y="22" width="201.7" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="376.4" y="37.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">Fiktives Beispielunternehmen</text>
+<text x="18" y="64" font-size="14" fill="#475569">Konzernbilanz · in Mio. €</text>
+<rect x="18" y="78" width="626" height="28" fill="#1e293b" rx="4"/>
+<text x="28" y="97" font-size="14" font-weight="700" fill="#ffffff">Position</text>
+<text x="523.2" y="97" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">31.12.2025</text>
+<text x="632.0" y="97" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">31.12.2024</text>
+<text x="22" y="132" font-size="16" font-weight="700" fill="#1d4ed8">Aktiva</text>
+<line x1="18" y1="140" x2="644" y2="140" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="28" y="159" font-size="15" font-weight="400" fill="#0f172a">Immaterielle Vermögenswerte und Geschäftswerte</text>
+<text x="523.2" y="159" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">184,6</text>
+<text x="632.0" y="159" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">212,3</text>
+<rect x="18" y="168" width="626" height="28" fill="#f8fafc"/>
+<text x="28" y="187" font-size="15" font-weight="400" fill="#0f172a">Sachanlagen</text>
+<text x="523.2" y="187" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.326,8</text>
+<text x="632.0" y="187" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.298,4</text>
+<text x="28" y="215" font-size="15" font-weight="400" fill="#0f172a">At-Equity-Beteiligungen und Finanzanlagen</text>
+<text x="523.2" y="215" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">141,2</text>
+<text x="632.0" y="215" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">156,9</text>
+<rect x="18" y="224" width="626" height="28" fill="#f8fafc"/>
+<text x="28" y="243" font-size="15" font-weight="400" fill="#0f172a">Latente Steuern und sonstige Vermögenswerte</text>
+<text x="523.2" y="243" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">58,3</text>
+<text x="632.0" y="243" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">47,6</text>
+<rect x="18" y="252" width="626" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="252" x2="644" y2="252" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="271" font-size="15" font-weight="600" fill="#0f172a">Langfristige Vermögenswerte</text>
+<text x="523.2" y="271" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.710,9</text>
+<text x="632.0" y="271" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.715,2</text>
+<text x="28" y="299" font-size="15" font-weight="400" fill="#0f172a">Vorräte</text>
+<text x="523.2" y="299" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.148,7</text>
+<text x="632.0" y="299" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.402,5</text>
+<rect x="18" y="308" width="626" height="28" fill="#f8fafc"/>
+<text x="28" y="327" font-size="15" font-weight="400" fill="#0f172a">Forderungen aus Lieferungen und Leistungen</text>
+<text x="523.2" y="327" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">702,4</text>
+<text x="632.0" y="327" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">765,1</text>
+<text x="28" y="355" font-size="15" font-weight="400" fill="#0f172a">Sonstige kurzfristige Vermögenswerte</text>
+<text x="523.2" y="355" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">214,9</text>
+<text x="632.0" y="355" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">238,0</text>
+<rect x="18" y="364" width="626" height="28" fill="#f8fafc"/>
+<text x="28" y="383" font-size="15" font-weight="400" fill="#0f172a">Zahlungsmittel</text>
+<text x="523.2" y="383" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">96,3</text>
+<text x="632.0" y="383" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">148,7</text>
+<rect x="18" y="392" width="626" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="392" x2="644" y2="392" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="411" font-size="15" font-weight="600" fill="#0f172a">Kurzfristige Vermögenswerte</text>
+<text x="523.2" y="411" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">2.162,3</text>
+<text x="632.0" y="411" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">2.554,3</text>
+<rect x="18" y="420" width="626" height="28" fill="#cbd5e1"/>
+<line x1="18" y1="420" x2="644" y2="420" stroke="#0f172a" stroke-width="1"/>
+<line x1="18" y1="423" x2="644" y2="423" stroke="#0f172a" stroke-width="1"/>
+<text x="28" y="439" font-size="15" font-weight="700" fill="#0f172a">Bilanzsumme</text>
+<text x="523.2" y="439" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">3.873,2</text>
+<text x="632.0" y="439" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">4.269,5</text>
+<text x="22" y="474" font-size="16" font-weight="700" fill="#1d4ed8">Passiva</text>
+<line x1="18" y1="482" x2="644" y2="482" stroke="#1d4ed8" stroke-width="1.5"/>
+<rect x="18" y="482" width="626" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="482" x2="644" y2="482" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="501" font-size="15" font-weight="600" fill="#0f172a">Eigenkapital</text>
+<text x="523.2" y="501" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">612,4</text>
+<text x="632.0" y="501" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">718,9</text>
+<text x="28" y="529" font-size="15" font-weight="400" fill="#0f172a">Pensionsrückstellungen</text>
+<text x="523.2" y="529" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">142,7</text>
+<text x="632.0" y="529" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">138,2</text>
+<rect x="18" y="538" width="626" height="28" fill="#f8fafc"/>
+<text x="28" y="557" font-size="15" font-weight="400" fill="#0f172a">Langfristige Finanzschulden</text>
+<text x="523.2" y="557" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">884,5</text>
+<text x="632.0" y="557" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.021,6</text>
+<text x="28" y="585" font-size="15" font-weight="400" fill="#0f172a">Sonstige langfristige Schulden</text>
+<text x="523.2" y="585" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">96,1</text>
+<text x="632.0" y="585" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">88,4</text>
+<rect x="18" y="594" width="626" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="594" x2="644" y2="594" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="613" font-size="15" font-weight="600" fill="#0f172a">Langfristige Schulden</text>
+<text x="523.2" y="613" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.123,3</text>
+<text x="632.0" y="613" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.248,2</text>
+<text x="28" y="641" font-size="15" font-weight="400" fill="#0f172a">Kurzfristige Finanzschulden</text>
+<text x="523.2" y="641" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.236,8</text>
+<text x="632.0" y="641" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.314,7</text>
+<rect x="18" y="650" width="626" height="28" fill="#f8fafc"/>
+<text x="28" y="669" font-size="15" font-weight="400" fill="#0f172a">Verbindlichkeiten aus Lieferungen und Leistungen</text>
+<text x="523.2" y="669" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">684,5</text>
+<text x="632.0" y="669" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">762,3</text>
+<text x="28" y="697" font-size="15" font-weight="400" fill="#0f172a">Sonstige kurzfristige Schulden</text>
+<text x="523.2" y="697" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">216,2</text>
+<text x="632.0" y="697" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">225,4</text>
+<rect x="18" y="706" width="626" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="706" x2="644" y2="706" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="725" font-size="15" font-weight="600" fill="#0f172a">Kurzfristige Schulden</text>
+<text x="523.2" y="725" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">2.137,5</text>
+<text x="632.0" y="725" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">2.302,4</text>
+<rect x="18" y="734" width="626" height="28" fill="#cbd5e1"/>
+<line x1="18" y1="734" x2="644" y2="734" stroke="#0f172a" stroke-width="1"/>
+<line x1="18" y1="737" x2="644" y2="737" stroke="#0f172a" stroke-width="1"/>
+<text x="28" y="753" font-size="15" font-weight="700" fill="#0f172a">Bilanzsumme</text>
+<text x="523.2" y="753" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">3.873,2</text>
+<text x="632.0" y="753" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">4.269,5</text>
+<line x1="18" y1="762" x2="644" y2="762" stroke="#0f172a" stroke-width="1.5"/>
+</svg>
