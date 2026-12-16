@@ -670,7 +670,8 @@ das Feld schon ausgefüllt:
 https://DEINE-ADRESSE.vercel.app/bestenliste?code=DEIN-CODE
 ```
 
-Den Link nur an Leute schicken, die mitmachen sollen: Wer ihn hat, kann beitreten.
+Den Link nur an Leute schicken, die mitmachen sollen: Wer ihn hat, kann beitreten. Immer die **Hauptadresse** der
+App verwenden, nicht den Link einer Vorschau: Vorschauen sind bei Vercel geschützt und öffnen sich nur für dich.
 
 Text zum Weiterschicken:
 
