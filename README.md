@@ -116,6 +116,16 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetypen, alle Schwierigkeitsgrade).
 
+**Fragenstand:**
+
+| Fach | Fragen | Kapitel |
+|---|---|---|
+| Statik | 190 (138 Multiple Choice, 52 Rechenaufgaben) | Grundbegriffe · Lösungsweg und Freischneiden · Moment und Kraftwinder · Kräftesysteme und Gleichgewicht · Lager und Bauelemente · Statische Bestimmtheit · Fachwerke · Schwerpunkt · Schnittgrößen am Balken · Reibung |
+
+Die Statik-Fragen sind aus dem Skript und der Formelsammlung erstellt. Schwerpunkt sind Begriffe, Zusammenhänge und das
+Vorgehen beim Lösen; die Rechenaufgaben sind kurz und lassen sich im Kopf oder mit dem Taschenrechner lösen. Unter jeder
+Erklärung steht die Stelle im Skript (Abschnitt und Seite). Die übrigen Fächer folgen.
+
 ### So funktioniert der Karteikasten
 
 Der Karteikasten hat 5 Fächer. Je weiter hinten eine Frage liegt, desto seltener kommt sie dran:

@@ -68,6 +68,8 @@ public/data/images/<subjectId>/<datei>
 
 Die Fragen werden **nicht von Claude Code erstellt** (außer den Demo-Fragen). Luca erzeugt sie im Claude-Chat aus seinen Unterlagen und legt die fertigen JSON-Dateien ins Repo. Die App lädt sie zur Laufzeit.
 
+Ausnahme (Entscheidung von Luca, Dezember 2026): Auf Lucas Wunsch erstellt Claude Code die Fragen eines Fachs aus seinen Unterlagen (Skript, Formelsammlung, Übungen). Die Unterlagen selbst kommen nicht ins Repo, nur die fertigen Fragen in eigenen Worten; `source` verweist auf Abschnitt und Seite im Skript.
+
 ### 5.2 Format
 
 ```json
