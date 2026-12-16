@@ -1,5 +1,3170 @@
 {
   "subject": "statik",
   "version": 1,
-  "questions": []
+  "questions": [
+    {
+      "id": "statik-001",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Womit beschäftigt sich die Statik (Stereo-Statik)?",
+      "answers": [
+        "Mit der Bewegung von Flüssigkeiten und Gasen",
+        "Mit dem Zusammenwirken von Kräften und Bewegungen",
+        "Mit dem Gleichgewicht ruhender, starrer Körper",
+        "Mit der Verformung elastischer Bauteile unter Last"
+      ],
+      "correct": 2,
+      "hint": "Denk an „stereo“ = starr und an ruhende Systeme.",
+      "explanation": "Die Statik ist die Lehre vom Gleichgewicht an ruhenden, starren Körpern. Ziel ist es, unbekannte Kräfte und Momente (z. B. Lager- und Schnittkräfte) zu bestimmen. Kräfte und Bewegungen zusammen sind Thema der Kinetik, Verformungen der Festigkeitslehre, Fluide der Strömungsmechanik.",
+      "image": null,
+      "source": "Skript Kap. 1 (Stereo-Statik), S. 1 und 3"
+    },
+    {
+      "id": "statik-002",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Was beschreibt die Kinetik?",
+      "answers": [
+        "Bewegungen, ohne nach ihren Ursachen zu fragen",
+        "Das Gleichgewicht ruhender Systeme",
+        "Das Verhalten plastischer Körper",
+        "Das Zusammenwirken von Kräften und Bewegungen"
+      ],
+      "correct": 3,
+      "hint": "Kinematik und Kinetik klingen ähnlich – nur eine von beiden betrachtet auch die Kräfte.",
+      "explanation": "Die Dynamik (Lehre von den Kräften) teilt sich in Statik (ruhende Systeme) und Kinetik (Zusammenwirken von Kräften und Bewegungen). Die Kinematik beschreibt nur die Bewegungen selbst.",
+      "image": null,
+      "source": "Skript Einteilung der Mechanik, S. 1"
+    },
+    {
+      "id": "statik-003",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Welches Teilgebiet der Mechanik untersucht elastische Körper, z. B. die Durchbiegung eines Trägers?",
+      "answers": [
+        "Stereo-Statik",
+        "Festigkeitslehre",
+        "Kinematik",
+        "Strömungsmechanik"
+      ],
+      "correct": 1,
+      "hint": "In der Statik sind alle Körper starr – Verformung kommt dort nicht vor.",
+      "explanation": "Nach Aggregatzuständen unterscheidet man Stereo-Mechanik (starre Körper, z. B. Statik), Elasto-Mechanik (elastische Körper, Festigkeitslehre), Plasto-Mechanik und Fluid-Mechanik (Strömungsmechanik).",
+      "image": null,
+      "source": "Skript Einteilung der Mechanik, S. 1"
+    },
+    {
+      "id": "statik-004",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Welcher Ausdruck entspricht $1\\,\\text{N}$?",
+      "answers": [
+        "$1\\,\\text{kg}/\\text{s}^2$",
+        "$1\\,\\text{kg}\\cdot\\text{m}/\\text{s}$",
+        "$1\\,\\text{kg}\\cdot\\text{m}/\\text{s}^2$",
+        "$1\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}^2$"
+      ],
+      "correct": 2,
+      "hint": "Denk an $F = m \\cdot a$.",
+      "explanation": "Aus $F = m\\,a$ folgt: $1\\,\\text{N}$ ist die Kraft, die einer Masse von $1\\,\\text{kg}$ die Beschleunigung $1\\,\\text{m}/\\text{s}^2$ erteilt. $\\text{kg}\\cdot\\text{m}^2/\\text{s}^2$ wäre Newtonmeter bzw. Joule.",
+      "image": null,
+      "source": "Skript 1.1 Die Kraft, S. 3"
+    },
+    {
+      "id": "statik-005",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Welche drei Eigenschaften legen eine Kraft vollständig fest?",
+      "answers": [
+        "Betrag, Geschwindigkeit und Angriffspunkt",
+        "Betrag, Richtung und Angriffspunkt",
+        "Betrag, Richtung und Masse",
+        "Richtung, Angriffspunkt und Einwirkdauer"
+      ],
+      "correct": 1,
+      "hint": "Stell dir vor, du drückst gegen eine Tür: Was kannst du dabei verändern?",
+      "explanation": "Eine Kraft ist durch Betrag (Intensität), Richtung und Angriffspunkt bestimmt. Deshalb ist sie ein gebundener Vektor.",
+      "image": null,
+      "source": "Skript 1.1 Eigenschaften der Kraft, S. 4"
+    },
+    {
+      "id": "statik-006",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Kräfte an einem starren Körper sind …",
+      "answers": [
+        "gebunden – überhaupt nicht verschiebbar",
+        "Skalare – nur ihr Betrag ist von Bedeutung",
+        "linienflüchtig – verschiebbar nur entlang der Wirkungslinie",
+        "frei – beliebig verschiebbar, auch quer zur Wirkungslinie"
+      ],
+      "correct": 2,
+      "hint": "Ein starrer Körper verformt sich nicht. Was passiert, wenn du an einem Seil ziehst statt zu schieben?",
+      "explanation": "Weil sich ein starrer Körper nicht verformt, ändert eine Verschiebung der Kraft entlang ihrer Wirkungslinie nichts an ihrer Wirkung: Kräfte am starren Körper sind linienflüchtig. Am verformbaren Körper ist die Kraft dagegen ein gebundener Vektor.",
+      "image": null,
+      "source": "Skript 1.2 Der starre Körper, S. 6"
+    },
+    {
+      "id": "statik-007",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Was ist ein starrer Körper?",
+      "answers": [
+        "Ein Körper, der sich unter Last nicht von der Stelle bewegt",
+        "Ein Körper aus besonders festem Stahl",
+        "Ein Körper ohne Masse und ohne Eigengewicht",
+        "Ein Körper, der sich unter Last nicht verformt"
+      ],
+      "correct": 3,
+      "hint": "Es geht um die Form, nicht um die Bewegung.",
+      "explanation": "Ein starrer Körper erfährt unter der Wirkung von Kräften keine Deformation. Das ist eine Idealisierung, die in der Statik verwendet wird.",
+      "image": null,
+      "source": "Skript 1.2 Der starre Körper, S. 6"
+    },
+    {
+      "id": "statik-008",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Welche der folgenden Kräfte ist eine Volumenkraft?",
+      "answers": [
+        "Die Kraft einer Nadelspitze",
+        "Das Eigengewicht eines Bauteils",
+        "Die Kraft eines aufliegenden Rohrs",
+        "Die Schneelast auf einem Dach"
+      ],
+      "correct": 1,
+      "hint": "Volumenkräfte wirken auf jedes Teilchen im Inneren des Körpers.",
+      "explanation": "Nach Art der Krafteinleitung unterscheidet man Einzelkraft (Nadel, $[F] = \\text{N}$), Linienkraft (aufliegendes Rohr, $[q] = \\text{N/m}$), Flächenkraft (Schneelast, $[p] = \\text{N/m}^2$) und Volumenkraft (Eigengewicht, $[f] = \\text{N/m}^3$).",
+      "image": null,
+      "source": "Skript 1.1 Einteilung der Kräfte, S. 5"
+    },
+    {
+      "id": "statik-009",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Welche Einheit hat eine Flächenkraft, z. B. eine Schneelast?",
+      "answers": [
+        "$\\text{N/m}$",
+        "$\\text{N/m}^3$",
+        "$\\text{N/m}^2$",
+        "$\\text{N}\\cdot\\text{m}$"
+      ],
+      "correct": 2,
+      "hint": "Die Kraft verteilt sich auf eine Fläche.",
+      "explanation": "Flächenkräfte werden als Kraft pro Fläche angegeben: $[p] = \\text{N/m}^2$. Linienkräfte haben $\\text{N/m}$, Volumenkräfte $\\text{N/m}^3$.",
+      "image": null,
+      "source": "Skript 1.1 Einteilung der Kräfte, S. 5"
+    },
+    {
+      "id": "statik-010",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Welche der folgenden Kräfte ist eine Reaktionskraft (Zwangskraft)?",
+      "answers": [
+        "Die Gewichtskraft einer Last",
+        "Die Kraft eines Hydraulikzylinders",
+        "Der Winddruck auf eine Wand",
+        "Die Kraft in einem Festlager"
+      ],
+      "correct": 3,
+      "hint": "Reaktionskräfte entstehen erst, weil ein Körper an einer Bewegung gehindert wird.",
+      "explanation": "Eingeprägte (aktive) Kräfte wie Gewicht, Wind oder Antriebskräfte sind von außen vorgegeben. Reaktionskräfte (passive Kräfte, Zwangskräfte) entstehen in Lagern und Verbindungen, weil sie Bewegungen verhindern. Sie werden aus den Gleichgewichtsbedingungen berechnet.",
+      "image": null,
+      "source": "Skript 1.2 Einteilung der Kräfte, S. 6"
+    },
+    {
+      "id": "statik-011",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Wie macht man innere Kräfte, z. B. die Kraft in einem Seil, für die Rechnung sichtbar?",
+      "answers": [
+        "Durch Verschieben der Kraft entlang der Wirkungslinie",
+        "Durch Freischneiden (Schnittprinzip)",
+        "Durch Messen der Verformung",
+        "Gar nicht – innere Kräfte heben sich immer auf"
+      ],
+      "correct": 1,
+      "hint": "Ein gedanklicher Schnitt durch das Seil hilft.",
+      "explanation": "Beim Freischneiden wird ein Körper gedanklich von seiner Umgebung getrennt. An der Schnittstelle trägt man die dort wirkenden Kräfte ein – so werden innere Kräfte und Reaktionskräfte sichtbar und berechenbar.",
+      "image": null,
+      "source": "Skript 1.4 Schnittprinzip, S. 8"
+    },
+    {
+      "id": "statik-012",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Ein Körper ruht. Was folgt daraus nach dem ersten Newton’schen Axiom (Trägheitsprinzip)?",
+      "answers": [
+        "Er wird in Richtung der größten Kraft beschleunigt",
+        "Auf ihn wirken überhaupt keine Kräfte",
+        "Alle Kräfte auf ihn sind gleich groß",
+        "Die resultierende äußere Kraft auf ihn ist null"
+      ],
+      "correct": 3,
+      "hint": "Auf eine Lampe an der Decke wirken durchaus Kräfte – trotzdem hängt sie still.",
+      "explanation": "Nach dem Trägheitsprinzip bleibt ein Körper in Ruhe (oder bewegt sich gleichförmig), wenn keine resultierende äußere Kraft wirkt. Es dürfen also Kräfte angreifen – ihre Summe muss aber der Nullvektor sein.",
+      "image": null,
+      "source": "Skript 1.3 Newton’sche Axiome, S. 7"
+    },
+    {
+      "id": "statik-013",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 1,
+      "question": "Ein Buch liegt auf einem Tisch und drückt mit 20 N auf ihn. Mit welcher Kraft drückt der Tisch auf das Buch?",
+      "answers": [
+        "40 N nach oben",
+        "0 N",
+        "20 N nach oben",
+        "20 N nach unten"
+      ],
+      "correct": 2,
+      "hint": "Drittes Newton’sches Axiom.",
+      "explanation": "Nach dem Wechselwirkungsprinzip (actio = reactio) sind Kraft und Gegenkraft gleich groß und entgegengesetzt gerichtet: Der Tisch drückt mit 20 N nach oben auf das Buch.",
+      "image": null,
+      "source": "Skript 1.3 Newton’sche Axiome, S. 7"
+    },
+    {
+      "id": "statik-014",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 2,
+      "question": "Du schneidest ein Gelenk zwischen zwei Balken frei und trägst an beiden Schnittufern gleich große, entgegengesetzte Kräfte ein. Welches Axiom steckt dahinter?",
+      "answers": [
+        "Erstes Newton’sches Axiom (Trägheitsprinzip)",
+        "Das Hebelgesetz (Kraft mal Hebelarm)",
+        "Drittes Newton’sches Axiom (Wechselwirkung)",
+        "Zweites Newton’sches Axiom (Aktionsprinzip)"
+      ],
+      "correct": 2,
+      "hint": "actio = …",
+      "explanation": "Die Kraft, die Balken 1 auf Balken 2 ausübt, ist gleich groß und entgegengesetzt zu der Kraft, die Balken 2 auf Balken 1 ausübt (actio = reactio). Deshalb erscheinen die Schnittkräfte an beiden Schnittufern mit umgekehrtem Vorzeichen.",
+      "image": null,
+      "source": "Skript 1.3 und 1.4, S. 7–8"
+    },
+    {
+      "id": "statik-015",
+      "type": "mc",
+      "chapter": "Grundbegriffe",
+      "difficulty": 3,
+      "question": "Ein Aufzug fährt mit konstanter Geschwindigkeit nach oben. Darf man die Seilkraft mit den Gleichgewichtsbedingungen der Statik berechnen?",
+      "answers": [
+        "Nein – die Statik gilt nur, solange der Aufzug steht",
+        "Nein – es fehlt die Kraft $m \\cdot v$",
+        "Ja, aber nur wenn das Seil masselos ist",
+        "Ja – die resultierende Kraft ist null wie in Ruhe"
+      ],
+      "correct": 3,
+      "hint": "Was sagt das Trägheitsprinzip über gleichförmige Bewegung?",
+      "explanation": "Bei konstanter Geschwindigkeit ist die Beschleunigung null, also auch die resultierende Kraft (Trägheitsprinzip). Die Gleichgewichtsbedingungen gelten deshalb genauso wie in Ruhe – man spricht von Quasi-Statik.",
+      "image": null,
+      "source": "Skript 1.3 Newton’sche Axiome, S. 7 (Notiz Quasi-Statik)"
+    },
+    {
+      "id": "statik-016",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 1,
+      "question": "Was ist laut Skript der erste Schritt beim Lösen einer mechanischen Aufgabe?",
+      "answers": [
+        "Die Aufgabe formulieren und abgrenzen",
+        "Die Gleichgewichtsbedingungen aufstellen",
+        "Das Ergebnis interpretieren",
+        "Das Gleichungssystem lösen"
+      ],
+      "correct": 0,
+      "hint": "Bevor man rechnet, muss klar sein, was eigentlich gesucht ist.",
+      "explanation": "1. Aufgabe formulieren und abgrenzen, 2. mechanisches Ersatzmodell erstellen, 3. mathematisches Modell aufstellen (physikalische Grundgesetze), 4. Problem am Ersatzmodell lösen, 5. Ergebnisse interpretieren und auswerten.",
+      "image": null,
+      "source": "Skript Vorgehen bei der Lösung, S. 2"
+    },
+    {
+      "id": "statik-017",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 2,
+      "question": "Was gehört zum Erstellen des mechanischen Ersatzmodells?",
+      "answers": [
+        "Wesentliche Effekte abbilden, Unwesentliches weglassen",
+        "Die Ergebnisse am Ende auf Plausibilität prüfen",
+        "Möglichst jedes Detail der Konstruktion genau übernehmen",
+        "Die Gleichungen numerisch lösen und auswerten"
+      ],
+      "correct": 0,
+      "hint": "Ein Modell ist immer eine Vereinfachung.",
+      "explanation": "Das Ersatzmodell bildet alle wesentlichen Effekte ab (z. B. Reibung, wenn sie wichtig ist) und lässt alles Unwesentliche weg (z. B. die Elastizität in der Statik). Erst danach folgt das mathematische Modell.",
+      "image": null,
+      "source": "Skript Vorgehen bei der Lösung, S. 2"
+    },
+    {
+      "id": "statik-018",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 2,
+      "question": "In welcher Reihenfolge gehst du bei einer Statikaufgabe vor?",
+      "answers": [
+        "Ersatzmodell → Lösen → mathematisches Modell → Interpretieren",
+        "Ersatzmodell → mathematisches Modell → Lösen → Interpretieren",
+        "Mathematisches Modell → Ersatzmodell → Interpretieren → Lösen",
+        "Lösen → Ersatzmodell → mathematisches Modell → Interpretieren"
+      ],
+      "correct": 1,
+      "hint": "Erst vereinfachen, dann Gleichungen aufstellen.",
+      "explanation": "Nach dem Abgrenzen der Aufgabe: Ersatzmodell (Skizze, Freischnitt), dann mathematisches Modell (Gleichgewichtsbedingungen), dann Lösen, zum Schluss die Ergebnisse interpretieren (Vorzeichen, Plausibilität).",
+      "image": null,
+      "source": "Skript Vorgehen bei der Lösung, S. 2"
+    },
+    {
+      "id": "statik-019",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 1,
+      "question": "Was bedeutet „Freischneiden“?",
+      "answers": [
+        "Alle unbekannten Kräfte erst einmal aus der Skizze weglassen",
+        "Lager und Nachbarkörper durch ihre Kräfte ersetzen",
+        "Ein Bauteil an seiner schwächsten Stelle durchtrennen",
+        "Einen Körper in möglichst viele Einzelteile zerlegen"
+      ],
+      "correct": 1,
+      "hint": "Die Lager werden durch etwas ersetzt …",
+      "explanation": "Beim Freischneiden ersetzt man Lager und Verbindungen durch die Kräfte und Momente, die sie übertragen können (Lager- bzw. Schnittreaktionen). Erst danach kann man die Gleichgewichtsbedingungen aufstellen.",
+      "image": null,
+      "source": "Skript 1.4 Schnittprinzip, S. 8"
+    },
+    {
+      "id": "statik-020",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 2,
+      "question": "Ein System ist im Gleichgewicht. Was gilt für ein herausgeschnittenes Teilsystem?",
+      "answers": [
+        "Es ist nie im Gleichgewicht, weil Kräfte fehlen",
+        "Nur das Kräfte-, nicht das Momentengleichgewicht gilt",
+        "Es ist nur im Gleichgewicht, wenn keine Schnittkräfte wirken",
+        "Es ist samt Schnittkräften ebenfalls im Gleichgewicht"
+      ],
+      "correct": 3,
+      "hint": "Das ist genau die Aussage des Schnittprinzips.",
+      "explanation": "Schnittprinzip: Befindet sich ein System im Gleichgewicht, dann ist auch jedes herausgeschnittene Teilsystem unter Wirkung aller an ihm angreifenden Kräfte einschließlich der Schnittkräfte im Gleichgewicht. Deshalb darf man auch Teilsysteme für Gleichungen verwenden.",
+      "image": null,
+      "source": "Skript 1.4 Schnittprinzip, S. 9"
+    },
+    {
+      "id": "statik-021",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 2,
+      "question": "Du trägst die unbekannte Lagerkraft $A_x$ in positive $x$-Richtung ein und erhältst $A_x = -3\\,\\text{kN}$. Was bedeutet das?",
+      "answers": [
+        "Sie wirkt mit 3 kN in negative $x$-Richtung",
+        "Die Rechnung enthält sicher einen Vorzeichenfehler",
+        "Die Kraft ist eine Druckkraft im Lager",
+        "Das Lager ist überlastet und versagt"
+      ],
+      "correct": 0,
+      "hint": "Konvention: Unbekannte Reaktionskräfte zunächst in positive Richtung eintragen.",
+      "explanation": "Unbekannte Reaktionen trägt man zunächst in positive Koordinatenrichtung ein. Ein negatives Ergebnis zeigt nur, dass die Kraft tatsächlich in die Gegenrichtung zeigt – hier 3 kN nach links (negative $x$-Richtung).",
+      "image": null,
+      "source": "Skript Beispiele zu 2.3, S. 13 ff."
+    },
+    {
+      "id": "statik-022",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 2,
+      "question": "Stabkräfte werden im Freischnitt als Zugkräfte angetragen. Du erhältst $S_2 = -5\\,\\text{kN}$. Was bedeutet das?",
+      "answers": [
+        "Stab 2 ist ein Zugstab mit 5 kN",
+        "Stab 2 ist ein Druckstab mit 5 kN",
+        "Die Richtung von Stab 2 wurde falsch gezeichnet",
+        "Stab 2 ist ein Nullstab"
+      ],
+      "correct": 1,
+      "hint": "Das Vorzeichen zeigt die tatsächliche Richtung.",
+      "explanation": "Werden alle Stabkräfte als Zug angetragen, bedeutet ein positives Ergebnis Zug und ein negatives Druck. $S_2 = -5\\,\\text{kN}$ heißt also: Stab 2 wird mit 5 kN gedrückt.",
+      "image": null,
+      "source": "Skript 3.1.1 Bauelemente (Stab), S. 16"
+    },
+    {
+      "id": "statik-023",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 3,
+      "question": "Wie wählst du den Bezugspunkt für ein Momentengleichgewicht geschickt?",
+      "answers": [
+        "Immer im Koordinatenursprung",
+        "Immer im Schwerpunkt des betrachteten Körpers",
+        "Möglichst weit weg von allen Kräften, wegen der Genauigkeit",
+        "Wo sich die Wirkungslinien vieler Unbekannter schneiden"
+      ],
+      "correct": 3,
+      "hint": "Welche Kräfte erzeugen um einen Punkt kein Moment?",
+      "explanation": "Kräfte, deren Wirkungslinie durch den Bezugspunkt geht, erzeugen dort kein Moment und fallen aus der Gleichung heraus. Liegt der Punkt im Schnittpunkt zweier Unbekannter (z. B. in einem Festlager), bleibt oft nur eine Unbekannte übrig. Der Bezugspunkt ist frei wählbar.",
+      "image": null,
+      "source": "Skript 2.4.1 Ebene, allgemeine Kräftesysteme, S. 14"
+    },
+    {
+      "id": "statik-024",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 3,
+      "question": "Wie gehst du sinnvoll vor, um die Lagerkräfte eines Balkens mit Festlager A und Loslager B zu bestimmen?",
+      "answers": [
+        "Momentengleichgewicht um die Balkenmitte, dann raten",
+        "Momente um A (liefert B), dann die Kräftegleichgewichte",
+        "Die Lagerkräfte jeweils gleich der halben Last setzen",
+        "Zuerst das vertikale Kräftegleichgewicht (drei Unbekannte)"
+      ],
+      "correct": 1,
+      "hint": "Im Festlager A greifen zwei Unbekannte an.",
+      "explanation": "Um A erzeugen $A_x$ und $A_z$ kein Moment – die Momentengleichung um A enthält nur noch $B$. Danach liefern die beiden Kräftegleichgewichte $A_x$ und $A_z$. Die halbe Last stimmt nur bei symmetrischer Belastung.",
+      "image": null,
+      "source": "Skript 2.4.1 und 3.1, S. 14–20"
+    },
+    {
+      "id": "statik-025",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 3,
+      "question": "Zwei Balken sind über ein Gelenk verbunden. Die Lager liefern insgesamt 4 Unbekannte. Warum reicht ein Gesamtfreischnitt nicht?",
+      "answers": [
+        "Weil das Gelenk zusätzlich ein Moment überträgt",
+        "Er liefert nur 3 Gleichungen – es fehlt ein Teilfreischnitt",
+        "Weil das System dann immer statisch unbestimmt ist",
+        "Er reicht doch – man muss die Gleichungen nur geschickt wählen"
+      ],
+      "correct": 1,
+      "hint": "Zähle die Gleichgewichtsbedingungen eines ebenen Freischnitts.",
+      "explanation": "Ein ebener Freischnitt liefert 3 Gleichungen. Für 4 Lagerreaktionen braucht man deshalb einen weiteren Freischnitt, z. B. eines der beiden Balken (Teilfreischnitt). Dabei werden die Gelenkkräfte sichtbar. Das System kann trotzdem statisch bestimmt sein, weil das Gelenk eine zusätzliche Bedingung liefert (kein Moment im Gelenk).",
+      "image": null,
+      "source": "Skript Beispiele zu 3.1, S. 20 ff."
+    },
+    {
+      "id": "statik-026",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 3,
+      "question": "Wie kannst du deine berechneten Lagerkräfte schnell kontrollieren?",
+      "answers": [
+        "Die Summe aller Lagerkräfte muss immer genau null ergeben",
+        "Gar nicht – man muss der eigenen Rechnung vertrauen",
+        "Negative Lagerkräfte zeigen immer einen Rechenfehler an",
+        "Mit einer Momentengleichung um einen weiteren Punkt"
+      ],
+      "correct": 3,
+      "hint": "Ein Körper im Gleichgewicht erfüllt das Momentengleichgewicht um jeden Punkt.",
+      "explanation": "Da das Momentengleichgewicht um jeden beliebigen Punkt gelten muss, eignet sich eine zusätzliche Momentengleichung als Probe. Negative Lagerkräfte sind erlaubt, und null ist nur die Summe aller Kräfte inklusive Lasten.",
+      "image": null,
+      "source": "Skript 2.4.1, S. 14 (Beispiel: Gleichung durch weiteres Momentengleichgewicht ersetzen)"
+    },
+    {
+      "id": "statik-027",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 3,
+      "question": "Was ist der Vorteil der grafoanalytischen Lösung (Krafteck skizzieren und mit Sinussatz rechnen) gegenüber der rein grafischen Lösung?",
+      "answers": [
+        "Man braucht keine maßstäbliche Zeichnung",
+        "Sie funktioniert auch für räumliche Systeme",
+        "Sie liefert auch die Momente",
+        "Man braucht keinen Freischnitt"
+      ],
+      "correct": 0,
+      "hint": "Bei der rein grafischen Lösung misst man Längen ab.",
+      "explanation": "Bei der grafischen Lösung zeichnet man das Krafteck maßstäblich und misst ab. Bei der grafoanalytischen Lösung reicht eine Skizze des Kraftecks; die Kräfte berechnet man mit Trigonometrie (z. B. Sinussatz). Ein Maßstab ist nicht erforderlich.",
+      "image": null,
+      "source": "Skript Beispiele zu 2.3, S. 13 ff."
+    },
+    {
+      "id": "statik-028",
+      "type": "mc",
+      "chapter": "Lösungsweg und Freischneiden",
+      "difficulty": 4,
+      "question": "Du willst die Schnittgrößen an der Stelle $x$ eines Balkens mit Streckenlast berechnen. Darfst du dafür die Ersatzkraft der gesamten Streckenlast verwenden?",
+      "answers": [
+        "Nein – nur den Teil der Last am freigeschnittenen Stück",
+        "Ja, die Ersatzkraft der ganzen Last gilt immer",
+        "Ja, aber nur bei konstanter Streckenlast",
+        "Nein – Streckenlasten beeinflussen die Schnittgrößen nicht"
+      ],
+      "correct": 0,
+      "hint": "Beim Schnitt an der Stelle $x$ liegt ein Teil der Last links, ein Teil rechts vom Schnitt.",
+      "explanation": "Die Ersatzkraft der gesamten Streckenlast darf nur für die Lagerreaktionen verwendet werden. Für die Schnittgrößen zählt nur die Last am freigeschnittenen Teilstück – man bildet also eine lokale Ersatzkraft (Fläche unter $q$ bis zur Stelle $x$) mit ihrem lokalen Schwerpunkt.",
+      "image": null,
+      "source": "Skript 6.3, S. 39–40 (Notiz: nicht für die Schnittreaktionen)"
+    },
+    {
+      "id": "statik-029",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 1,
+      "question": "Wie ist das Moment einer Kraft $\\vec F$ bezüglich eines Punktes $O$ definiert ($\\vec r$: Hebelarmvektor von $O$ zum Angriffspunkt)?",
+      "answers": [
+        "$M^{(O)} = \\vec r \\cdot \\vec F$",
+        "$\\vec M^{(O)} = \\vec F \\times \\vec r$",
+        "$M^{(O)} = |\\vec r| + |\\vec F|$",
+        "$\\vec M^{(O)} = \\vec r \\times \\vec F$"
+      ],
+      "correct": 3,
+      "hint": "Es ist ein Kreuzprodukt – und die Reihenfolge zählt.",
+      "explanation": "Das Moment ist das Kreuzprodukt $\\vec M^{(O)} = \\vec r \\times \\vec F$. Der Momentenvektor steht senkrecht auf der Ebene aus $\\vec r$ und $\\vec F$. Vertauscht man die Reihenfolge, ändert sich das Vorzeichen.",
+      "image": null,
+      "source": "Skript 1.5.1 Das Moment einer Kraft, S. 10"
+    },
+    {
+      "id": "statik-030",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 1,
+      "question": "Welche Einheit hat ein Moment?",
+      "answers": [
+        "$\\text{N/m}$",
+        "$\\text{N}\\cdot\\text{m}$",
+        "$\\text{N}$",
+        "$\\text{N/m}^2$"
+      ],
+      "correct": 1,
+      "hint": "Kraft mal Hebelarm.",
+      "explanation": "Moment = Kraft × Hebelarm, also $[M] = \\text{N}\\cdot\\text{m}$ (Newtonmeter). $1\\,\\text{Nm} = 1\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}^2$.",
+      "image": null,
+      "source": "Skript 1.5.1 Das Moment einer Kraft, S. 10"
+    },
+    {
+      "id": "statik-031",
+      "type": "numeric",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 1,
+      "question": "Du ziehst mit $F = 200\\,\\text{N}$ senkrecht am Ende eines $25\\,\\text{cm}$ langen Schraubenschlüssels. Wie groß ist das Moment um die Schraube?",
+      "solution": 50,
+      "unit": "Nm",
+      "hint": "Moment = Kraft × senkrechter Hebelarm. Zentimeter in Meter umrechnen!",
+      "explanation": "$M = F \\cdot r_\\perp = 200\\,\\text{N} \\cdot 0{,}25\\,\\text{m} = 50\\,\\text{Nm}$",
+      "image": null,
+      "source": "Skript 1.5.1 Das Moment einer Kraft, S. 10"
+    },
+    {
+      "id": "statik-032",
+      "type": "numeric",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 2,
+      "question": "An einem $0{,}4\\,\\text{m}$ langen Hebel greift $F = 100\\,\\text{N}$ am Ende an, aber unter $30^\\circ$ zur Hebelachse. Wie groß ist das Moment um den Drehpunkt?",
+      "solution": 20,
+      "unit": "Nm",
+      "hint": "Nur der Anteil von $F$ senkrecht zum Hebel dreht: $F_\\perp = F \\sin\\alpha$.",
+      "explanation": "$M = r\\,F \\sin\\alpha = 0{,}4\\,\\text{m} \\cdot 100\\,\\text{N} \\cdot \\sin 30^\\circ = 0{,}4 \\cdot 100 \\cdot 0{,}5\\,\\text{Nm} = 20\\,\\text{Nm}$",
+      "image": null,
+      "source": "Skript 1.5.1, S. 10; Formelsammlung Kap. 3"
+    },
+    {
+      "id": "statik-033",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 2,
+      "question": "Was ist der Hebelarm $r_\\perp$ einer Kraft bezüglich eines Punktes?",
+      "answers": [
+        "Die Länge des Kraftpfeils",
+        "Der direkte Abstand des Angriffspunkts vom Bezugspunkt",
+        "Der Abstand des Bezugspunkts vom Schwerpunkt des Körpers",
+        "Der senkrechte Abstand der Wirkungslinie vom Bezugspunkt"
+      ],
+      "correct": 3,
+      "hint": "Es gilt $M = r_\\perp \\cdot F$.",
+      "explanation": "Der Hebelarm ist der senkrechte (kürzeste) Abstand zwischen Bezugspunkt und Wirkungslinie der Kraft. Damit gilt $M = r F \\sin\\alpha = r_\\perp F = r F_\\perp$.",
+      "image": null,
+      "source": "Skript 1.5.1, S. 10"
+    },
+    {
+      "id": "statik-034",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 2,
+      "question": "Wann erzeugt eine Kraft bezüglich eines Punktes kein Moment?",
+      "answers": [
+        "Wenn ihre Wirkungslinie durch den Punkt geht",
+        "Wenn sie sehr klein ist",
+        "Wenn sie genau senkrecht auf dem Hebelarm steht",
+        "Wenn sie nach unten zeigt"
+      ],
+      "correct": 0,
+      "hint": "Wie groß ist dann der Hebelarm?",
+      "explanation": "Geht die Wirkungslinie durch den Bezugspunkt, ist der Hebelarm $r_\\perp = 0$ und damit $M = 0$. Genau das nutzt man bei der geschickten Wahl des Momentenbezugspunkts.",
+      "image": null,
+      "source": "Skript 1.5.1, S. 10"
+    },
+    {
+      "id": "statik-035",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 2,
+      "question": "Was ist ein Kräftepaar?",
+      "answers": [
+        "Zwei beliebige Kräfte, deren Wirkungslinien sich schneiden",
+        "Eine Kraft und ihre Gegenkraft auf derselben Wirkungslinie",
+        "Gleich große Gegenkräfte auf zwei parallelen Wirkungslinien",
+        "Zwei gleich große Kräfte, die beide in dieselbe Richtung zeigen"
+      ],
+      "correct": 2,
+      "hint": "Denk an die beiden Hände an einem Lenkrad.",
+      "explanation": "Ein Kräftepaar besteht aus zwei gleich großen, entgegengesetzt gerichteten Kräften, deren Wirkungslinien parallel, aber nicht gleich sind. Die resultierende Kraft ist null – übrig bleibt ein reines Moment (Einzelmoment) $M = F \\cdot a$.",
+      "image": null,
+      "source": "Skript 1.5.2 Das Moment eines Kräftepaares, S. 11"
+    },
+    {
+      "id": "statik-036",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 3,
+      "question": "Das Moment eines Kräftepaares ist ein freier Vektor. Was bedeutet das?",
+      "answers": [
+        "Es wirkt nur am Angriffspunkt der beiden Kräfte",
+        "Es hat keine Richtung, nur einen Betrag",
+        "Es ist um jeden Bezugspunkt gleich groß",
+        "Es darf beliebig groß werden"
+      ],
+      "correct": 2,
+      "hint": "Rechne das Moment eines Kräftepaars einmal um zwei verschiedene Punkte aus.",
+      "explanation": "Weil die Kräfte eines Kräftepaares sich zur Resultierenden null ergänzen, hängt ihr Gesamtmoment nicht vom Bezugspunkt ab. Ein Einzelmoment darf deshalb am starren Körper beliebig verschoben werden.",
+      "image": null,
+      "source": "Skript 1.5.2 Das Moment eines Kräftepaares, S. 11"
+    },
+    {
+      "id": "statik-037",
+      "type": "numeric",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 2,
+      "question": "An einem Kreuzschlüssel ziehst du mit beiden Händen je $F = 40\\,\\text{N}$ in entgegengesetzte Richtungen. Die Hände sind $0{,}3\\,\\text{m}$ voneinander entfernt. Wie groß ist das Moment?",
+      "solution": 12,
+      "unit": "Nm",
+      "hint": "Kräftepaar: Kraft mal Abstand der beiden Wirkungslinien.",
+      "explanation": "Moment eines Kräftepaares: $M = F \\cdot a = 40\\,\\text{N} \\cdot 0{,}3\\,\\text{m} = 12\\,\\text{Nm}$. Es ist dasselbe wie $2 \\cdot F \\cdot \\frac{a}{2}$.",
+      "image": null,
+      "source": "Skript 1.5.2, S. 11 (Beispiel Schraubenschlüssel)"
+    },
+    {
+      "id": "statik-038",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 3,
+      "question": "Was beschreibt der Kraftwinder $(\\vec F, \\vec M^{(O)})$?",
+      "answers": [
+        "Nur die Drehwirkung einer Kraft oder eines Kräftesystems um $O$",
+        "Den Winkel zwischen Kraft und Hebelarm am Punkt $O$",
+        "Die gesamte Verschiebe- und Drehwirkung bezüglich $O$",
+        "Die Verformung eines Bauteils unter einer Last"
+      ],
+      "correct": 2,
+      "hint": "Ein Gabelschlüssel wird vorne und hinten gleich stark gedrückt – mit unterschiedlicher Wirkung.",
+      "explanation": "Der Kraftwinder fasst die resultierende Kraft $\\vec F$ (Verschiebewirkung) und das resultierende Moment $\\vec M^{(O)}$ (Drehwirkung) bezüglich eines Punktes zusammen. Gleiche Kräfte haben an verschiedenen Angriffspunkten unterschiedliche Wirkung – der Kraftwinder beschreibt sie vollständig.",
+      "image": null,
+      "source": "Skript 1.6 Der Kraftwinder, S. 11"
+    },
+    {
+      "id": "statik-039",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 3,
+      "question": "Du verschiebst eine Kraft $F$ um den Abstand $a$ auf eine parallele Wirkungslinie. Was musst du ergänzen, damit die Wirkung gleich bleibt?",
+      "answers": [
+        "Nichts – Kräfte am starren Körper sind linienflüchtig",
+        "Ein Moment $M = F / a$",
+        "Ein Moment $M = F \\cdot a$",
+        "Eine zweite Kraft $F$ in Gegenrichtung"
+      ],
+      "correct": 2,
+      "hint": "Linienflüchtig heißt: entlang der Wirkungslinie – nicht quer dazu.",
+      "explanation": "Entlang ihrer Wirkungslinie darf man eine Kraft verschieben. Verschiebt man sie dagegen parallel auf eine andere Wirkungslinie, muss stets ein Versatzmoment $M = F \\cdot a$ hinzugefügt werden, damit die Wirkung äquivalent bleibt.",
+      "image": null,
+      "source": "Skript 1.6 Der Kraftwinder, S. 11"
+    },
+    {
+      "id": "statik-040",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 4,
+      "question": "Ein Kräftesystem lässt sich auf den Kraftwinder $(\\vec 0, \\vec M^{(O)})$ mit $\\vec M^{(O)} \\neq \\vec 0$ reduzieren. Was liegt vor?",
+      "answers": [
+        "Ein Kräftepaar (reines Moment)",
+        "Eine Einzelkraft durch $O$",
+        "Ein Nullwinder – Gleichgewicht",
+        "Eine Einzelkraft mit verschobener Wirkungslinie"
+      ],
+      "correct": 0,
+      "hint": "Die resultierende Kraft ist null.",
+      "explanation": "Sonderfälle des Kraftwinders: $(\\vec 0, \\vec 0)$ Nullwinder (Gleichgewicht), $(\\vec F, \\vec 0)$ Einzelkraft durch $O$, $(\\vec 0, \\vec M)$ Kräftepaar, $(\\vec F, \\vec M)$ mit $\\vec F \\perp \\vec M$ Einzelkraft mit verschobener Wirkungslinie.",
+      "image": null,
+      "source": "Skript 2.1 Reduktion eines Kräftesystems, S. 12"
+    },
+    {
+      "id": "statik-041",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 4,
+      "question": "Beim Wechsel des Bezugspunktes gilt $\\vec M^{(Q)} = \\vec M^{(O)} + \\vec r_{QO} \\times \\vec F$. Wann ist das Moment bezüglich jedes Punktes gleich groß?",
+      "answers": [
+        "Wenn $\\vec F$ senkrecht auf $\\vec r_{QO}$ steht",
+        "Wenn $\\vec M^{(O)}$ null ist",
+        "Nie",
+        "Wenn die resultierende Kraft $\\vec F$ null ist"
+      ],
+      "correct": 3,
+      "hint": "Welcher Term hängt vom Bezugspunkt ab?",
+      "explanation": "Nur der Term $\\vec r_{QO} \\times \\vec F$ hängt vom Bezugspunkt ab. Ist $\\vec F = \\vec 0$ (z. B. bei einem Kräftepaar), ist das Moment für alle Punkte gleich. Deshalb reicht im Gleichgewicht ($\\vec F = \\vec 0$) ein beliebiger Bezugspunkt.",
+      "image": null,
+      "source": "Skript 2.1 Reduktion eines Kräftesystems, S. 12"
+    },
+    {
+      "id": "statik-042",
+      "type": "numeric",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 3,
+      "question": "Die Kraft $\\vec F = (3\\,\\text{kN},\\ 4\\,\\text{kN})$ greift im Punkt $(x, y) = (2\\,\\text{m},\\ 1\\,\\text{m})$ an. Wie groß ist das Moment $M_z$ um den Ursprung?",
+      "solution": 5,
+      "unit": "kNm",
+      "hint": "In der Ebene gilt $M_z = x\\,F_y - y\\,F_x$.",
+      "explanation": "$M_z = x\\,F_y - y\\,F_x = 2\\,\\text{m} \\cdot 4\\,\\text{kN} - 1\\,\\text{m} \\cdot 3\\,\\text{kN} = 5\\,\\text{kNm}$. Positiv heißt: Drehsinn gegen den Uhrzeigersinn (z-Achse aus der Ebene heraus).",
+      "image": null,
+      "source": "Skript 1.5.1, S. 10; Formelsammlung Kap. 3"
+    },
+    {
+      "id": "statik-043",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 3,
+      "question": "Die $x$-Achse zeigt nach rechts, die $y$-Achse nach oben und die $z$-Achse aus der Zeichenebene heraus. Was bedeutet ein positives $M_z$?",
+      "answers": [
+        "Drehsinn gegen den Uhrzeigersinn",
+        "Drehsinn im Uhrzeigersinn",
+        "Eine Kraft in positive $y$-Richtung",
+        "Eine Kraft in $z$-Richtung"
+      ],
+      "correct": 0,
+      "hint": "Rechte-Hand-Regel: Daumen in Richtung der $z$-Achse.",
+      "explanation": "Nach der Rechte-Hand-Regel zeigt der Daumen in Richtung $+z$ (aus der Ebene heraus), die gekrümmten Finger geben den Drehsinn an: gegen den Uhrzeigersinn.",
+      "image": null,
+      "source": "Skript 1.5.1, S. 10"
+    },
+    {
+      "id": "statik-044",
+      "type": "numeric",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 4,
+      "question": "Auf einen Balken wirken zwei parallele Kräfte nach unten: $F_1 = 4\\,\\text{kN}$ bei $x = 0$ und $F_2 = 2\\,\\text{kN}$ bei $x = 3\\,\\text{m}$. An welcher Stelle $x$ liegt die Wirkungslinie der resultierenden Kraft?",
+      "solution": 1,
+      "unit": "m",
+      "hint": "Die Resultierende muss um $x = 0$ dasselbe Moment erzeugen wie beide Kräfte zusammen.",
+      "explanation": "Resultierende: $F = 6\\,\\text{kN}$. Momentengleichheit um $x = 0$: $F \\cdot x_R = F_2 \\cdot 3\\,\\text{m}$, also $x_R = \\frac{2 \\cdot 3}{6}\\,\\text{m} = 1\\,\\text{m}$. Die Resultierende liegt näher an der größeren Kraft.",
+      "image": null,
+      "source": "Skript 2.1 Reduktion eines Kräftesystems, S. 12"
+    },
+    {
+      "id": "statik-045",
+      "type": "numeric",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 5,
+      "question": "Ein ebenes Kräftesystem hat bezüglich $O$ den Kraftwinder $F = 5\\,\\text{kN}$ und $M^{(O)} = 10\\,\\text{kNm}$ (Moment senkrecht zur Ebene). In welchem Abstand von $O$ verläuft die Wirkungslinie der gleichwertigen Einzelkraft?",
+      "solution": 2,
+      "unit": "m",
+      "hint": "Eine Einzelkraft im Abstand $a$ von $O$ erzeugt um $O$ das Moment $F \\cdot a$.",
+      "explanation": "Da $\\vec F \\perp \\vec M$ (ebenes System), lässt sich der Kraftwinder durch eine einzelne Kraft ersetzen, deren Wirkungslinie um $a = M^{(O)}/F = 10\\,\\text{kNm} / 5\\,\\text{kN} = 2\\,\\text{m}$ verschoben ist.",
+      "image": null,
+      "source": "Skript 1.6 und 2.1, S. 11–12"
+    },
+    {
+      "id": "statik-046",
+      "type": "mc",
+      "chapter": "Moment und Kraftwinder",
+      "difficulty": 5,
+      "question": "Im Raum lässt sich ein Kräftesystem auf $\\vec F$ und $\\vec M^{(O)}$ reduzieren, wobei $\\vec M^{(O)}$ nicht senkrecht auf $\\vec F$ steht. Lässt es sich durch eine einzige Kraft ersetzen?",
+      "answers": [
+        "Nein – der Momentanteil parallel zu $\\vec F$ bleibt immer",
+        "Ja, immer – jedes System ist einer Einzelkraft gleichwertig",
+        "Ja, durch Verschieben der Kraft entlang ihrer Wirkungslinie",
+        "Ja, durch Parallelverschieben der Kraft um $a = M/F$"
+      ],
+      "correct": 0,
+      "hint": "Beim Wechsel des Bezugspunkts kommt $\\vec r_{QO} \\times \\vec F$ dazu. In welche Richtung zeigt dieser Term?",
+      "explanation": "Der Term $\\vec r_{QO} \\times \\vec F$ steht immer senkrecht auf $\\vec F$. Den Anteil des Moments parallel zu $\\vec F$ kann man durch Verschieben deshalb nie beseitigen. Nur wenn $\\vec F \\perp \\vec M$ ist (in der Ebene immer), ist der Kraftwinder einer Einzelkraft gleichwertig.",
+      "image": null,
+      "source": "Skript 1.6 und 2.1, S. 11–12"
+    },
+    {
+      "id": "statik-047",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 1,
+      "question": "Wann ist ein starrer Körper im Gleichgewicht?",
+      "answers": [
+        "Wenn Kräftesumme und Momentensumme null sind",
+        "Wenn alle Kräfte gleich groß sind",
+        "Wenn nur die Kräftesumme null ist, egal welche Momente",
+        "Wenn er sich nicht verformt"
+      ],
+      "correct": 0,
+      "hint": "Der Kraftwinder muss verschwinden: $(\\vec F, \\vec M^{(O)}) = (\\vec 0, \\vec 0)$.",
+      "explanation": "Gleichgewicht herrscht, wenn der Kraftwinder für einen beliebigen Punkt verschwindet: Kräftegleichgewicht $\\sum \\vec F_i = \\vec 0$ und Momentengleichgewicht $\\sum \\vec M_i^{(O)} = \\vec 0$. Ein Kräftepaar z. B. hat Kraftsumme null, dreht den Körper aber trotzdem.",
+      "image": null,
+      "source": "Skript 2.2 Gleichgewichtsbedingungen, S. 13"
+    },
+    {
+      "id": "statik-048",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 1,
+      "question": "Was kennzeichnet ein zentrales Kräftesystem?",
+      "answers": [
+        "Alle Kräfte sind parallel zueinander",
+        "Alle Kräfte sind gleich groß",
+        "Alle Wirkungslinien schneiden sich in einem Punkt",
+        "Alle Kräfte greifen im Schwerpunkt des Körpers an"
+      ],
+      "correct": 2,
+      "hint": "Typisches Beispiel: ein Knoten eines Fachwerks.",
+      "explanation": "Bei einem zentralen Kräftesystem schneiden sich alle Wirkungslinien in einem Punkt – z. B. an einer Öse, an der mehrere Seile ziehen, oder an einem Fachwerkknoten.",
+      "image": null,
+      "source": "Skript 2.3 Zentrale Kräftesysteme, S. 13"
+    },
+    {
+      "id": "statik-049",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 2,
+      "question": "Warum stellt man bei einem zentralen Kräftesystem kein Momentengleichgewicht auf?",
+      "answers": [
+        "Weil zentrale Kräftesysteme nie im Gleichgewicht sind",
+        "Weil Momente nur in räumlichen Systemen vorkommen",
+        "Um den Schnittpunkt hat keine Kraft einen Hebelarm",
+        "Weil man dafür die Massen der Körper kennen müsste"
+      ],
+      "correct": 2,
+      "hint": "Wähle den Schnittpunkt der Wirkungslinien als Bezugspunkt.",
+      "explanation": "Alle Wirkungslinien gehen durch denselben Punkt. Um diesen Punkt hat jede Kraft den Hebelarm null – das Momentengleichgewicht ist immer erfüllt. Es bleibt nur das Kräftegleichgewicht.",
+      "image": null,
+      "source": "Skript 2.3 Zentrale Kräftesysteme, S. 13"
+    },
+    {
+      "id": "statik-050",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 2,
+      "question": "Wie viele unabhängige Gleichgewichtsbedingungen liefert der Freischnitt eines Körpers in der Ebene (allgemeines Kräftesystem)?",
+      "solution": 3,
+      "unit": null,
+      "hint": "Zwei Kraftrichtungen und eine Drehachse.",
+      "explanation": "In der Ebene: $\\sum F_{ix} = 0$, $\\sum F_{iy} = 0$ und $\\sum M_{iz} = 0$ – also 3 Gleichungen. Damit lassen sich pro Körper höchstens 3 Unbekannte bestimmen.",
+      "image": null,
+      "source": "Skript 2.4.1 Ebene, allgemeine Kräftesysteme, S. 14"
+    },
+    {
+      "id": "statik-051",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 3,
+      "question": "Wie viele unabhängige Gleichgewichtsbedingungen hat ein räumliches, allgemeines Kräftesystem?",
+      "solution": 6,
+      "unit": null,
+      "hint": "Kräfte und Momente – jeweils in drei Raumrichtungen.",
+      "explanation": "Im Raum gelten drei Kräftegleichgewichte ($x$, $y$, $z$) und drei Momentengleichgewichte (um die $x$-, $y$- und $z$-Achse), zusammen 6 Gleichungen.",
+      "image": null,
+      "source": "Skript 2.4.2 Räumliche, allgemeine Kräftesysteme, S. 15"
+    },
+    {
+      "id": "statik-052",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 2,
+      "question": "Wie viele Gleichgewichtsbedingungen hat ein ebenes, zentrales Kräftesystem (z. B. ein Knoten eines ebenen Fachwerks)?",
+      "answers": [
+        "1",
+        "6",
+        "2",
+        "3"
+      ],
+      "correct": 2,
+      "hint": "Das Momentengleichgewicht ist bei zentralen Systemen automatisch erfüllt.",
+      "explanation": "Ebenes zentrales System: nur $\\sum F_{ix} = 0$ und $\\sum F_{iy} = 0$. Deshalb kann man an jedem Fachwerkknoten höchstens zwei unbekannte Stabkräfte bestimmen.",
+      "image": null,
+      "source": "Skript 2.3.1 Ebene, zentrale Kräftesysteme, S. 13"
+    },
+    {
+      "id": "statik-053",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 1,
+      "question": "Eine Lampe mit der Masse $m = 1{,}5\\,\\text{kg}$ hängt an einem masselosen Faden ($g = 9{,}81\\,\\text{m/s}^2$). Wie groß ist die Fadenkraft?",
+      "solution": 14.715,
+      "unit": "N",
+      "hint": "Freischneiden: Fadenkraft nach oben, Gewichtskraft nach unten.",
+      "explanation": "Gleichgewicht in vertikaler Richtung: $F - G = 0 \\Rightarrow F = m\\,g = 1{,}5\\,\\text{kg} \\cdot 9{,}81\\,\\text{m/s}^2 \\approx 14{,}7\\,\\text{N}$.",
+      "image": null,
+      "source": "Skript Beispiel zu 2.3.1, S. 13"
+    },
+    {
+      "id": "statik-054",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 3,
+      "question": "Eine Last $G = 100\\,\\text{N}$ hängt symmetrisch an zwei Seilen, die beide unter $30^\\circ$ zur Horizontalen verlaufen. Wie groß ist die Kraft in einem Seil?",
+      "solution": 100,
+      "unit": "N",
+      "hint": "Nur die senkrechten Anteile der beiden Seilkräfte tragen die Last.",
+      "explanation": "Vertikal: $2\\,S \\sin 30^\\circ - G = 0 \\Rightarrow S = \\frac{G}{2 \\sin 30^\\circ} = \\frac{100\\,\\text{N}}{2 \\cdot 0{,}5} = 100\\,\\text{N}$. Jedes Seil trägt hier also so viel wie die ganze Last!",
+      "image": null,
+      "source": "Skript 2.3.1 Ebene, zentrale Kräftesysteme, S. 13"
+    },
+    {
+      "id": "statik-055",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 3,
+      "question": "Eine Last hängt an zwei symmetrischen Seilen. Was passiert mit den Seilkräften, wenn die Seile immer flacher gespannt werden?",
+      "answers": [
+        "Sie wachsen über alle Grenzen",
+        "Sie werden immer kleiner",
+        "Sie nähern sich der halben Last",
+        "Sie bleiben unabhängig vom Winkel gleich"
+      ],
+      "correct": 0,
+      "hint": "$S = \\frac{G}{2 \\sin\\alpha}$ – was passiert für $\\alpha \\to 0$?",
+      "explanation": "Mit dem Winkel $\\alpha$ zur Horizontalen gilt $S = G / (2 \\sin\\alpha)$. Für flache Seile ($\\alpha \\to 0$) geht $\\sin\\alpha \\to 0$ und die Seilkraft wächst über alle Grenzen. Ein völlig gerade gespanntes Seil kann keine Querlast tragen.",
+      "image": null,
+      "source": "Skript 2.3.1, S. 13 (Beispiele Seile)"
+    },
+    {
+      "id": "statik-056",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 3,
+      "question": "Ein Körper wird nur von zwei Kräften belastet. Wann kann er im Gleichgewicht sein?",
+      "answers": [
+        "Wenn beide senkrecht aufeinander stehen",
+        "Gleich groß, entgegengesetzt und auf parallelen Wirkungslinien",
+        "Nie – man braucht mindestens drei Kräfte",
+        "Gleich groß, entgegengesetzt und auf derselben Wirkungslinie"
+      ],
+      "correct": 3,
+      "hint": "Kräftegleichgewicht allein reicht nicht – denk an das Momentengleichgewicht.",
+      "explanation": "Das Kräftegleichgewicht verlangt gleich große, entgegengesetzte Kräfte. Liegen sie aber auf parallelen, verschiedenen Wirkungslinien, bilden sie ein Kräftepaar und drehen den Körper. Deshalb müssen sie auf derselben Wirkungslinie liegen. Darum zeigt die Kraft in einem Pendelstab immer in Richtung der Verbindungslinie seiner Gelenke.",
+      "image": null,
+      "source": "Skript 2.2, S. 13; 3.1.1 Stab, S. 16"
+    },
+    {
+      "id": "statik-057",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 4,
+      "question": "Drei nicht parallele Kräfte halten einen Körper im Gleichgewicht. Was gilt für ihre Wirkungslinien?",
+      "answers": [
+        "Sie schneiden sich in einem gemeinsamen Punkt",
+        "Sie sind alle parallel zueinander",
+        "Sie stehen paarweise senkrecht aufeinander",
+        "Sie bilden immer ein gleichseitiges Dreieck um den Körper"
+      ],
+      "correct": 0,
+      "hint": "Bilde das Momentengleichgewicht um den Schnittpunkt zweier der drei Wirkungslinien.",
+      "explanation": "Um den Schnittpunkt zweier Wirkungslinien erzeugen diese beiden Kräfte kein Moment. Damit das Momentengleichgewicht erfüllt ist, muss auch die dritte Kraft durch diesen Punkt gehen. Das nutzt man bei grafischen Lösungen.",
+      "image": null,
+      "source": "Skript 2.3 und 2.4, S. 13–14"
+    },
+    {
+      "id": "statik-058",
+      "type": "mc",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 4,
+      "question": "Darf man in der Ebene statt $\\sum F_x = 0$ eine zweite Momentengleichung um einen anderen Punkt verwenden?",
+      "answers": [
+        "Nein, man braucht immer genau zwei Kräftegleichgewichte",
+        "Ja, solange die Gleichungen unabhängig bleiben",
+        "Nein, pro Körper ist nur eine Momentengleichung erlaubt",
+        "Ja, aber nur bei zentralen Kräftesystemen"
+      ],
+      "correct": 1,
+      "hint": "Das Momentengleichgewicht gilt für jeden Bezugspunkt.",
+      "explanation": "Im Skript wird eine Kräftegleichung durch ein weiteres Momentengleichgewicht ersetzt. Das ist erlaubt, solange die Gleichungen unabhängig sind (z. B. dürfen die Bezugspunkte bei zwei Momentengleichungen nicht auf einer Linie senkrecht zur verbleibenden Kraftrichtung liegen). Das spart oft Rechenarbeit.",
+      "image": null,
+      "source": "Skript 2.4.1, S. 14 (Beispiel Wagon)"
+    },
+    {
+      "id": "statik-059",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 2,
+      "question": "Eine Wippe ist in der Mitte gelagert. Links sitzt im Abstand $1{,}5\\,\\text{m}$ vom Drehpunkt ein Kind mit $G = 600\\,\\text{N}$. Mit welcher Kraft muss man rechts im Abstand $2\\,\\text{m}$ nach unten drücken, damit die Wippe im Gleichgewicht ist?",
+      "solution": 450,
+      "unit": "N",
+      "hint": "Momentengleichgewicht um den Drehpunkt.",
+      "explanation": "$600\\,\\text{N} \\cdot 1{,}5\\,\\text{m} = F \\cdot 2\\,\\text{m} \\Rightarrow F = 450\\,\\text{N}$.",
+      "image": null,
+      "source": "Skript 2.4.1 Ebene, allgemeine Kräftesysteme, S. 14"
+    },
+    {
+      "id": "statik-060",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 2,
+      "question": "Ein Balken der Länge $l = 6\\,\\text{m}$ liegt links auf einem Festlager A und rechts auf einem Loslager B. Im Abstand $2\\,\\text{m}$ von A wirkt $F = 12\\,\\text{kN}$ senkrecht nach unten. Wie groß ist die vertikale Lagerkraft in A?",
+      "solution": 8,
+      "unit": "kN",
+      "hint": "Momentengleichgewicht um B liefert A direkt.",
+      "explanation": "Momente um B: $A \\cdot 6\\,\\text{m} - F \\cdot 4\\,\\text{m} = 0 \\Rightarrow A = 12\\,\\text{kN} \\cdot \\frac{4}{6} = 8\\,\\text{kN}$. Probe: $B = F - A = 4\\,\\text{kN}$. Das Lager näher an der Last trägt mehr.",
+      "image": null,
+      "source": "Skript 2.4.1 und 3.1, S. 14–20"
+    },
+    {
+      "id": "statik-061",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 3,
+      "question": "Ein Balken ($l = 4\\,\\text{m}$) liegt auf einem Festlager A und einem Loslager B. Er wird nur durch ein Einzelmoment $M_0 = 12\\,\\text{kNm}$ belastet. Wie groß ist der Betrag der Lagerkraft in B?",
+      "solution": 3,
+      "unit": "kN",
+      "hint": "Ein Einzelmoment muss von einem Kräftepaar der beiden Lager ausgeglichen werden.",
+      "explanation": "Momente um A: $B \\cdot l = M_0 \\Rightarrow |B| = 12\\,\\text{kNm} / 4\\,\\text{m} = 3\\,\\text{kN}$. Wegen $\\sum F_z = 0$ ist $A$ gleich groß und entgegengesetzt – die beiden Lagerkräfte bilden ein Kräftepaar. Wo das Moment angreift, spielt keine Rolle.",
+      "image": null,
+      "source": "Skript 2.4.1 und 1.5.2, S. 11–14"
+    },
+    {
+      "id": "statik-062",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 2,
+      "question": "Ein Kragarm ($l = 2\\,\\text{m}$) ist links fest eingespannt. Am freien Ende wirkt $F = 5\\,\\text{kN}$ senkrecht nach unten. Wie groß ist der Betrag des Einspannmoments?",
+      "solution": 10,
+      "unit": "kNm",
+      "hint": "Momentengleichgewicht um die Einspannstelle.",
+      "explanation": "$|M_A| = F \\cdot l = 5\\,\\text{kN} \\cdot 2\\,\\text{m} = 10\\,\\text{kNm}$. Die Einspannung nimmt zusätzlich die Kraft $A_z = 5\\,\\text{kN}$ auf.",
+      "image": null,
+      "source": "Skript 3.1.2 Feste Einspannung, S. 19–20"
+    },
+    {
+      "id": "statik-063",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 3,
+      "question": "Am Ende eines $3\\,\\text{m}$ langen, eingespannten Kragarms greift $F = 4\\,\\text{kN}$ unter $45^\\circ$ zur Balkenachse an. Wie groß ist der Betrag des Einspannmoments?",
+      "solution": 8.485,
+      "unit": "kNm",
+      "hint": "Nur die Komponente senkrecht zur Balkenachse hat einen Hebelarm.",
+      "explanation": "Die Komponente längs der Achse geht durch die Einspannung und erzeugt kein Moment. $|M_A| = F \\sin 45^\\circ \\cdot l = 4\\,\\text{kN} \\cdot 0{,}707 \\cdot 3\\,\\text{m} \\approx 8{,}49\\,\\text{kNm}$.",
+      "image": null,
+      "source": "Skript 2.4.1 und 3.1.2, S. 14–20"
+    },
+    {
+      "id": "statik-064",
+      "type": "numeric",
+      "chapter": "Kräftesysteme und Gleichgewicht",
+      "difficulty": 4,
+      "question": "Ein Balken hat ein Festlager A bei $x = 0$ und ein Loslager B bei $x = 4\\,\\text{m}$. Am überstehenden Ende bei $x = 6\\,\\text{m}$ wirkt $F = 10\\,\\text{kN}$ nach unten. Wie groß ist die vertikale Lagerkraft $A$ (positiv nach oben, mit Vorzeichen)?",
+      "solution": -5,
+      "unit": "kN",
+      "hint": "Erst Momente um A (liefert B), dann das vertikale Kräftegleichgewicht.",
+      "explanation": "Momente um A: $B \\cdot 4\\,\\text{m} = 10\\,\\text{kN} \\cdot 6\\,\\text{m} \\Rightarrow B = 15\\,\\text{kN}$. Vertikal: $A + B - F = 0 \\Rightarrow A = 10 - 15 = -5\\,\\text{kN}$. Das Lager A muss den Balken also nach unten festhalten – er würde sonst abheben.",
+      "image": null,
+      "source": "Skript 2.4.1 und 3.1, S. 14–20"
+    },
+    {
+      "id": "statik-065",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 1,
+      "question": "Welche Kräfte kann ein Seil übertragen?",
+      "answers": [
+        "Nur Zugkräfte in Seilrichtung",
+        "Zug- und Druckkräfte in Seilrichtung",
+        "Zugkräfte und Querkräfte",
+        "Kräfte in jede Richtung"
+      ],
+      "correct": 0,
+      "hint": "Versuch mal, mit einem Seil zu schieben.",
+      "explanation": "Ein Seil überträgt nur Zugkräfte in Längsrichtung. Man trägt Seilkräfte deshalb immer als Zug an. Annahmen: Querschnitt klein gegenüber der Länge, Gewicht klein gegenüber der Seilkraft.",
+      "image": null,
+      "source": "Skript 3.1.1 Bauelemente (Seil), S. 16"
+    },
+    {
+      "id": "statik-066",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 1,
+      "question": "Welche Kräfte überträgt ein Stab (Pendelstab)?",
+      "answers": [
+        "Zug- und Druckkräfte in Stabrichtung",
+        "Normalkräfte, Querkräfte und Biegemomente",
+        "Nur Zugkräfte",
+        "Nur Druckkräfte"
+      ],
+      "correct": 0,
+      "hint": "Im Gegensatz zum Seil kann ein Stab auch drücken.",
+      "explanation": "Ein Stab wird nur in Stabrichtung belastet und überträgt Zug- oder Druckkräfte in Längsrichtung. Konvention: Stabkräfte als Zug antragen; ein negatives Ergebnis bedeutet Druck.",
+      "image": null,
+      "source": "Skript 3.1.1 Bauelemente (Stab), S. 16"
+    },
+    {
+      "id": "statik-067",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Was unterscheidet einen Balken von einem Stab?",
+      "answers": [
+        "Er hat im Gegensatz zum Stab keine Masse",
+        "Er ist immer kürzer und dicker als ein Stab",
+        "Er überträgt nur Druckkräfte, ein Stab dagegen nur Zugkräfte",
+        "Er darf quer belastet werden und überträgt auch $Q$ und $M$"
+      ],
+      "correct": 3,
+      "hint": "Denk an eine Welle oder einen Träger mit Last in der Mitte.",
+      "explanation": "Der Balken ist Stellvertreter für alle schlanken Bauteile (Wellen, Achsen, Rohre …). Er darf auch quer zur Achse belastet werden und überträgt Normal- und Querkräfte sowie Biegemomente.",
+      "image": null,
+      "source": "Skript 3.1.1 Bauelemente (Balken), S. 17"
+    },
+    {
+      "id": "statik-068",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Ein Seil läuft über eine reibungsfreie Rolle. Was gilt für die Seilkräfte an den beiden Enden?",
+      "answers": [
+        "Die Kraft auf der Lastseite ist doppelt so groß",
+        "Sie hängen vom Umschlingungswinkel ab",
+        "Die Kraft auf der Zugseite ist null",
+        "Sie sind gleich groß"
+      ],
+      "correct": 3,
+      "hint": "Ohne Reibung kann die Rolle die Seilkraft nicht verändern.",
+      "explanation": "Über einer reibungsfreien Rolle sind die Seilkräfte an beiden Enden gleich groß. Erst mit Reibung (Seilreibung) unterscheiden sie sich – dann hängt das Verhältnis vom Umschlingungswinkel ab.",
+      "image": null,
+      "source": "Skript 3.1.1 Bauelemente (Seil), S. 16"
+    },
+    {
+      "id": "statik-069",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Was ist ein Rahmen?",
+      "answers": [
+        "Ein Seil mit mehreren Lasten",
+        "Balken, die starr miteinander verbunden sind",
+        "Ein Lager mit zwei Wertigkeiten",
+        "Stäbe, die gelenkig miteinander verbunden sind"
+      ],
+      "correct": 1,
+      "hint": "Gelenkig verbunden wäre ein Fachwerk.",
+      "explanation": "Ein Rahmen besteht aus Balken, die starr (biegesteif) miteinander verbunden sind. In den Ecken werden deshalb auch Momente übertragen – anders als beim Fachwerk mit gelenkigen Knoten.",
+      "image": null,
+      "source": "Skript 3.1.1 Bauelemente (Rahmen), S. 17"
+    },
+    {
+      "id": "statik-070",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 1,
+      "question": "Wie viele Lagerreaktionen hat ein Loslager in der Ebene?",
+      "answers": [
+        "3",
+        "0",
+        "2",
+        "1"
+      ],
+      "correct": 3,
+      "hint": "Es lässt eine Verschiebung und eine Drehung zu.",
+      "explanation": "Das Loslager (verschiebbares Lager) überträgt nur eine Kraft senkrecht zur Verschiebungsrichtung. Wertigkeit $w = 1$.",
+      "image": null,
+      "source": "Skript 3.1.2 Lager, S. 18"
+    },
+    {
+      "id": "statik-071",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 1,
+      "question": "Wie viele Lagerreaktionen hat ein Festlager in der Ebene?",
+      "answers": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correct": 3,
+      "hint": "Es verhindert jede Verschiebung, aber keine Drehung.",
+      "explanation": "Das Festlager überträgt Kräfte in $x$- und $y$-Richtung, aber kein Moment. Wertigkeit $w = 2$.",
+      "image": null,
+      "source": "Skript 3.1.2 Lager, S. 19"
+    },
+    {
+      "id": "statik-072",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 1,
+      "question": "Wie viele Lagerreaktionen hat eine feste Einspannung in der Ebene?",
+      "answers": [
+        "1",
+        "6",
+        "2",
+        "3"
+      ],
+      "correct": 3,
+      "hint": "Sie verhindert alle Bewegungen in der Ebene.",
+      "explanation": "Die feste Einspannung überträgt Kräfte in $x$- und $y$-Richtung sowie ein Moment um die $z$-Achse. Wertigkeit $w = 3$.",
+      "image": null,
+      "source": "Skript 3.1.2 Lager, S. 19–20"
+    },
+    {
+      "id": "statik-073",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Welche Bewegung lässt ein Festlager (eben) zu?",
+      "answers": [
+        "Keine Bewegung",
+        "Verschiebung in $x$-Richtung und Drehung",
+        "Verschiebung in $x$- und $y$-Richtung",
+        "Nur die Drehung um die $z$-Achse"
+      ],
+      "correct": 3,
+      "hint": "Wertigkeit 2 – von 3 möglichen Bewegungen bleibt eine.",
+      "explanation": "In der Ebene hat ein Körper 3 Freiheitsgrade (zwei Verschiebungen, eine Drehung). Das Festlager sperrt beide Verschiebungen und lässt nur die Drehung zu.",
+      "image": null,
+      "source": "Skript 3.1.2 Lager, S. 19"
+    },
+    {
+      "id": "statik-074",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Welche Bewegungen lässt ein Loslager (eben) zu?",
+      "answers": [
+        "Verschiebung entlang der Lagerfläche und Drehung",
+        "Verschiebung senkrecht zur Lagerfläche und Drehung",
+        "Nur die Drehung um das Lager",
+        "Nur die Verschiebung entlang der Lagerfläche"
+      ],
+      "correct": 0,
+      "hint": "Wertigkeit 1 – von 3 möglichen Bewegungen bleiben zwei.",
+      "explanation": "Das Loslager sperrt nur die Bewegung senkrecht zur Lagerfläche. Verschiebung entlang der Fläche und Drehung bleiben möglich – daher die eine Lagerreaktion.",
+      "image": null,
+      "source": "Skript 3.1.2 Lager, S. 18"
+    },
+    {
+      "id": "statik-075",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Eine Pendelstütze (Stab mit Gelenken an beiden Enden) dient als Lager. Was überträgt sie?",
+      "answers": [
+        "Eine Kraft in Richtung der Stabachse",
+        "Eine Kraft in beliebiger Richtung der Ebene",
+        "Eine Kraft und ein Moment",
+        "Nur ein Moment"
+      ],
+      "correct": 0,
+      "hint": "Ein Pendelstab ist ein Zwei-Kräfte-Körper.",
+      "explanation": "Wie ein Loslager hat die Pendelstütze die Wertigkeit $w = 1$. Die Kraft wirkt immer in Richtung der Verbindungslinie der beiden Gelenke.",
+      "image": null,
+      "source": "Skript 3.1.3 Verbindungen, S. 20; Formelsammlung 5.1"
+    },
+    {
+      "id": "statik-076",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Was überträgt ein Gelenk zwischen zwei Balken (eben)?",
+      "answers": [
+        "Nur eine Kraft in Längsrichtung",
+        "Kräfte in Längs- und Querrichtung und ein Moment",
+        "Kräfte in Längs- und Querrichtung, kein Moment",
+        "Nur ein Moment, aber keine Kräfte"
+      ],
+      "correct": 2,
+      "hint": "Die beiden Balken können sich im Gelenk gegeneinander verdrehen.",
+      "explanation": "Ein Gelenk überträgt Kräfte in Längs- und Querrichtung ($w = 2$), aber kein Moment – die Balken sind gegeneinander verdrehbar. Konvention: Die Kräfte an einem Schnittufer positiv eintragen, am anderen entgegengesetzt.",
+      "image": null,
+      "source": "Skript 3.1.3 Verbindungen, S. 20"
+    },
+    {
+      "id": "statik-077",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Was überträgt ein reibungsfreier Kontakt?",
+      "answers": [
+        "Nur eine Kraft senkrecht zur Kontaktfläche",
+        "Eine Kraft und ein Moment",
+        "Kräfte senkrecht und tangential zur Kontaktfläche",
+        "Nur eine Kraft tangential zur Kontaktfläche"
+      ],
+      "correct": 0,
+      "hint": "Ohne Reibung gibt es keine Tangentialkraft.",
+      "explanation": "Ein reibungsfreier Kontakt überträgt nur eine Kraft normal zur Kontaktfläche ($w = 1$), und zwar nur Druck. Mit Reibung käme eine Tangentialkraft dazu.",
+      "image": null,
+      "source": "Skript 3.1.3 Verbindungen, S. 21"
+    },
+    {
+      "id": "statik-078",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 3,
+      "question": "Welche Lagerreaktionen überträgt eine Parallelführung (eben)?",
+      "answers": [
+        "Kräfte in beide Richtungen, kein Moment",
+        "Eine Längskraft und ein Moment",
+        "Eine Querkraft und ein Moment",
+        "Nur ein Moment"
+      ],
+      "correct": 1,
+      "hint": "Wertigkeit 2. Formelsammlung, Randbedingungen: $Q = 0$ bei der Parallelführung.",
+      "explanation": "Die Parallelführung erlaubt eine Verschiebung quer zur Balkenachse, verhindert aber Längsverschiebung und Drehung. Sie überträgt eine Längskraft und ein Moment ($w = 2$). Deshalb gilt dort $Q = 0$, $N \\neq 0$, $M \\neq 0$.",
+      "image": null,
+      "source": "Formelsammlung 5.1 und 8.1"
+    },
+    {
+      "id": "statik-079",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 4,
+      "question": "Welche Lagerreaktionen überträgt eine Schiebehülse (eben)?",
+      "answers": [
+        "Kräfte in beide Richtungen, kein Moment",
+        "Nur eine Querkraft",
+        "Eine Querkraft und ein Moment",
+        "Eine Kraft in Balkenlängsrichtung und ein Moment"
+      ],
+      "correct": 2,
+      "hint": "Der Balken kann in der Hülse in Längsrichtung gleiten.",
+      "explanation": "In der Schiebehülse kann der Balken in Längsrichtung gleiten, sich aber weder quer verschieben noch drehen. Sie überträgt eine Querkraft und ein Moment ($w = 2$): $N = 0$, $Q \\neq 0$, $M \\neq 0$.",
+      "image": null,
+      "source": "Formelsammlung 5.1 und 8.1"
+    },
+    {
+      "id": "statik-080",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 4,
+      "question": "Was überträgt eine Pendelführung (zwei parallele Pendelstäbe zwischen zwei Balken)?",
+      "answers": [
+        "Kräfte in Längs- und Querrichtung",
+        "Eine Längskraft und ein Moment",
+        "Eine Querkraft und ein Moment",
+        "Nur eine Kraft in Längsrichtung"
+      ],
+      "correct": 1,
+      "hint": "Jeder Pendelstab überträgt nur eine Kraft in seiner Richtung – zwei im Abstand übereinander können zusammen auch …",
+      "explanation": "Die beiden Pendelstäbe übertragen Kräfte in Längsrichtung. Unterschiedlich große Stabkräfte im Abstand ergeben zusätzlich ein Moment. Quer zur Längsrichtung ist die Verbindung verschiebbar. Wertigkeit $w = 2$.",
+      "image": null,
+      "source": "Skript 3.1.3 Verbindungen, S. 21"
+    },
+    {
+      "id": "statik-081",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 2,
+      "question": "Welche Wertigkeit hat eine feste Einspannung im Raum?",
+      "answers": [
+        "5",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct": 3,
+      "hint": "Im Raum hat ein Körper 6 Freiheitsgrade.",
+      "explanation": "Die räumliche Einspannung sperrt alle drei Verschiebungen und alle drei Drehungen: drei Kräfte und drei Momente, $w = 6$.",
+      "image": null,
+      "source": "Skript 3.2 Räumliche Lagerstatik, S. 23"
+    },
+    {
+      "id": "statik-082",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 3,
+      "question": "Was überträgt ein räumliches gelenkiges Lager (Kugelgelenk) mit der Wertigkeit $w = 3$?",
+      "answers": [
+        "Eine Kraft und zwei Momente",
+        "Drei Kräfte, aber keine Momente",
+        "Zwei Kräfte und ein Moment",
+        "Drei Momente, aber keine Kräfte"
+      ],
+      "correct": 1,
+      "hint": "Ein Kugelgelenk lässt sich in alle Richtungen verdrehen.",
+      "explanation": "Das Kugelgelenk sperrt die drei Verschiebungen, lässt aber alle Drehungen zu. Es überträgt also drei Kräfte ($F_x$, $F_y$, $F_z$) und kein Moment.",
+      "image": null,
+      "source": "Skript 3.2 Räumliche Lagerstatik, S. 22"
+    },
+    {
+      "id": "statik-083",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 4,
+      "question": "Welche Bewegungen lässt ein Radiallager ($w = 4$) zu?",
+      "answers": [
+        "Nur die Drehung um die Wellenachse",
+        "Drehung um und Verschiebung entlang der Wellenachse",
+        "Keine Bewegung",
+        "Drehungen um alle drei Achsen, aber keine Verschiebung"
+      ],
+      "correct": 1,
+      "hint": "6 Freiheitsgrade minus Wertigkeit 4.",
+      "explanation": "Ein Radiallager überträgt zwei Querkräfte und zwei Momente (quer zur Welle). Frei bleiben die Drehung um die Wellenachse und die Verschiebung entlang der Achse.",
+      "image": null,
+      "source": "Skript 3.2 Räumliche Lagerstatik, S. 22"
+    },
+    {
+      "id": "statik-084",
+      "type": "mc",
+      "chapter": "Lager und Bauelemente",
+      "difficulty": 3,
+      "question": "Was kann ein Schublager ($w = 5$) zusätzlich zu einem Radiallager ($w = 4$) übertragen?",
+      "answers": [
+        "Eine Axialkraft längs der Wellenachse",
+        "Ein Moment um die Wellenachse (Torsion)",
+        "Eine zweite Querkraft senkrecht zur Welle",
+        "Nichts – beide übertragen genau dasselbe"
+      ],
+      "correct": 0,
+      "hint": "Was ist beim Radiallager in Achsrichtung noch frei?",
+      "explanation": "Das Schublager verhindert zusätzlich die Verschiebung entlang der Achse und überträgt damit eine Axialkraft. Frei bleibt nur die Drehung um die Wellenachse.",
+      "image": null,
+      "source": "Skript 3.2 Räumliche Lagerstatik, S. 23"
+    },
+    {
+      "id": "statik-085",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 2,
+      "question": "Wann heißt eine Lagerung statisch bestimmt?",
+      "answers": [
+        "Wenn der Körper symmetrisch gelagert und belastet ist",
+        "Wenn die Lagerkräfte allein aus dem Gleichgewicht folgen",
+        "Wenn sich der Körper nicht bewegen und nicht verformen kann",
+        "Wenn alle Lagerkräfte positiv herauskommen"
+      ],
+      "correct": 1,
+      "hint": "„Statisch“ – es geht um die Berechenbarkeit der Kräfte.",
+      "explanation": "Statisch bestimmt: Lagerreaktionen allein aus den Gleichgewichtsbedingungen eindeutig berechenbar. Kinematisch bestimmt: Die Lage des Körpers ist eindeutig festgelegt (keine Beweglichkeit).",
+      "image": null,
+      "source": "Skript 3.3 Statische und kinematische Bestimmtheit, S. 24"
+    },
+    {
+      "id": "statik-086",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 2,
+      "question": "Wann heißt eine Lagerung kinematisch unbestimmt?",
+      "answers": [
+        "Wenn man die Lagerkräfte nicht eindeutig berechnen kann",
+        "Wenn der Körper um seine Ruhelage beweglich ist",
+        "Wenn der Körper zu viele Lager hat",
+        "Wenn sich der Körper unter Last verformt"
+      ],
+      "correct": 1,
+      "hint": "„Kinematisch“ – es geht um Bewegung.",
+      "explanation": "Kinematisch unbestimmt heißt: Die Lagerung legt die Lage nicht eindeutig fest, der Körper ist beweglich – also eher zu wenige (oder ungünstig angeordnete) Lager.",
+      "image": null,
+      "source": "Skript 3.3, S. 24"
+    },
+    {
+      "id": "statik-087",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 2,
+      "question": "Für die Formel $f = n\\,g - \\sum w_j$ gilt $f < 0$. Was bedeutet das?",
+      "answers": [
+        "Das System ist sicher statisch bestimmt",
+        "Es ist ein Rechenfehler – $f$ kann nicht negativ sein",
+        "Das System ist $|f|$-fach statisch unbestimmt",
+        "Das System ist $|f|$-fach kinematisch unbestimmt"
+      ],
+      "correct": 2,
+      "hint": "Mehr Lagerreaktionen als Freiheitsgrade …",
+      "explanation": "$f < 0$: mehr Lagerreaktionen als Gleichgewichtsbedingungen – $|f|$-fach statisch unbestimmt (zu viele Lager). $f > 0$: kinematisch unbestimmt (beweglich). $f = 0$: notwendige Bedingung für statische und kinematische Bestimmtheit.",
+      "image": null,
+      "source": "Skript 3.3, S. 24; Formelsammlung 5.3"
+    },
+    {
+      "id": "statik-088",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 2,
+      "question": "Was bedeutet $f > 0$ in der Bestimmtheitsformel?",
+      "answers": [
+        "Das System ist statisch unbestimmt (zu viele Lager)",
+        "Das System hat genau die richtige Zahl an Lagern",
+        "Das System ist beweglich (kinematisch unbestimmt)",
+        "Das System ist statisch und kinematisch bestimmt"
+      ],
+      "correct": 2,
+      "hint": "$f$ zählt die Freiheitsgrade des Systems.",
+      "explanation": "$f$ ist die Zahl der verbleibenden Freiheitsgrade. Bei $f > 0$ bleiben Bewegungsmöglichkeiten übrig, das System ist kinematisch unbestimmt (zu wenige Lager).",
+      "image": null,
+      "source": "Skript 3.3, S. 24"
+    },
+    {
+      "id": "statik-089",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 3,
+      "question": "$f = 0$ ist eine notwendige, aber nicht hinreichende Bedingung für Bestimmtheit. Was heißt das?",
+      "answers": [
+        "Jedes System mit $f = 0$ ist sicher statisch bestimmt",
+        "Auch mit $f = 0$ kann ein System beweglich sein",
+        "Die Formel gilt nur für räumliche Systeme",
+        "Ein System mit $f = 0$ ist immer statisch unbestimmt"
+      ],
+      "correct": 1,
+      "hint": "Die Formel zählt nur – sie schaut nicht auf die Anordnung der Lager.",
+      "explanation": "Die Formel zählt nur Freiheitsgrade und Wertigkeiten. Sie erkennt keine Sonderfälle wie parallele Lagerkräfte oder drei Gelenke auf einer Geraden. Deshalb nach $f = 0$ immer die Anordnung prüfen.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 („Sonderfälle beachten“)"
+    },
+    {
+      "id": "statik-090",
+      "type": "numeric",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 1,
+      "question": "Ein Balken liegt auf einem Festlager und einem Loslager (eben). Welchen Wert liefert $f = n\\,g - \\sum w_j$?",
+      "solution": 0,
+      "unit": null,
+      "tolerance": 0,
+      "hint": "Eben: $g = 3$. Festlager $w = 2$, Loslager $w = 1$.",
+      "explanation": "$f = 1 \\cdot 3 - (2 + 1) = 0$. Der Einfeldträger ist statisch und kinematisch bestimmt – das Standardbeispiel.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiel 1)"
+    },
+    {
+      "id": "statik-091",
+      "type": "numeric",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 2,
+      "question": "Ein Balken ist links fest eingespannt und rechts zusätzlich auf einem Loslager gelagert. Welchen Wert hat $f$?",
+      "solution": -1,
+      "unit": null,
+      "hint": "Einspannung $w = 3$, Loslager $w = 1$, $g = 3$.",
+      "explanation": "$f = 1 \\cdot 3 - (3 + 1) = -1$. Das System ist einfach statisch unbestimmt: Die Lagerkräfte lassen sich nicht allein aus den Gleichgewichtsbedingungen berechnen.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiele)"
+    },
+    {
+      "id": "statik-092",
+      "type": "numeric",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 2,
+      "question": "Ein Balken liegt auf zwei Loslagern, die beide nur vertikale Kräfte übertragen. Welchen Wert hat $f$?",
+      "solution": 1,
+      "unit": null,
+      "hint": "Zwei Lager mit je $w = 1$.",
+      "explanation": "$f = 1 \\cdot 3 - (1 + 1) = 1 > 0$: kinematisch unbestimmt. Der Balken kann sich in Längsrichtung verschieben.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiel 6)"
+    },
+    {
+      "id": "statik-093",
+      "type": "numeric",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 3,
+      "question": "Ein Gerberträger besteht aus zwei Balken, die über ein Gelenk verbunden sind. Gelagert ist er auf einem Festlager und zwei Loslagern. Welchen Wert hat $f$?",
+      "solution": 0,
+      "unit": null,
+      "hint": "$n = 2$ Körper. Gelenk zwischen 2 Körpern: $w = (s-1)\\,h = 2$.",
+      "explanation": "$f = 2 \\cdot 3 - (2 + 2 + 1 + 1) = 0$. Das Gelenk gibt einen zusätzlichen Freiheitsgrad, den das dritte Lager wieder bindet.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiel 5)"
+    },
+    {
+      "id": "statik-094",
+      "type": "numeric",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 3,
+      "question": "Welche Wertigkeit hat ein ebenes Gelenk, das drei Balken miteinander verbindet?",
+      "solution": 4,
+      "unit": null,
+      "hint": "$w = (s - 1)\\,h$ mit $s$ = Anzahl der verbundenen Körper, $h = 2$ in der Ebene.",
+      "explanation": "$w = (3 - 1) \\cdot 2 = 4$. Man kann sich vorstellen: Ein Körper ist der „Hauptkörper“, die beiden anderen sind je mit einem Gelenk ($w = 2$) an ihn angeschlossen.",
+      "image": null,
+      "source": "Skript 3.3, S. 24; Formelsammlung 5.3"
+    },
+    {
+      "id": "statik-095",
+      "type": "numeric",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 5,
+      "question": "Drei Balken sind in einem gemeinsamen Gelenk verbunden. Jeder Balken ist an seinem anderen Ende mit einem Festlager gelagert (eben). Welchen Wert hat $f$?",
+      "solution": -1,
+      "unit": null,
+      "hint": "$n = 3$. Gemeinsames Gelenk: $w = (s-1)\\,h$. Drei Festlager mit je $w = 2$.",
+      "explanation": "Gelenk: $w = (3 - 1) \\cdot 2 = 4$. $f = 3 \\cdot 3 - (3 \\cdot 2 + 4) = 9 - 10 = -1$. Das System ist einfach statisch unbestimmt.",
+      "image": null,
+      "source": "Skript 3.3, S. 24; Formelsammlung 5.3"
+    },
+    {
+      "id": "statik-096",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 3,
+      "question": "Ein Dreigelenkbogen besteht aus zwei Balken, die oben über ein Gelenk verbunden sind. Beide Fußpunkte stehen auf Festlagern. Was gilt?",
+      "answers": [
+        "$f = -2$ – zweifach statisch unbestimmt",
+        "$f = -1$ – einfach statisch unbestimmt",
+        "$f = 1$ – einfach kinematisch unbestimmt",
+        "$f = 0$ – statisch bestimmt"
+      ],
+      "correct": 3,
+      "hint": "$n = 2$, zwei Festlager und ein Gelenk mit $w = 2$.",
+      "explanation": "$f = 2 \\cdot 3 - (2 + 2 + 2) = 0$. Ersetzt man ein Festlager durch ein Loslager, wird $f = 1$ und der Bogen klappt zusammen.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiele 3 und 4)"
+    },
+    {
+      "id": "statik-097",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 4,
+      "question": "Ein Balken liegt auf drei Loslagern, die alle nur vertikale Kräfte übertragen. Die Formel liefert $f = 0$. Was gilt wirklich?",
+      "answers": [
+        "Er kann sich nur um das mittlere Lager drehen",
+        "Das kann nicht sein – $f$ wäre dann negativ",
+        "Er ist in Längsrichtung verschiebbar",
+        "Er ist statisch und kinematisch bestimmt"
+      ],
+      "correct": 2,
+      "hint": "Welches Lager hält den Balken in Längsrichtung?",
+      "explanation": "Alle drei Lagerkräfte sind parallel – keines verhindert die Längsverschiebung. Der Balken ist trotz $f = 0$ beweglich. Gleichzeitig reichen für vertikale Lasten 2 Gleichungen nicht für 3 vertikale Unbekannte. Ein typischer Sonderfall, den die Formel nicht erkennt.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiel 11, Sonderfall)"
+    },
+    {
+      "id": "statik-098",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 5,
+      "question": "Zwei gleich lange Balken liegen auf einer Geraden. In der Mitte sind sie über ein Gelenk verbunden, an den Außenenden je mit einem Festlager. $f = 0$. Was ist das Problem?",
+      "answers": [
+        "Das Mittelgelenk kann quer ausweichen – riesige Kräfte",
+        "Kein Problem – das System ist statisch bestimmt",
+        "Es ist statisch unbestimmt und verspannt sich bei Erwärmung",
+        "Die Balken können sich in Längsrichtung verschieben"
+      ],
+      "correct": 0,
+      "hint": "Stell dir eine Querkraft auf das Mittelgelenk vor – wie bei einem gespannten Seil.",
+      "explanation": "Liegen beide Festlager und das Gelenk auf einer Geraden, kann das Gelenk quer ausweichen (infinitesimale Beweglichkeit). Wie beim gerade gespannten Seil werden die Kräfte bei kleiner Querlast sehr groß. Das ist ein Sonderfall trotz $f = 0$.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiel 12)"
+    },
+    {
+      "id": "statik-099",
+      "type": "mc",
+      "chapter": "Statische Bestimmtheit",
+      "difficulty": 4,
+      "question": "Warum sind statisch unbestimmte Lagerungen bei Temperaturänderungen oder Montageungenauigkeiten problematisch?",
+      "answers": [
+        "Weil sich statisch unbestimmte Systeme dann bewegen können",
+        "Weil statisch unbestimmte Systeme keine Lasten tragen können",
+        "Die überzähligen Lager behindern Verformungen – Zwangskräfte",
+        "Gar nicht – statisch unbestimmte Systeme sind immer besser"
+      ],
+      "correct": 2,
+      "hint": "Was passiert, wenn sich ein beidseitig festgehaltener Stab erwärmt und ausdehnen will?",
+      "explanation": "Bei überzähligen Lagern kann sich das Bauteil nicht frei ausdehnen oder ausrichten. Dehnt es sich aus oder sitzt ein Lager etwas daneben, entstehen zusätzliche Kräfte. Im Skript: „System verspannt sich bei Erwärmung“ bzw. „bei ungenauer Montage des mittleren Loslagers“.",
+      "image": null,
+      "source": "Skript 3.3, S. 24 (Beispiele 8 und 9)"
+    },
+    {
+      "id": "statik-100",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 1,
+      "question": "Was ist ein Fachwerk?",
+      "answers": [
+        "Ein System aus Seilen und Rollen",
+        "Starr miteinander verbundene Balken",
+        "Ein einzelner, eingespannter Balken",
+        "Gelenkig in Knoten verbundene Stäbe"
+      ],
+      "correct": 3,
+      "hint": "Beispiele: Kräne, Brücken, Strommasten, Dachstühle.",
+      "explanation": "Ein Fachwerk besteht aus Trägern (Stäben), die in den Knoten gelenkig miteinander verbunden sind. Typische Beispiele: Kräne, Brücken, Hochspannungsmasten, Dachkonstruktionen.",
+      "image": null,
+      "source": "Skript Kap. 4 Fachwerke, S. 25"
+    },
+    {
+      "id": "statik-101",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 2,
+      "question": "Welche Annahme gehört zum idealen Fachwerk?",
+      "answers": [
+        "Die Stäbe dürfen gekrümmt sein",
+        "Äußere Kräfte greifen nur in den Knoten an",
+        "Die Knoten übertragen Momente",
+        "Die Stäbe sind in den Knoten fest verschweißt"
+      ],
+      "correct": 1,
+      "hint": "Damit die Stäbe nur Zug oder Druck bekommen, darf zwischen den Knoten nichts angreifen.",
+      "explanation": "Ideales Fachwerk: gerade, starre Stäbe; zentrisch-gelenkige Knoten; Lasten nur in den Knoten (Eigengewicht auf die Knoten verteilt gedacht); keine Momente in den Knoten. In der Realität sind die Stäbe oft verschweißt – die Annahmen gelten nur angenähert.",
+      "image": null,
+      "source": "Skript Kap. 4 Fachwerke, S. 25"
+    },
+    {
+      "id": "statik-102",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 1,
+      "question": "Welche Kräfte treten in den Stäben eines idealen Fachwerks auf?",
+      "answers": [
+        "Normalkräfte und kleine Biegemomente",
+        "Nur Normalkräfte (Zug oder Druck)",
+        "Nur Querkräfte",
+        "Querkräfte und Biegemomente"
+      ],
+      "correct": 1,
+      "hint": "Jeder Stab ist an beiden Enden gelenkig angeschlossen und zwischen den Knoten unbelastet.",
+      "explanation": "Jeder Stab ist ein Zwei-Kräfte-Körper (Pendelstab): Er überträgt nur eine Kraft in Stabrichtung, also Zug oder Druck.",
+      "image": null,
+      "source": "Skript Kap. 4 und 3.1.1, S. 16 und 25"
+    },
+    {
+      "id": "statik-103",
+      "type": "numeric",
+      "chapter": "Fachwerke",
+      "difficulty": 2,
+      "question": "Ein ebenes Fachwerk hat $k = 5$ Knoten und ist mit einem Festlager und einem Loslager gelagert ($r = 3$). Wie viele Stäbe braucht es, damit die notwendige Bedingung $h\\,k = s + r$ erfüllt ist?",
+      "solution": 7,
+      "unit": null,
+      "tolerance": 0,
+      "hint": "Eben: $h = 2$.",
+      "explanation": "$s = h\\,k - r = 2 \\cdot 5 - 3 = 7$ Stäbe. Das passt zum ersten Bildungsgesetz: Dreieck (3 Knoten, 3 Stäbe) plus 2 Knoten mit je 2 Stäben.",
+      "image": null,
+      "source": "Skript 4.1, S. 26; Formelsammlung Kap. 6"
+    },
+    {
+      "id": "statik-104",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 3,
+      "question": "Ein ebenes Fachwerk hat 6 Knoten und 10 Stäbe und ist mit einem Festlager und einem Loslager gelagert. Was folgt aus der Abzählbedingung $h\\,k = s + r$?",
+      "answers": [
+        "Es ist einfach statisch unbestimmt",
+        "Es ist statisch bestimmt",
+        "Es ist kinematisch unbestimmt",
+        "Es ist zweifach statisch unbestimmt"
+      ],
+      "correct": 0,
+      "hint": "Vergleiche $h\\,k$ mit $s + r$.",
+      "explanation": "$h\\,k = 2 \\cdot 6 = 12$, aber $s + r = 10 + 3 = 13$. Es gibt eine Unbekannte mehr als Gleichungen: einfach statisch unbestimmt (ein Stab „zu viel“).",
+      "image": null,
+      "source": "Skript 4.1, S. 26; Formelsammlung Kap. 6"
+    },
+    {
+      "id": "statik-105",
+      "type": "numeric",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Ein räumliches Fachwerk in Form eines Tetraeders hat 4 Knoten und ist mit insgesamt $r = 6$ Lagerreaktionen gelagert. Wie viele Stäbe braucht es nach $h\\,k = s + r$?",
+      "solution": 6,
+      "unit": null,
+      "tolerance": 0,
+      "hint": "Im Raum ist $h = 3$.",
+      "explanation": "$s = h\\,k - r = 3 \\cdot 4 - 6 = 6$. Ein Tetraeder hat genau 6 Kanten.",
+      "image": null,
+      "source": "Skript 4.1, S. 26"
+    },
+    {
+      "id": "statik-106",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 2,
+      "question": "Wie baut man ein einfaches Fachwerk nach dem ersten Bildungsgesetz auf?",
+      "answers": [
+        "Man verbindet beliebig viele Stäbe in einem einzigen Knoten",
+        "Man verbindet zwei Fachwerke über einen Knoten",
+        "Jeder neue Knoten bekommt drei neue Stäbe",
+        "Vom Dreieck aus: jeder neue Knoten mit zwei neuen Stäben"
+      ],
+      "correct": 3,
+      "hint": "Das Dreieck ist die starre Grundform.",
+      "explanation": "Erstes Bildungsgesetz: An einen Einzelstab werden zwei Stäbe zu einem Dreieck angefügt. Dann schließt man an zwei vorhandene Knoten je einen Stab an und verbindet beide zu einem neuen Knoten – die zwei Stäbe dürfen dabei nicht auf einer Geraden liegen.",
+      "image": null,
+      "source": "Skript 4.2.1 Erstes Bildungsgesetz, S. 27"
+    },
+    {
+      "id": "statik-107",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 3,
+      "question": "Warum dürfen die beiden Stäbe, die einen neuen Knoten anschließen, nicht auf einer Geraden liegen?",
+      "answers": [
+        "Sonst wäre das Fachwerk statisch unbestimmt",
+        "Sonst wäre der Knoten quer beweglich",
+        "Weil Stäbe auf einer Geraden zu schwer wären",
+        "Weil man dann zu viele Gleichungen hätte"
+      ],
+      "correct": 1,
+      "hint": "Denk an ein gerade gespanntes Seil mit einer Last in der Mitte.",
+      "explanation": "Liegen beide Stäbe auf einer Geraden, kann der Knoten senkrecht dazu (unendlich klein) ausweichen – das Fachwerk wäre kinematisch unbestimmt. Schon kleine Lasten würden riesige Stabkräfte verursachen.",
+      "image": null,
+      "source": "Skript 4.2.1 Erstes Bildungsgesetz, S. 27"
+    },
+    {
+      "id": "statik-108",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Zwei einfache Fachwerke ohne gemeinsamen Knoten sollen nach dem zweiten Bildungsgesetz starr verbunden werden. Was braucht man?",
+      "answers": [
+        "Zwei parallele Stäbe an den äußeren Knoten",
+        "Drei Stäbe, die sich alle in einem gemeinsamen Punkt schneiden",
+        "Drei Stäbe, nicht alle parallel und nicht durch einen Punkt",
+        "Einen einzigen, möglichst steifen Stab"
+      ],
+      "correct": 2,
+      "hint": "Ein Fachwerkkörper hat relativ zum anderen 3 Bewegungsmöglichkeiten in der Ebene.",
+      "explanation": "Zwei Fachwerkkörper werden mit drei Stäben verbunden, die nicht alle parallel und nicht zentral (in einem Punkt schneidend) sein dürfen. Haben sie einen gemeinsamen Knoten, ist nur noch ein weiterer Stab nötig.",
+      "image": null,
+      "source": "Skript 4.2.2 Zweites Bildungsgesetz, S. 27"
+    },
+    {
+      "id": "statik-109",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Zwei einfache Fachwerke haben einen gemeinsamen Knoten. Wie viele zusätzliche Stäbe braucht man mindestens, damit sie zusammen starr sind?",
+      "answers": [
+        "Drei",
+        "Keinen",
+        "Einen",
+        "Zwei"
+      ],
+      "correct": 2,
+      "hint": "Der gemeinsame Knoten wirkt wie ein Gelenk.",
+      "explanation": "Über den gemeinsamen Knoten können sich beide Teile nur noch gegeneinander verdrehen. Ein weiterer Stab sperrt diese Drehung. Ohne ihn entsteht ein bewegliches Tragwerk, das nur durch passende Lagerung bestimmt wird.",
+      "image": null,
+      "source": "Skript 4.2.2 Zweites Bildungsgesetz, S. 27"
+    },
+    {
+      "id": "statik-110",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Was besagt das dritte Bildungsgesetz?",
+      "answers": [
+        "Jeder Knoten muss an mindestens drei Stäben hängen",
+        "Stab entfernen, anderswo passend einen einfügen",
+        "Ein Fachwerk darf keine Nullstäbe enthalten",
+        "Zwei Fachwerke werden über einen Knoten verbunden"
+      ],
+      "correct": 1,
+      "hint": "Es geht um das Vertauschen von Stäben.",
+      "explanation": "Drittes Bildungsgesetz (Stabvertauschung): Ein nach dem ersten oder zweiten Gesetz aufgebautes Fachwerk wird beweglich, wenn man einen Stab entfernt. Fügt man an anderer Stelle einen Stab passend ein, wird es wieder starr.",
+      "image": null,
+      "source": "Skript 4.2.3 Drittes Bildungsgesetz, S. 28"
+    },
+    {
+      "id": "statik-111",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 2,
+      "question": "Wozu dient das Knotenpunktverfahren?",
+      "answers": [
+        "Zu prüfen, ob ein Fachwerk beweglich ist",
+        "Den Schwerpunkt eines Fachwerks zu bestimmen",
+        "Alle Stabkräfte eines Fachwerks zu bestimmen",
+        "Nur einzelne, ausgewählte Stabkräfte zu bestimmen"
+      ],
+      "correct": 2,
+      "hint": "Man schneidet jeden Knoten frei.",
+      "explanation": "Beim Knotenpunktverfahren schneidet man alle Knoten frei und stellt an jedem Knoten das Kräftegleichgewicht auf (zentrales Kräftesystem). So erhält man alle Stabkräfte. Für einzelne Stabkräfte ist das Rittersche Schnittverfahren schneller.",
+      "image": null,
+      "source": "Skript 4.3.1 Knotenpunktverfahren, S. 28"
+    },
+    {
+      "id": "statik-112",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 3,
+      "question": "Bei welchem Knoten startest du das Knotenpunktverfahren am besten?",
+      "answers": [
+        "Am Knoten mit den meisten Stäben",
+        "Immer am Festlager, weil dort die Lagerkräfte wirken",
+        "Am Knoten in der Mitte des Fachwerks",
+        "An einem Knoten mit höchstens zwei Unbekannten"
+      ],
+      "correct": 3,
+      "hint": "Wie viele Gleichungen liefert ein Knoten in der Ebene?",
+      "explanation": "Ein ebener Knoten liefert nur 2 Gleichungen. Man startet deshalb an einem Knoten mit höchstens zwei Unbekannten und arbeitet sich von dort weiter. Tipp: Lagerkräfte und Nullstäbe vorab bestimmen.",
+      "image": null,
+      "source": "Skript 4.3.1 Knotenpunktverfahren, S. 28"
+    },
+    {
+      "id": "statik-113",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 2,
+      "question": "An einem unbelasteten Knoten sind nur zwei Stäbe angeschlossen, die nicht in gleicher Richtung liegen. Was gilt?",
+      "answers": [
+        "Beide Stäbe sind Nullstäbe",
+        "Man kann nichts sagen, ohne zu rechnen",
+        "Beide Stäbe tragen Zugkraft",
+        "Nur einer der beiden ist ein Nullstab"
+      ],
+      "correct": 0,
+      "hint": "Zwei nicht parallele Kräfte können sich nur aufheben, wenn …",
+      "explanation": "Nullstab-Regel 1: Zwei nicht kollineare Stabkräfte können am unbelasteten Knoten nur im Gleichgewicht sein, wenn beide null sind.",
+      "image": null,
+      "source": "Skript 4.3.1 Regeln für Nullstäbe, S. 28"
+    },
+    {
+      "id": "statik-114",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 3,
+      "question": "An einem Knoten sind zwei Stäbe angeschlossen. Die äußere Kraft greift genau in Richtung des einen Stabes an. Was gilt?",
+      "answers": [
+        "Beide Stäbe sind Nullstäbe",
+        "Beide Stäbe tragen die halbe Kraft",
+        "Der andere Stab ist ein Nullstab",
+        "Der Stab in Kraftrichtung ist ein Nullstab"
+      ],
+      "correct": 2,
+      "hint": "Zerlege das Gleichgewicht senkrecht zum ersten Stab.",
+      "explanation": "Nullstab-Regel 2: Senkrecht zum ersten Stab hat nur der zweite Stab eine Komponente – also muss seine Kraft null sein. Der erste Stab nimmt die äußere Kraft komplett auf.",
+      "image": null,
+      "source": "Skript 4.3.1 Regeln für Nullstäbe, S. 28"
+    },
+    {
+      "id": "statik-115",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 3,
+      "question": "An einem unbelasteten Knoten sind drei Stäbe angeschlossen, zwei davon liegen in gleicher Richtung. Was gilt für den dritten Stab?",
+      "answers": [
+        "Er ist der am stärksten belastete Stab",
+        "Er ist immer ein Druckstab",
+        "Man muss rechnen, die Regel gilt nicht",
+        "Er ist ein Nullstab"
+      ],
+      "correct": 3,
+      "hint": "Betrachte das Gleichgewicht senkrecht zu den beiden kollinearen Stäben.",
+      "explanation": "Nullstab-Regel 3: Senkrecht zu den beiden kollinearen Stäben hat nur der dritte Stab eine Komponente – seine Kraft muss null sein. Die beiden anderen Stabkräfte sind gleich groß.",
+      "image": null,
+      "source": "Skript 4.3.1 Regeln für Nullstäbe, S. 28"
+    },
+    {
+      "id": "statik-116",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Warum baut man Nullstäbe überhaupt ein, wenn sie keine Kraft tragen?",
+      "answers": [
+        "Sie tragen doch – die Regeln sind nur Näherungen",
+        "Sie tragen bei anderen Lastfällen und sichern die Form",
+        "Nur aus optischen Gründen",
+        "Weil Fachwerke immer eine gerade Anzahl Stäbe brauchen"
+      ],
+      "correct": 1,
+      "hint": "Ein Kran wird nicht immer an derselben Stelle belastet.",
+      "explanation": "Ein Nullstab ist nur für den betrachteten Lastfall kraftlos. Ohne ihn wäre das Fachwerk oft beweglich (kinematisch unbestimmt), und bei anderen Lasten oder z. B. gegen Knicken langer Druckstäbe wird er gebraucht.",
+      "image": null,
+      "source": "Skript 4.3.1 (Nullstäbe), S. 28"
+    },
+    {
+      "id": "statik-117",
+      "type": "numeric",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Ein Dreiecksfachwerk hat die Auflager A (Festlager) und B (Loslager) und den oberen Knoten C. Die Stäbe AC und BC verlaufen unter $30^\\circ$ zur Horizontalen, AB ist der Untergurt. In C wirkt $F = 10\\,\\text{kN}$ senkrecht nach unten. Wie groß ist die Stabkraft in AC (Zug positiv)?",
+      "solution": -10,
+      "unit": "kN",
+      "hint": "Schneide Knoten C frei. Wegen der Symmetrie sind beide Schrägstäbe gleich belastet.",
+      "explanation": "Knoten C, vertikal: $-F - 2\\,S \\sin 30^\\circ = 0 \\Rightarrow S = -\\frac{F}{2 \\cdot 0{,}5} = -10\\,\\text{kN}$. Die Schrägstäbe sind Druckstäbe mit 10 kN.",
+      "image": null,
+      "source": "Skript 4.3.1 Knotenpunktverfahren, S. 28"
+    },
+    {
+      "id": "statik-118",
+      "type": "numeric",
+      "chapter": "Fachwerke",
+      "difficulty": 5,
+      "question": "Gleiches Dreiecksfachwerk wie zuvor: Schrägstäbe AC und BC unter $30^\\circ$, Stabkraft in AC $S_{AC} = -10\\,\\text{kN}$, B ist ein Loslager (nur vertikal). Wie groß ist die Kraft im Untergurt AB (Zug positiv)?",
+      "solution": 8.66,
+      "unit": "kN",
+      "hint": "Schneide Knoten A frei. Weil B ein Loslager ist und keine horizontale Last wirkt, ist $A_x = 0$.",
+      "explanation": "Knoten A, horizontal: $S_{AC} \\cos 30^\\circ + S_{AB} = 0 \\Rightarrow S_{AB} = 10\\,\\text{kN} \\cdot 0{,}866 \\approx 8{,}66\\,\\text{kN}$ (Zug). Der Untergurt hält die Schrägstäbe zusammen, damit sie nicht auseinanderrutschen.",
+      "image": null,
+      "source": "Skript 4.3.1 Knotenpunktverfahren, S. 28"
+    },
+    {
+      "id": "statik-119",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 2,
+      "question": "Wozu dient das Rittersche Schnittverfahren?",
+      "answers": [
+        "Nullstäbe zuverlässig finden",
+        "Die Lagerkräfte ohne Freischnitt bestimmen",
+        "Gezielt einzelne Stabkräfte bestimmen",
+        "Alle Stabkräfte nacheinander bestimmen"
+      ],
+      "correct": 2,
+      "hint": "Man schneidet das ganze Fachwerk in zwei Teile.",
+      "explanation": "Beim Ritterschen Schnittverfahren schneidet man das Fachwerk in zwei Teile und stellt die Gleichgewichtsbedingungen für ein Teilsystem auf. So bekommt man gezielt einzelne Stabkräfte.",
+      "image": null,
+      "source": "Skript 4.3.2 Rittersches Schnittverfahren, S. 29"
+    },
+    {
+      "id": "statik-120",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 3,
+      "question": "Wie muss ein Ritterschnitt bei einem ebenen Fachwerk geführt werden?",
+      "answers": [
+        "Immer genau durch einen Knoten hindurch",
+        "Durch drei Stäbe, die nicht alle am selben Knoten hängen",
+        "Durch beliebig viele Stäbe, solange zwei Teile entstehen",
+        "Durch genau zwei Stäbe, damit es lösbar bleibt"
+      ],
+      "correct": 1,
+      "hint": "Ein ebener Teilfreischnitt liefert 3 Gleichungen.",
+      "explanation": "Ein ebenes Teilsystem liefert 3 Gleichgewichtsbedingungen. Deshalb dürfen höchstens 3 unbekannte Stabkräfte geschnitten werden – und sie dürfen nicht alle am selben Knoten hängen (sonst wäre es ein zentrales System mit nur 2 Gleichungen).",
+      "image": null,
+      "source": "Skript 4.3.2 Rittersches Schnittverfahren, S. 29"
+    },
+    {
+      "id": "statik-121",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 4,
+      "question": "Wie bestimmst du beim Ritterschnitt eine einzelne Stabkraft mit nur einer Gleichung?",
+      "answers": [
+        "Momente um den Schnittpunkt der beiden anderen Stäbe",
+        "Momentengleichgewicht um das nächstgelegene Lager",
+        "Mit dem Knotenpunktverfahren am nächsten Knoten",
+        "Kräftegleichgewicht in Richtung des gesuchten Stabes"
+      ],
+      "correct": 0,
+      "hint": "Welche Kräfte fallen aus einer Momentengleichung heraus?",
+      "explanation": "Die beiden anderen Stabkräfte gehen durch ihren Schnittpunkt (Ritterpunkt) und erzeugen dort kein Moment. Das Momentengleichgewicht um diesen Punkt enthält nur noch die gesuchte Stabkraft.",
+      "image": null,
+      "source": "Skript 4.3.2 Rittersches Schnittverfahren, S. 29"
+    },
+    {
+      "id": "statik-122",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 5,
+      "question": "Beim Ritterschnitt sind zwei der drei geschnittenen Stäbe parallel (Ober- und Untergurt). Wie bestimmst du die Kraft im dritten, schrägen Stab am einfachsten?",
+      "answers": [
+        "Momentengleichgewicht um den Schnittpunkt der Gurte",
+        "Gar nicht – der Schnitt ist dann ungültig",
+        "Kräftegleichgewicht senkrecht zu den beiden Gurten",
+        "Kräftegleichgewicht parallel zu den beiden Gurten"
+      ],
+      "correct": 2,
+      "hint": "Parallele Wirkungslinien schneiden sich nicht – aber sie haben senkrecht zu sich keine Komponente.",
+      "explanation": "Parallele Stäbe haben keinen Schnittpunkt im Endlichen. Senkrecht zu ihnen haben sie aber keine Kraftkomponente – im Kräftegleichgewicht in dieser Richtung bleibt nur der Schrägstab (Diagonale) übrig.",
+      "image": null,
+      "source": "Skript 4.3.2 Rittersches Schnittverfahren, S. 29"
+    },
+    {
+      "id": "statik-123",
+      "type": "mc",
+      "chapter": "Fachwerke",
+      "difficulty": 5,
+      "question": "Ein ebenes Fachwerk hat 7 Knoten und 11 Stäbe und ist mit einem Festlager und einem Loslager gelagert. Ist es sicher statisch bestimmt?",
+      "answers": [
+        "Nicht sicher – die Abzählbedingung ist nur notwendig",
+        "Ja, wenn die Abzählbedingung stimmt, ist es immer bestimmt",
+        "Nein, es ist einfach statisch unbestimmt",
+        "Nein, es ist einfach kinematisch unbestimmt"
+      ],
+      "correct": 0,
+      "hint": "Rechne $h\\,k$ und $s + r$ aus – und denk daran, was „notwendig“ bedeutet.",
+      "explanation": "$h\\,k = 2 \\cdot 7 = 14 = 11 + 3 = s + r$: Die notwendige Bedingung ist erfüllt. Ob das Fachwerk wirklich starr ist, hängt aber von der Anordnung ab – z. B. kann ein Feld ohne Diagonale beweglich sein, während ein anderes doppelt ausgesteift ist. Ein nach den Bildungsgesetzen aufgebautes Fachwerk ist starr und mit Fest- und Loslager statisch bestimmt.",
+      "image": null,
+      "source": "Skript 4.1 und 4.2, S. 26–28"
+    },
+    {
+      "id": "statik-124",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 2,
+      "question": "Wie ist der Schwerpunkt eines Körpers definiert?",
+      "answers": [
+        "Der Punkt, an dem der Körper am dicksten und schwersten ist",
+        "Wo das Gewicht als Einzelkraft angesetzt werden darf",
+        "Immer die geometrische Mitte der äußeren Kontur des Körpers",
+        "Der Punkt, an dem die größte Teilmasse des Körpers liegt"
+      ],
+      "correct": 1,
+      "hint": "Der Kraftwinder der Gewichtskräfte lautet dort $(\\vec G, \\vec 0)$.",
+      "explanation": "Der Schwerpunkt $S$ ist der Bezugspunkt, der in einem parallelen Schwerefeld bei beliebiger Orientierung des Körpers den Kraftwinder $(\\vec G, \\vec 0)$ ergibt. Man kann das Gewicht also als Einzelkraft im Schwerpunkt ansetzen.",
+      "image": null,
+      "source": "Skript 5.1 Allgemeine Schwerpunktsformel, S. 30"
+    },
+    {
+      "id": "statik-125",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 4,
+      "question": "Welche Idealisierungen stecken in der Schwerpunktsformel?",
+      "answers": [
+        "Der Körper ist starr und masselos",
+        "Der Körper ist immer homogen aus einem Material",
+        "Der Körper ist symmetrisch aufgebaut",
+        "Parallele Gewichtskräfte und konstantes $g$"
+      ],
+      "correct": 3,
+      "hint": "Eigentlich zeigen alle Gewichtskräfte zum Erdmittelpunkt …",
+      "explanation": "Eigentlich bilden die Gewichtskräfte ein zentrales Kräftesystem (Schnittpunkt im Erdmittelpunkt). Wegen der großen Entfernung zum Erdmittelpunkt nimmt man sie als parallel an und setzt $g$ als konstant an.",
+      "image": null,
+      "source": "Skript 5 Schwerpunkt, S. 30"
+    },
+    {
+      "id": "statik-126",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 2,
+      "question": "Wann fällt der Volumenmittelpunkt mit dem Schwerpunkt (Massenmittelpunkt) zusammen?",
+      "answers": [
+        "Immer, bei jedem Körper",
+        "Nur bei kugelförmigen Körpern",
+        "Nur wenn der Körper symmetrisch aufgebaut ist",
+        "Bei konstanter Dichte (homogener Körper)"
+      ],
+      "correct": 3,
+      "hint": "Es gilt $\\mathrm{d}m = \\rho\\,\\mathrm{d}V$.",
+      "explanation": "Mit $\\mathrm{d}m = \\rho\\,\\mathrm{d}V$ und $\\rho = \\text{konst.}$ kürzt sich die Dichte aus der Formel – Massenmittelpunkt und Volumenmittelpunkt sind dann gleich. Entsprechend gilt das für Flächen ($\\rho_A$) und Linien ($\\rho_L$).",
+      "image": null,
+      "source": "Skript 5.1, S. 31–32"
+    },
+    {
+      "id": "statik-127",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 1,
+      "question": "Ein homogenes Bauteil hat eine Symmetrieachse. Wo liegt sein Schwerpunkt?",
+      "answers": [
+        "Außerhalb des Bauteils",
+        "Auf der Symmetrieachse",
+        "Am Rand des Bauteils",
+        "Immer genau in der Mitte der Achse"
+      ],
+      "correct": 1,
+      "hint": "Links und rechts der Achse ist alles gleich verteilt.",
+      "explanation": "Bei einem homogenen Körper mit Symmetrieebene (bzw. Fläche mit Symmetrieachse) liegt der Schwerpunkt auf dieser. Bei zwei Symmetrieachsen liegt er im Schnittpunkt.",
+      "image": null,
+      "source": "Skript 5.2.2 Ausnutzung von Symmetrieeigenschaften, S. 34"
+    },
+    {
+      "id": "statik-128",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 3,
+      "question": "Kann der Schwerpunkt eines Körpers außerhalb des Körpers liegen?",
+      "answers": [
+        "Nein, er liegt immer im Material",
+        "Nur bei inhomogenen Körpern",
+        "Nur bei räumlichen Körpern",
+        "Ja, z. B. bei einem Ring"
+      ],
+      "correct": 3,
+      "hint": "Wo liegt der Schwerpunkt eines Rings?",
+      "explanation": "Der Schwerpunkt ist ein gedachter Punkt. Bei einem Ring liegt er in der Mitte des Lochs, bei einem L-Profil oft neben dem Material – also außerhalb des Körpers.",
+      "image": null,
+      "source": "Skript 5.2.2, S. 34"
+    },
+    {
+      "id": "statik-129",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 2,
+      "question": "Wo liegt der Schwerpunkt einer Dreiecksfläche, gemessen von einer Seite aus?",
+      "answers": [
+        "Bei der halben Höhe",
+        "Bei zwei Dritteln der Höhe",
+        "Bei einem Viertel der Höhe",
+        "Bei einem Drittel der Höhe"
+      ],
+      "correct": 3,
+      "hint": "Merkregel aus dem Skript.",
+      "explanation": "Für das Dreieck gilt $y_S = \\frac{1}{3}\\,h$, gemessen von der jeweiligen Grundseite. Der Schwerpunkt ist der Schnittpunkt der Seitenhalbierenden.",
+      "image": null,
+      "source": "Skript 5.2.1, S. 33; Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-130",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 1,
+      "question": "Ein Dreieck hat die Höhe $h = 9\\,\\text{cm}$. In welcher Höhe über der Grundseite liegt sein Schwerpunkt?",
+      "solution": 3,
+      "unit": "cm",
+      "hint": "Ein Drittel …",
+      "explanation": "$y_S = \\frac{1}{3}\\,h = \\frac{9\\,\\text{cm}}{3} = 3\\,\\text{cm}$",
+      "image": null,
+      "source": "Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-131",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 2,
+      "question": "Ein homogener Kreiskegel hat die Höhe $h = 20\\,\\text{cm}$. Wie hoch über der Grundfläche liegt sein Schwerpunkt?",
+      "solution": 5,
+      "unit": "cm",
+      "hint": "Beim Kegel ist es nicht ein Drittel wie beim Dreieck.",
+      "explanation": "Für den Kreiskegel gilt $z_S = \\frac{1}{4}\\,h = 5\\,\\text{cm}$. (Beim Dreieck als Fläche ist es $\\frac{1}{3}\\,h$ – beim Kegel liegt mehr Volumen unten.)",
+      "image": null,
+      "source": "Skript 5.2.2, S. 34; Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-132",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 3,
+      "question": "Eine homogene Halbkugel hat den Radius $r = 8\\,\\text{cm}$. Wie hoch über der ebenen Grundfläche liegt ihr Schwerpunkt?",
+      "solution": 3,
+      "unit": "cm",
+      "hint": "Formelsammlung 7.1, Halbkugel.",
+      "explanation": "$z_S = \\frac{3}{8}\\,r = \\frac{3}{8} \\cdot 8\\,\\text{cm} = 3\\,\\text{cm}$",
+      "image": null,
+      "source": "Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-133",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 4,
+      "question": "Wie weit vom Mittelpunkt (auf der Symmetrieachse) liegt der Schwerpunkt einer Halbkreisfläche mit $r = 30\\,\\text{mm}$?",
+      "solution": 12.732,
+      "unit": "mm",
+      "hint": "Kreissegment-Formel $y_S = \\frac{2}{3}\\,r\\,\\frac{\\sin\\alpha}{\\alpha}$ mit dem halben Öffnungswinkel $\\alpha = \\frac{\\pi}{2}$.",
+      "explanation": "$y_S = \\frac{2}{3}\\,r\\,\\frac{\\sin(\\pi/2)}{\\pi/2} = \\frac{4\\,r}{3\\,\\pi} = \\frac{4 \\cdot 30\\,\\text{mm}}{3\\pi} \\approx 12{,}73\\,\\text{mm}$",
+      "image": null,
+      "source": "Skript 5.2.1 (Beispiel 2), S. 33; Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-134",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 4,
+      "question": "Wie weit vom Mittelpunkt liegt der Schwerpunkt eines Halbkreisbogens (Linie, z. B. gebogener Draht) mit $r = 10\\,\\text{cm}$?",
+      "solution": 6.366,
+      "unit": "cm",
+      "hint": "Kreisbogen: $y_S = r\\,\\frac{\\sin\\alpha}{\\alpha}$ mit $\\alpha = \\frac{\\pi}{2}$.",
+      "explanation": "$y_S = r\\,\\frac{\\sin(\\pi/2)}{\\pi/2} = \\frac{2\\,r}{\\pi} = \\frac{20\\,\\text{cm}}{\\pi} \\approx 6{,}37\\,\\text{cm}$. Er liegt weiter außen als bei der Halbkreisfläche, weil die ganze Masse auf dem Rand sitzt.",
+      "image": null,
+      "source": "Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-135",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 4,
+      "question": "Ein Trapez hat unten die Breite $a = 6\\,\\text{cm}$, oben $b = 3\\,\\text{cm}$ und die Höhe $h = 6\\,\\text{cm}$. In welcher Höhe über der unteren Seite liegt der Schwerpunkt?",
+      "solution": 2.6667,
+      "unit": "cm",
+      "hint": "Formelsammlung: $y_S = \\frac{1}{3}\\,h\\,\\frac{a + 2\\,b}{a + b}$.",
+      "explanation": "$y_S = \\frac{6}{3} \\cdot \\frac{6 + 2 \\cdot 3}{6 + 3}\\,\\text{cm} = 2 \\cdot \\frac{12}{9}\\,\\text{cm} \\approx 2{,}67\\,\\text{cm}$. Plausibel: unter der halben Höhe, weil unten mehr Fläche liegt.",
+      "image": null,
+      "source": "Formelsammlung 7.1"
+    },
+    {
+      "id": "statik-136",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 2,
+      "question": "Zwei Massen liegen auf der $x$-Achse: $m_1 = 2\\,\\text{kg}$ bei $x = 0$ und $m_2 = 3\\,\\text{kg}$ bei $x = 1\\,\\text{m}$. Wo liegt der gemeinsame Schwerpunkt?",
+      "solution": 0.6,
+      "unit": "m",
+      "hint": "$x_S = \\frac{\\sum x_i\\,m_i}{\\sum m_i}$",
+      "explanation": "$x_S = \\frac{2 \\cdot 0 + 3 \\cdot 1}{2 + 3}\\,\\text{m} = 0{,}6\\,\\text{m}$ – näher an der größeren Masse.",
+      "image": null,
+      "source": "Skript 5.2.3 Zusammengesetzte Körper, S. 35"
+    },
+    {
+      "id": "statik-137",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 3,
+      "question": "Eine Fläche besteht aus zwei Rechtecken: $A_1 = 20\\,\\text{cm}^2$ mit Schwerpunkt bei $x_1 = 1\\,\\text{cm}$ und $A_2 = 30\\,\\text{cm}^2$ mit Schwerpunkt bei $x_2 = 5\\,\\text{cm}$. Wo liegt der Gesamtschwerpunkt $x_S$?",
+      "solution": 3.4,
+      "unit": "cm",
+      "hint": "Die Massen dürfen durch die Flächen ersetzt werden.",
+      "explanation": "$x_S = \\frac{A_1\\,x_1 + A_2\\,x_2}{A_1 + A_2} = \\frac{20 \\cdot 1 + 30 \\cdot 5}{50}\\,\\text{cm} = \\frac{170}{50}\\,\\text{cm} = 3{,}4\\,\\text{cm}$",
+      "image": null,
+      "source": "Skript 5.2.3, S. 35; Formelsammlung 7.2"
+    },
+    {
+      "id": "statik-138",
+      "type": "mc",
+      "chapter": "Schwerpunkt",
+      "difficulty": 3,
+      "question": "Wie berücksichtigst du ein Loch (eine Aussparung) bei der Schwerpunktsberechnung einer zusammengesetzten Fläche?",
+      "answers": [
+        "Als Teilfläche mit doppeltem Vorzeichen",
+        "Man muss die Fläche dann integrieren",
+        "Als Teilfläche mit negativem Vorzeichen",
+        "Gar nicht – Löcher ändern den Schwerpunkt nicht"
+      ],
+      "correct": 2,
+      "hint": "Volle Fläche minus herausgenommene Fläche.",
+      "explanation": "Man rechnet mit der vollen Fläche und zieht das Loch als negative Fläche ab: $x_S = \\frac{A_1\\,x_1 - A_2\\,x_2}{A_1 - A_2}$. Das gilt auch im Zähler!",
+      "image": null,
+      "source": "Skript 5.2.3 (Beispiele), S. 35"
+    },
+    {
+      "id": "statik-139",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 4,
+      "question": "Ein Rechteck ($10\\,\\text{cm} \\times 6\\,\\text{cm}$, Schwerpunkt bei $x = 5\\,\\text{cm}$) hat ein quadratisches Loch ($2\\,\\text{cm} \\times 2\\,\\text{cm}$), dessen Mitte bei $x = 8\\,\\text{cm}$ liegt. Wo liegt der Schwerpunkt $x_S$ der gelochten Fläche?",
+      "solution": 4.7857,
+      "unit": "cm",
+      "hint": "Das Loch als negative Fläche abziehen.",
+      "explanation": "$x_S = \\frac{60 \\cdot 5 - 4 \\cdot 8}{60 - 4}\\,\\text{cm} = \\frac{268}{56}\\,\\text{cm} \\approx 4{,}79\\,\\text{cm}$. Der Schwerpunkt wandert vom Loch weg nach links.",
+      "image": null,
+      "source": "Skript 5.2.3, S. 35"
+    },
+    {
+      "id": "statik-140",
+      "type": "numeric",
+      "chapter": "Schwerpunkt",
+      "difficulty": 5,
+      "question": "Ein L-Profil besteht aus zwei Rechtecken: unten ein waagrechter Steg $6\\,\\text{cm} \\times 1\\,\\text{cm}$, darauf links ein senkrechter Steg, $1\\,\\text{cm}$ breit und $5\\,\\text{cm}$ hoch (von $y = 1\\,\\text{cm}$ bis $y = 6\\,\\text{cm}$). In welcher Höhe $y_S$ über der Unterkante liegt der Schwerpunkt?",
+      "solution": 1.8636,
+      "unit": "cm",
+      "hint": "Teilschwerpunkte: $y_1 = 0{,}5\\,\\text{cm}$ und $y_2 = 1 + 2{,}5 = 3{,}5\\,\\text{cm}$.",
+      "explanation": "$A_1 = 6\\,\\text{cm}^2$, $y_1 = 0{,}5\\,\\text{cm}$; $A_2 = 5\\,\\text{cm}^2$, $y_2 = 3{,}5\\,\\text{cm}$. $y_S = \\frac{6 \\cdot 0{,}5 + 5 \\cdot 3{,}5}{6 + 5}\\,\\text{cm} = \\frac{20{,}5}{11}\\,\\text{cm} \\approx 1{,}86\\,\\text{cm}$.",
+      "image": null,
+      "source": "Skript 5.2.3 Zusammengesetzte Körper, S. 35"
+    },
+    {
+      "id": "statik-141",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 1,
+      "question": "Welche Schnittgrößen treten in einem ebenen Balken auf?",
+      "answers": [
+        "Nur die Normalkraft",
+        "Lagerkraft, Gewichtskraft und Reibungskraft",
+        "Zugkraft und Druckkraft",
+        "Normalkraft, Querkraft und Biegemoment"
+      ],
+      "correct": 3,
+      "hint": "Drei Größen – zwei Kräfte und ein Moment.",
+      "explanation": "Schnittgrößen sind innere Kräfte, die äußere Lasten aufnehmen und weiterleiten. In der Ebene: Normalkraft $N$ (senkrecht zur Schnittfläche), Querkraft $Q$ (in der Schnittfläche) und Biegemoment $M$.",
+      "image": null,
+      "source": "Skript 6.1 Schnittgrößen, S. 36"
+    },
+    {
+      "id": "statik-142",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 2,
+      "question": "Was ist die Querkraft $Q$?",
+      "answers": [
+        "Das resultierende Moment im Schnitt",
+        "Der Anteil der Schnittkraft senkrecht zur Schnittfläche",
+        "Die Summe aller Lagerkräfte",
+        "Der Anteil der Schnittkraft in der Schnittfläche"
+      ],
+      "correct": 3,
+      "hint": "Quer zur Balkenachse.",
+      "explanation": "Normalkraft $N$: Komponente normal zur Schnittfläche. Querkraft $Q$: Komponente in der Schnittfläche. Biegemoment $M$: resultierendes Moment bezüglich des Schwerpunkts der Schnittfläche.",
+      "image": null,
+      "source": "Skript 6.1 Schnittgrößen, S. 36"
+    },
+    {
+      "id": "statik-143",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Wie lautet die Vorzeichenkonvention für Schnittgrößen?",
+      "answers": [
+        "Schnittgrößen sind immer positiv",
+        "Positiv am positiven Schnittufer in positive Richtung",
+        "Positive Schnittgrößen zeigen an beiden Ufern nach oben",
+        "Zugkräfte sind negativ, Druckkräfte positiv"
+      ],
+      "correct": 1,
+      "hint": "Das positive Schnittufer ist das, dessen Normalenvektor in positive Richtung zeigt.",
+      "explanation": "Positive Schnittgrößen zeigen am positiven Schnittufer in positive Koordinatenrichtung, am negativen Schnittufer entsprechend in negative Richtung. Positives Schnittufer: Normalenvektor zeigt in positive Koordinatenrichtung. Eine positive Normalkraft ist damit Zug.",
+      "image": null,
+      "source": "Skript 6.1 und 6.2, S. 36–37"
+    },
+    {
+      "id": "statik-144",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 2,
+      "question": "Welche Zusammenhänge gelten zwischen Streckenlast $q$, Querkraft $Q$ und Biegemoment $M$?",
+      "answers": [
+        "$Q' = -q$ und $M' = Q$",
+        "$Q = -q$ und $M = Q$",
+        "$Q' = q$ und $M' = -Q$",
+        "$M' = -q$ und $Q' = M$"
+      ],
+      "correct": 0,
+      "hint": "Die Ableitung des Moments ist …",
+      "explanation": "Aus dem Gleichgewicht am Balkenelement folgt $\\frac{\\mathrm{d}Q}{\\mathrm{d}x} = -q(x)$ und $\\frac{\\mathrm{d}M}{\\mathrm{d}x} = Q(x)$ (mit $z$-Achse nach unten). Die Querkraft ist also die Steigung des Momentenverlaufs.",
+      "image": null,
+      "source": "Skript 6.3.3, S. 40; Formelsammlung 8.1"
+    },
+    {
+      "id": "statik-145",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Wo hat der Biegemomentenverlauf ein Extremum (z. B. das maximale Moment im Feld)?",
+      "answers": [
+        "Wo die Querkraft null wird",
+        "Immer in der Balkenmitte",
+        "Immer an den Lagern",
+        "Wo die Streckenlast am größten ist"
+      ],
+      "correct": 0,
+      "hint": "$M' = Q$ – wann hat eine Funktion ein Extremum?",
+      "explanation": "Weil $M' = Q$ gilt, hat $M$ dort ein Extremum, wo $Q = 0$ ist bzw. das Vorzeichen wechselt. Dort versagt ein Balken bei Biegung zuerst (→ Festigkeitslehre).",
+      "image": null,
+      "source": "Skript 6.2 und 6.3.3, S. 37–40"
+    },
+    {
+      "id": "statik-146",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Wie wirkt sich eine Einzelkraft quer zur Balkenachse auf die Schnittgrößenverläufe aus?",
+      "answers": [
+        "Sprung im Normalkraftverlauf",
+        "Sprung in $Q$, Knick in $M$",
+        "Sprung im Momentenverlauf",
+        "Knick in $Q$, Sprung in $M$"
+      ],
+      "correct": 1,
+      "hint": "Sprung in $Q$ – und was bedeutet das für die Steigung von $M$?",
+      "explanation": "Eine Querkraft erzeugt einen Sprung im Querkraftverlauf in Höhe der Kraft. Weil $Q$ die Steigung von $M$ ist, hat der Momentenverlauf dort einen Knick. Eine Längskraft macht entsprechend einen Sprung im Normalkraftverlauf.",
+      "image": null,
+      "source": "Skript 6.2 Diskrete Lasten (Beispiele), S. 37"
+    },
+    {
+      "id": "statik-147",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Wie wirkt sich ein Einzelmoment auf die Schnittgrößenverläufe aus?",
+      "answers": [
+        "Knick im Querkraftverlauf",
+        "Sprung im Querkraftverlauf",
+        "Sprung im Momentenverlauf",
+        "Sprung im Normalkraftverlauf"
+      ],
+      "correct": 2,
+      "hint": "Ein Moment ist keine Kraft.",
+      "explanation": "Ein Einzelmoment verursacht einen Sprung im Biegemomentenverlauf in Höhe des Moments. Der Querkraftverlauf bleibt dort unverändert.",
+      "image": null,
+      "source": "Skript 6.2 Diskrete Lasten (Beispiel 2), S. 37"
+    },
+    {
+      "id": "statik-148",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Ein Balkenabschnitt trägt eine konstante Streckenlast. Welche Form haben dort Querkraft- und Momentenverlauf?",
+      "answers": [
+        "$Q$ quadratisch, $M$ kubisch",
+        "$Q$ linear, $M$ quadratisch",
+        "$Q$ konstant, $M$ linear",
+        "$Q$ linear, $M$ linear"
+      ],
+      "correct": 1,
+      "hint": "Integriere: $Q' = -q$ mit $q = \\text{konst.}$",
+      "explanation": "Aus $Q' = -q = \\text{konst.}$ folgt ein linearer Querkraftverlauf, und aus $M' = Q$ ein quadratischer Momentenverlauf. Ohne Streckenlast ist $Q$ abschnittsweise konstant und $M$ linear.",
+      "image": null,
+      "source": "Skript 6.3 und 6.3.3, S. 38–41"
+    },
+    {
+      "id": "statik-149",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Ein Balkenabschnitt trägt eine linear ansteigende Streckenlast (Dreieckslast). Welche Form hat dort der Momentenverlauf?",
+      "answers": [
+        "Linear",
+        "Kubisch",
+        "Konstant",
+        "Quadratisch"
+      ],
+      "correct": 1,
+      "hint": "Bei jeder Integration steigt der Grad um eins.",
+      "explanation": "$q$ linear → $Q$ quadratisch → $M$ kubisch (3. Grades).",
+      "image": null,
+      "source": "Skript 6.3.3, S. 40"
+    },
+    {
+      "id": "statik-150",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 2,
+      "question": "Welche Schnittgrößen sind am freien Ende eines Kragarms null (ohne Einzellast am Ende)?",
+      "answers": [
+        "$N$, $Q$ und $M$",
+        "Keine der drei",
+        "Nur $Q$ und $M$",
+        "Nur $M$"
+      ],
+      "correct": 0,
+      "hint": "Am freien Ende gibt es nichts, was Kräfte aufnehmen könnte.",
+      "explanation": "Am freien Ende gilt $N = Q = M = 0$. Das sind die Randbedingungen, mit denen man bei der unbestimmten Integration die Konstanten bestimmt.",
+      "image": null,
+      "source": "Skript 6.3.2, S. 41; Formelsammlung 8.1 (Randbedingungen)"
+    },
+    {
+      "id": "statik-151",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Welche Schnittgröße ist sowohl an einem Festlager als auch an einem Loslager am Balkenende null (ohne Einzelmoment dort)?",
+      "answers": [
+        "Die Normalkraft $N$",
+        "Die Querkraft $Q$",
+        "Alle drei",
+        "Das Biegemoment $M$"
+      ],
+      "correct": 3,
+      "hint": "Diese Lager übertragen kein Moment.",
+      "explanation": "Fest- und Loslager sind gelenkig, sie übertragen kein Moment – also gilt dort $M = 0$. Beim Loslager ist zusätzlich $N = 0$. Die Querkraft ist dort ungleich null (Lagerkraft).",
+      "image": null,
+      "source": "Formelsammlung 8.1 (Randbedingungen)"
+    },
+    {
+      "id": "statik-152",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 1,
+      "question": "Ein Balken trägt eine konstante Streckenlast $q = 4\\,\\text{kN/m}$ über eine Länge von $5\\,\\text{m}$. Wie groß ist die resultierende Ersatzkraft?",
+      "solution": 20,
+      "unit": "kN",
+      "hint": "Die Ersatzkraft entspricht der Fläche unter $q(x)$.",
+      "explanation": "$F = q \\cdot l = 4\\,\\text{kN/m} \\cdot 5\\,\\text{m} = 20\\,\\text{kN}$. Sie greift in der Mitte (Schwerpunkt der Rechteckfläche) an, also nach $2{,}5\\,\\text{m}$.",
+      "image": null,
+      "source": "Skript 6.3.1, S. 38–39; Formelsammlung 8.2"
+    },
+    {
+      "id": "statik-153",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Eine Dreieckslast steigt über $l = 3\\,\\text{m}$ linear von $0$ auf $q_0 = 6\\,\\text{kN/m}$ an. In welchem Abstand vom Lastanfang (wo $q = 0$) greift die Ersatzkraft an?",
+      "solution": 2,
+      "unit": "m",
+      "hint": "Ersatzkraft im Schwerpunkt der Lastfläche – wo liegt der Schwerpunkt eines Dreiecks?",
+      "explanation": "Die Ersatzkraft ist $F = \\frac{1}{2}\\,q_0\\,l = 9\\,\\text{kN}$. Sie greift im Schwerpunkt der Dreiecksfläche an, also bei $\\frac{1}{3}\\,l$ von der hohen Seite bzw. $\\frac{2}{3}\\,l = 2\\,\\text{m}$ vom Lastanfang.",
+      "image": null,
+      "source": "Skript 6.3.1, S. 39; Formelsammlung 8.2"
+    },
+    {
+      "id": "statik-154",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Ein Einfeldträger ($l = 4\\,\\text{m}$, Fest- und Loslager) trägt in der Mitte die Einzelkraft $F = 10\\,\\text{kN}$. Wie groß ist das maximale Biegemoment?",
+      "solution": 10,
+      "unit": "kNm",
+      "hint": "Erst die Lagerkräfte (Symmetrie!), dann das Moment unter der Kraft.",
+      "explanation": "Lagerkräfte je $F/2 = 5\\,\\text{kN}$. Maximales Moment unter der Last: $M_{\\max} = \\frac{F}{2} \\cdot \\frac{l}{2} = \\frac{F\\,l}{4} = \\frac{10 \\cdot 4}{4}\\,\\text{kNm} = 10\\,\\text{kNm}$.",
+      "image": null,
+      "source": "Skript 6.2 Diskrete Lasten, S. 37"
+    },
+    {
+      "id": "statik-155",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Ein Einfeldträger ($l = 6\\,\\text{m}$) trägt die konstante Streckenlast $q = 2\\,\\text{kN/m}$ über die ganze Länge. Wie groß ist das maximale Biegemoment?",
+      "solution": 9,
+      "unit": "kNm",
+      "hint": "Das Maximum liegt in der Mitte, wo $Q = 0$ ist. Bekannte Formel: $q\\,l^2/8$.",
+      "explanation": "Lagerkräfte je $q\\,l/2 = 6\\,\\text{kN}$. In der Mitte: $M = 6\\,\\text{kN} \\cdot 3\\,\\text{m} - 2\\,\\text{kN/m} \\cdot 3\\,\\text{m} \\cdot 1{,}5\\,\\text{m} = 18 - 9 = 9\\,\\text{kNm}$, also $M_{\\max} = \\frac{q\\,l^2}{8}$.",
+      "image": null,
+      "source": "Skript 6.3.2, S. 40"
+    },
+    {
+      "id": "statik-156",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Ein Kragarm ($l = 2\\,\\text{m}$) trägt die konstante Streckenlast $q = 3\\,\\text{kN/m}$. Wie groß ist der Betrag des Einspannmoments?",
+      "solution": 6,
+      "unit": "kNm",
+      "hint": "Ersatzkraft im Schwerpunkt der Lastfläche – für die Lagerreaktion erlaubt.",
+      "explanation": "Ersatzkraft $F = q\\,l = 6\\,\\text{kN}$ im Abstand $l/2 = 1\\,\\text{m}$: $|M_A| = 6\\,\\text{kN} \\cdot 1\\,\\text{m} = 6\\,\\text{kNm} = \\frac{q\\,l^2}{2}$.",
+      "image": null,
+      "source": "Skript 6.3.1, S. 39"
+    },
+    {
+      "id": "statik-157",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Ein Kragarm ($l = 3\\,\\text{m}$) trägt über die ganze Länge $q = 2\\,\\text{kN/m}$ und am freien Ende zusätzlich $F = 2\\,\\text{kN}$. Wie groß ist der Betrag des Einspannmoments?",
+      "solution": 15,
+      "unit": "kNm",
+      "hint": "Die Momente beider Lasten um die Einspannstelle addieren sich.",
+      "explanation": "$|M_A| = F \\cdot l + q\\,l \\cdot \\frac{l}{2} = 2 \\cdot 3 + 2 \\cdot 3 \\cdot 1{,}5 = 6 + 9 = 15\\,\\text{kNm}$.",
+      "image": null,
+      "source": "Skript 6.2 und 6.3, S. 37–39"
+    },
+    {
+      "id": "statik-158",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Ein Einfeldträger ($l = 4\\,\\text{m}$) trägt eine Einzelkraft $F = 8\\,\\text{kN}$ im Abstand $1\\,\\text{m}$ vom linken Lager A. Wie groß ist der Betrag der Querkraft zwischen A und der Kraft?",
+      "solution": 6,
+      "unit": "kN",
+      "hint": "Zwischen Lager und Kraft ist die Querkraft konstant und gleich der Lagerkraft.",
+      "explanation": "Momente um B: $A \\cdot 4 = 8 \\cdot 3 \\Rightarrow A = 6\\,\\text{kN}$. Zwischen A und der Kraft gibt es keine weitere Last, also $|Q| = A = 6\\,\\text{kN}$. An der Kraft springt $Q$ um 8 kN auf $-2\\,\\text{kN}$.",
+      "image": null,
+      "source": "Skript 6.2 Diskrete Lasten, S. 37"
+    },
+    {
+      "id": "statik-159",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Ein Balken hat ein Loslager B. Darüber hinaus ragt er $2\\,\\text{m}$ weit aus; am Ende wirkt $F = 10\\,\\text{kN}$. Wie groß ist der Betrag des Biegemoments direkt über dem Lager B?",
+      "solution": 20,
+      "unit": "kNm",
+      "hint": "Schneide direkt bei B und betrachte nur das überstehende Stück.",
+      "explanation": "Am freigeschnittenen Kragstück: $|M_B| = F \\cdot 2\\,\\text{m} = 20\\,\\text{kNm}$. Am freien Ende selbst ist $M = 0$ („Null bei überhängenden Balken“).",
+      "image": null,
+      "source": "Skript 6.2 (Beispiel), S. 37"
+    },
+    {
+      "id": "statik-160",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 2,
+      "question": "Ein Einfeldträger trägt eine einzelne Kraft quer zur Balkenachse. Wo ist das Biegemoment am größten?",
+      "answers": [
+        "Immer in der Balkenmitte",
+        "Direkt unter der Kraft",
+        "Am Balkenende",
+        "An den Lagern"
+      ],
+      "correct": 1,
+      "hint": "Dort springt die Querkraft von positiv nach negativ.",
+      "explanation": "An der Kraft wechselt die Querkraft das Vorzeichen. Da $M' = Q$, hat der Momentenverlauf dort sein Maximum (dreieckiger Verlauf mit Spitze unter der Kraft). An den gelenkigen Lagern ist $M = 0$.",
+      "image": null,
+      "source": "Skript 6.2 (Beispiel 1), S. 37"
+    },
+    {
+      "id": "statik-161",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 2,
+      "question": "Ein Balken wird nur durch Kräfte quer zur Achse belastet. Wie sieht der Normalkraftverlauf aus?",
+      "answers": [
+        "Er ist linear",
+        "Er ist gleich dem Querkraftverlauf",
+        "Er ist überall null",
+        "Er springt an jeder Kraft"
+      ],
+      "correct": 2,
+      "hint": "Welche Lasten erzeugen Normalkraft?",
+      "explanation": "Normalkräfte entstehen nur durch Kraftkomponenten in Balkenlängsrichtung. Ohne solche Komponenten ist $N(x) = 0$ entlang des ganzen Balkens.",
+      "image": null,
+      "source": "Skript 6.2, S. 37"
+    },
+    {
+      "id": "statik-162",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Was ergibt die Föppl-Klammer $\\langle x - a \\rangle^0$ für $x > a$?",
+      "answers": [
+        "$x - a$",
+        "1",
+        "0",
+        "$(x-a)^0$ ist nicht definiert"
+      ],
+      "correct": 1,
+      "hint": "Für $x > a$ gilt $\\langle x-a\\rangle^n = (x-a)^n$.",
+      "explanation": "$\\langle x - a\\rangle^n$ ist $0$ für $x < a$ und $(x-a)^n$ für $x > a$. Mit $n = 0$ ergibt sich ein Sprung von 0 auf 1 – damit beschreibt man z. B. den Sprung im Querkraftverlauf an einer Einzelkraft.",
+      "image": null,
+      "source": "Skript 6.4 Föppl-Klammern, S. 42"
+    },
+    {
+      "id": "statik-163",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 3,
+      "question": "Wozu verwendet man Föppl-Klammern?",
+      "answers": [
+        "Nullstäbe in Fachwerken erkennen",
+        "Lagerkräfte grafisch mit maßstäblichem Krafteck bestimmen",
+        "Sprünge und Knicke in einer einzigen Gleichung beschreiben",
+        "Den Schwerpunkt zusammengesetzter Flächen berechnen"
+      ],
+      "correct": 2,
+      "hint": "Die bereichsweise Rechnung ist sehr aufwendig …",
+      "explanation": "Statt den Balken in viele Bereiche aufzuteilen, beschreiben Föppl-Klammern Unstetigkeiten (Sprünge, Knicke) elegant in einer Formel für den ganzen Balken. Das reduziert den Aufwand deutlich.",
+      "image": null,
+      "source": "Skript 6.4 Föppl-Klammern, S. 42"
+    },
+    {
+      "id": "statik-164",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Welchen Wert hat die Föppl-Klammer $\\langle x - 2 \\rangle^2$ an der Stelle $x = 5$?",
+      "solution": 9,
+      "unit": null,
+      "tolerance": 0,
+      "hint": "$x > a$, also normal ausrechnen.",
+      "explanation": "Für $x = 5 > a = 2$: $\\langle 5 - 2\\rangle^2 = 3^2 = 9$. Für $x < 2$ wäre der Wert 0.",
+      "image": null,
+      "source": "Skript 6.4 Föppl-Klammern, S. 42"
+    },
+    {
+      "id": "statik-165",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Wie lautet das Integral $\\int \\langle x - a\\rangle^1\\,\\mathrm{d}x$?",
+      "answers": [
+        "$\\frac{1}{2}\\langle x - a\\rangle^2 + c$",
+        "$2\\,\\langle x - a\\rangle^2 + c$",
+        "$\\langle x - a\\rangle^0 + c$",
+        "$\\langle x - a\\rangle^2 + c$"
+      ],
+      "correct": 0,
+      "hint": "Wie bei normalen Potenzen.",
+      "explanation": "Rechenregel: $\\int \\langle x - a\\rangle^n\\,\\mathrm{d}x = \\frac{1}{n+1}\\langle x - a\\rangle^{n+1} + c$. Für $n = 1$: $\\frac{1}{2}\\langle x-a\\rangle^2 + c$.",
+      "image": null,
+      "source": "Skript 6.4, S. 42; Formelsammlung 8.3"
+    },
+    {
+      "id": "statik-166",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Du bestimmst die Schnittgrößen durch unbestimmte Integration (Variante a). Woraus bestimmst du die Integrationskonstanten?",
+      "answers": [
+        "Aus den Randbedingungen, z. B. $M = 0$ am Loslager",
+        "Sie sind immer null",
+        "Aus der Balkenlänge",
+        "Aus den Lagerkräften, die man vorher berechnet hat"
+      ],
+      "correct": 0,
+      "hint": "Bei Variante b werden die Lagerkräfte vorab berechnet – bei Variante a nicht.",
+      "explanation": "Variante a (unbestimmte Integration): Integrationskonstanten aus den Randbedingungen; die Lagerreaktionen folgen danach aus den Schnittgrößen. Variante b (bestimmte Integration): Lagerreaktionen vorab aus den Gleichgewichtsbedingungen.",
+      "image": null,
+      "source": "Skript 6.3.2 und 6.4, S. 41–44; Formelsammlung 8.4"
+    },
+    {
+      "id": "statik-167",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Wie gehst du bei den Schnittgrößen eines ebenen Rahmens vor?",
+      "answers": [
+        "Alle Ecken als Gelenke behandeln",
+        "Den ganzen Rahmen wie einen einzigen geraden Balken rechnen",
+        "Nur Lagerkräfte – Rahmen haben keine Schnittgrößen",
+        "In Balken zerlegen, lokal rechnen, Schnittgrößen übergeben"
+      ],
+      "correct": 3,
+      "hint": "Jeder Rahmenteil hat seine eigene Achse.",
+      "explanation": "Vorgehen nach Skript: Rahmen in einzelne Balken zerlegen, für jeden ein lokales Bezugssystem definieren, $N_i$, $Q_i$, $M_i$ berechnen und die am Ende eines Balkens wirkenden Schnittreaktionen ins Koordinatensystem des nächsten Balkens übertragen.",
+      "image": null,
+      "source": "Skript 6.5 Schnittreaktionen für ebene Rahmen, S. 45"
+    },
+    {
+      "id": "statik-168",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 5,
+      "question": "Eine Rahmenecke verbindet einen waagrechten und einen senkrechten Balken unter $90^\\circ$ (keine Last an der Ecke). Was wird aus der Normalkraft des waagrechten Balkens im senkrechten Balken?",
+      "answers": [
+        "Sie verschwindet",
+        "Sie wird zum Biegemoment",
+        "Sie bleibt Normalkraft",
+        "Sie wird zur Querkraft"
+      ],
+      "correct": 3,
+      "hint": "Die Kraft ändert ihre Richtung nicht – aber die Balkenachse dreht sich um 90°.",
+      "explanation": "An einer 90°-Ecke vertauschen Normal- und Querkraft ihre Rolle: Was im waagrechten Balken längs zur Achse wirkt (Normalkraft), wirkt im senkrechten Balken quer zur Achse (Querkraft) – und umgekehrt. Das Biegemoment läuft ohne äußeres Moment unverändert um die Ecke.",
+      "image": null,
+      "source": "Skript 6.5 Schnittreaktionen für ebene Rahmen, S. 45"
+    },
+    {
+      "id": "statik-169",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Ein Gerberträger hat ein Gelenk im Feld. Welche Schnittgröße ist im Gelenk immer null (ohne Einzelmoment dort)?",
+      "answers": [
+        "Die Querkraft $Q$",
+        "Das Biegemoment $M$",
+        "Die Normalkraft $N$",
+        "Keine – im Gelenk sind alle Schnittgrößen möglich"
+      ],
+      "correct": 1,
+      "hint": "Was überträgt ein Gelenk nicht?",
+      "explanation": "Ein Gelenk überträgt Kräfte, aber kein Moment. Der Momentenverlauf geht im Gelenk deshalb durch null. Genau diese Zusatzbedingung macht den Gerberträger trotz vier Lagerreaktionen statisch bestimmt.",
+      "image": null,
+      "source": "Skript 3.1.3 und 3.3, S. 20–24"
+    },
+    {
+      "id": "statik-170",
+      "type": "numeric",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 4,
+      "question": "Zwischen $x = 1\\,\\text{m}$ und $x = 3\\,\\text{m}$ ist die Querkraft eines Balkens konstant $Q = 4\\,\\text{kN}$ (keine Einzelmomente). Um wie viel ändert sich das Biegemoment in diesem Bereich?",
+      "solution": 8,
+      "unit": "kNm",
+      "hint": "Aus $M' = Q$ folgt: Die Änderung von $M$ ist die Fläche unter dem Querkraftverlauf.",
+      "explanation": "$\\Delta M = \\int Q\\,\\mathrm{d}x = 4\\,\\text{kN} \\cdot 2\\,\\text{m} = 8\\,\\text{kNm}$. Das Moment steigt in diesem Bereich linear um $8\\,\\text{kNm}$.",
+      "image": null,
+      "source": "Skript 6.3.3, S. 40; Formelsammlung 8.1"
+    },
+    {
+      "id": "statik-171",
+      "type": "mc",
+      "chapter": "Schnittgrößen am Balken",
+      "difficulty": 5,
+      "question": "Ein Einfeldträger mit der Lagerkraft $A$ (links, nach oben) trägt bei $x = a$ eine Einzelkraft $F$ nach unten. Welcher Ausdruck beschreibt die Querkraft im ganzen Balken?",
+      "answers": [
+        "$Q(x) = A - F\\,\\langle x - a\\rangle^0$",
+        "$Q(x) = A\\,x - F\\,\\langle x - a\\rangle^0$",
+        "$Q(x) = A - F\\,\\langle x - a\\rangle^1$",
+        "$Q(x) = A + F\\,\\langle x - a\\rangle^0$"
+      ],
+      "correct": 0,
+      "hint": "Die Querkraft springt an der Kraft um $F$ nach unten.",
+      "explanation": "Links der Kraft gilt $Q = A$, rechts davon $Q = A - F$. Den Sprung beschreibt $\\langle x - a\\rangle^0$ (0 vor, 1 nach der Stelle $a$). Integriert man, folgt $M(x) = A\\,x - F\\,\\langle x - a\\rangle^1$ – mit dem Knick unter der Kraft.",
+      "image": null,
+      "source": "Skript 6.4 Föppl-Klammern, S. 42–44"
+    },
+    {
+      "id": "statik-172",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 1,
+      "question": "Was kann eine ideal glatte Oberfläche übertragen?",
+      "answers": [
+        "Nur Kräfte tangential entlang der Oberfläche",
+        "Kräfte in jede Richtung",
+        "Keine Kräfte",
+        "Nur Kräfte senkrecht zur Oberfläche"
+      ],
+      "correct": 3,
+      "hint": "Ohne Rauheit gibt es nichts, woran sich etwas „verhaken“ kann.",
+      "explanation": "Glatte Oberflächen übertragen nur Normalkräfte. Reale, raue Oberflächen können zusätzlich Tangentialkräfte (Reibungskräfte) übertragen.",
+      "image": null,
+      "source": "Skript 7.1 Grundlagen, S. 46"
+    },
+    {
+      "id": "statik-173",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 1,
+      "question": "Welche Bedingung gilt beim Haften?",
+      "answers": [
+        "$|R| \\ge \\mu_0\\,N$",
+        "$|R| = \\mu_0\\,N$",
+        "$|R| = \\mu\\,N$",
+        "$|R| \\le \\mu_0\\,N$"
+      ],
+      "correct": 3,
+      "hint": "Beim Haften ist die Reibungskraft nur nach oben begrenzt.",
+      "explanation": "Haften: $|R| \\le \\mu_0\\,N$ (Haftbedingung). Die Haftreibungskraft kann jeden Wert bis zur Grenze $\\mu_0\\,N$ annehmen. Gleiten: $|R| = \\mu\\,N$ (Reibungsgesetz).",
+      "image": null,
+      "source": "Skript 7.2 Coulomb’sches Reibgesetz, S. 47; Formelsammlung 9.1"
+    },
+    {
+      "id": "statik-174",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 3,
+      "question": "Wie bestimmt man die Haftreibungskraft?",
+      "answers": [
+        "Immer mit $R = \\mu_0\\,N$, sobald der Körper ruht",
+        "Aus der Geschwindigkeit und der Masse des Körpers",
+        "Aus dem Gleichgewicht – $\\mu_0\\,N$ ist nur die Grenze",
+        "Immer mit $R = \\mu\\,N$, weil $\\mu < \\mu_0$ ist"
+      ],
+      "correct": 2,
+      "hint": "Ein typischer Fehler: $R = \\mu_0 N$ einfach einsetzen.",
+      "explanation": "Beim Haften ist die Reibungskraft eine Reaktionskraft: Sie stellt sich so ein, dass Gleichgewicht herrscht, und folgt aus den Gleichgewichtsbedingungen. Das Reibgesetz $|R| \\le \\mu_0 N$ sagt nur, bis wohin Haften möglich ist. Beim Gleiten dagegen gilt $R = \\mu N$.",
+      "image": null,
+      "source": "Skript 7.2, S. 47; Formelsammlung 9.1 (Hinweise)"
+    },
+    {
+      "id": "statik-175",
+      "type": "numeric",
+      "chapter": "Reibung",
+      "difficulty": 3,
+      "question": "Eine Kiste ($G = 500\\,\\text{N}$) steht auf dem Boden ($\\mu_0 = 0{,}4$). Du drückst waagrecht mit $150\\,\\text{N}$, und sie bleibt stehen. Wie groß ist die Reibungskraft?",
+      "solution": 150,
+      "unit": "N",
+      "hint": "Prüfe zuerst, ob die Kiste haftet. Wenn ja: Gleichgewicht – nicht $\\mu_0 N$!",
+      "explanation": "Grenze: $\\mu_0\\,N = 0{,}4 \\cdot 500\\,\\text{N} = 200\\,\\text{N} > 150\\,\\text{N}$, die Kiste haftet. Aus dem Gleichgewicht folgt $R = 150\\,\\text{N}$ – nicht $200\\,\\text{N}$!",
+      "image": null,
+      "source": "Skript 7.2, S. 47"
+    },
+    {
+      "id": "statik-176",
+      "type": "numeric",
+      "chapter": "Reibung",
+      "difficulty": 2,
+      "question": "Eine Kiste ($G = 500\\,\\text{N}$) steht auf ebenem Boden ($\\mu_0 = 0{,}4$). Ab welcher waagrechten Kraft beginnt sie zu rutschen?",
+      "solution": 200,
+      "unit": "N",
+      "hint": "Grenzfall des Haftens.",
+      "explanation": "Auf ebenem Boden ist $N = G$. Grenzfall: $F = \\mu_0\\,N = 0{,}4 \\cdot 500\\,\\text{N} = 200\\,\\text{N}$.",
+      "image": null,
+      "source": "Skript 7.2, S. 47"
+    },
+    {
+      "id": "statik-177",
+      "type": "numeric",
+      "chapter": "Reibung",
+      "difficulty": 2,
+      "question": "Eine Kiste ($G = 800\\,\\text{N}$) wird mit konstanter Geschwindigkeit über ebenen Boden geschoben ($\\mu = 0{,}3$). Wie groß ist die Reibungskraft?",
+      "solution": 240,
+      "unit": "N",
+      "hint": "Die Kiste gleitet – welches Gesetz gilt?",
+      "explanation": "Beim Gleiten gilt das Reibungsgesetz: $R = \\mu\\,N = 0{,}3 \\cdot 800\\,\\text{N} = 240\\,\\text{N}$. Die Reibungskraft wirkt entgegen der Bewegung.",
+      "image": null,
+      "source": "Skript 7.2, S. 47; Formelsammlung 9.1"
+    },
+    {
+      "id": "statik-178",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 1,
+      "question": "Was ist in der Regel größer: der Haftreibungskoeffizient $\\mu_0$ oder der Gleitreibungskoeffizient $\\mu$?",
+      "answers": [
+        "Das hängt nur von der Normalkraft ab",
+        "$\\mu$",
+        "$\\mu_0$",
+        "Beide sind immer gleich"
+      ],
+      "correct": 2,
+      "hint": "Ist es schwerer, einen Schrank loszuschieben oder ihn weiterzuschieben?",
+      "explanation": "In der Regel gilt $\\mu_0 > \\mu$: Einen Körper loszureißen braucht mehr Kraft, als ihn in Bewegung zu halten.",
+      "image": null,
+      "source": "Skript 7.2, S. 48"
+    },
+    {
+      "id": "statik-179",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 3,
+      "question": "Wie unterscheidet sich die Reibungskraft beim Haften von der beim Gleiten?",
+      "answers": [
+        "Beim Gleiten gibt es keine Reibungskraft",
+        "Haften: Reaktionskraft, Gleiten: eingeprägte Kraft",
+        "Haften: eingeprägte Kraft, Gleiten: Reaktionskraft",
+        "Es gibt keinen Unterschied, beide sind gleich groß"
+      ],
+      "correct": 1,
+      "hint": "Haften: $v_\\text{rel} = 0$. Gleiten: $v_\\text{rel} \\neq 0$.",
+      "explanation": "Haften: keine Relativbewegung, die Reibungskraft ist Reaktionskraft (aus Gleichgewicht). Gleiten: Die Kontaktpunkte bewegen sich gegeneinander, die Reibungskraft ist eine eingeprägte Kraft, wirkt entgegen der Relativbewegung und folgt aus dem Reibgesetz.",
+      "image": null,
+      "source": "Skript 7.2, S. 47"
+    },
+    {
+      "id": "statik-180",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 4,
+      "question": "Ein Rad rollt, ohne durchzurutschen. Welcher Reibungszustand liegt im Kontaktpunkt vor?",
+      "answers": [
+        "Haften",
+        "Gleiten",
+        "Keine Reibung",
+        "Seilreibung"
+      ],
+      "correct": 0,
+      "hint": "Wie groß ist die Relativgeschwindigkeit im Kontaktpunkt beim reinen Rollen?",
+      "explanation": "Beim Rollen ohne Rutschen ist die Relativgeschwindigkeit im Kontaktpunkt null ($v_\\text{rel} = 0$) – das zählt wie Haften. Deshalb können Reifen große Kräfte übertragen, solange sie nicht durchdrehen.",
+      "image": null,
+      "source": "Skript 7.2, S. 47 (Haften / Rollen)"
+    },
+    {
+      "id": "statik-181",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 2,
+      "question": "Welche Paarung hat laut Tabelle im Skript (trocken) die kleinste Haftreibung?",
+      "answers": [
+        "Holz – Holz",
+        "Leder – Metall",
+        "Gummi – Asphalt",
+        "Stahl – Eis"
+      ],
+      "correct": 3,
+      "hint": "Denk an Schlittschuhe.",
+      "explanation": "Stahl – Eis: $\\mu_0 \\approx 0{,}03$. Zum Vergleich: Gummi – Asphalt $0{,}8$, Leder – Metall $0{,}6$, Holz – Holz $0{,}5$.",
+      "image": null,
+      "source": "Skript 7.2 (Tabelle), S. 48"
+    },
+    {
+      "id": "statik-182",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 4,
+      "question": "Wann haftet ein Körper nach dem Bild des Reibungskegels?",
+      "answers": [
+        "Wenn die Normalkraft null ist",
+        "Wenn die Resultierende innerhalb des Reibungskegels liegt",
+        "Wenn der Kegel senkrecht zur Kontaktfläche steht",
+        "Wenn die Resultierende außerhalb des Reibungskegels liegt"
+      ],
+      "correct": 1,
+      "hint": "Der halbe Öffnungswinkel des Kegels ist der Haftungswinkel $\\rho_0$ mit $\\tan\\rho_0 = \\mu_0$.",
+      "explanation": "Der Reibungskegel ist ein Kreiskegel mit Achse senkrecht zur Berührungsebene und halbem Öffnungswinkel $\\rho_0$ ($\\tan\\rho_0 = \\mu_0$). Liegt die Resultierende innerhalb, ist $|R|/N < \\mu_0$: Der Körper haftet.",
+      "image": null,
+      "source": "Skript 7.2 Reibungskegel, S. 48"
+    },
+    {
+      "id": "statik-183",
+      "type": "numeric",
+      "chapter": "Reibung",
+      "difficulty": 4,
+      "question": "Ein Klotz liegt auf einer schiefen Ebene ($\\mu_0 = 0{,}5$). Bei welchem Neigungswinkel beginnt er gerade zu rutschen?",
+      "solution": 26.565,
+      "unit": "°",
+      "hint": "Am Grenzwinkel gilt $\\tan\\alpha = \\mu_0$.",
+      "explanation": "Hangabtrieb $G \\sin\\alpha$, Normalkraft $G \\cos\\alpha$. Grenzfall: $G \\sin\\alpha = \\mu_0\\,G \\cos\\alpha \\Rightarrow \\tan\\alpha = \\mu_0 = 0{,}5 \\Rightarrow \\alpha \\approx 26{,}6^\\circ$. Das Gewicht kürzt sich heraus – es ist genau der Haftungswinkel $\\rho_0$.",
+      "image": null,
+      "source": "Skript 7.2 (Haftungswinkel), S. 48"
+    },
+    {
+      "id": "statik-184",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 4,
+      "question": "Du rechnest eine Aufgabe mit Kontakt und erhältst eine Normalkraft $N < 0$. Was bedeutet das?",
+      "answers": [
+        "Die Reibungskraft zeigt in die Gegenrichtung",
+        "Der Körper beginnt zu rutschen",
+        "Der Kontakt löst sich – der Körper hebt ab",
+        "Das ist normal und ohne Bedeutung"
+      ],
+      "correct": 2,
+      "hint": "Eine Kontaktkraft kann nur drücken.",
+      "explanation": "Die Normalkraft an einer Berührstelle ist eine Druckkraft ($N \\ge 0$). Ein negatives Ergebnis heißt, dass der Kontakt so nicht existiert: Der Körper hebt ab. Die Annahme „Kontakt“ war falsch.",
+      "image": null,
+      "source": "Skript 7.1 Grundlagen, S. 46"
+    },
+    {
+      "id": "statik-185",
+      "type": "numeric",
+      "chapter": "Reibung",
+      "difficulty": 4,
+      "question": "Ein Seil ist um einen Poller geschlungen (Umschlingungswinkel $\\varphi = \\pi$, $\\mu_0 = 0{,}3$). Auf der einen Seite zieht $S_1 = 100\\,\\text{N}$. Wie groß darf die Kraft $S_2$ auf der anderen Seite höchstens sein, ohne dass das Seil rutscht?",
+      "solution": 256.63,
+      "unit": "N",
+      "hint": "Euler-Eytelwein: $S_2 \\le S_1\\,e^{\\mu_0\\,\\varphi}$.",
+      "explanation": "$S_2 \\le S_1\\,e^{\\mu_0\\,\\varphi} = 100\\,\\text{N} \\cdot e^{0{,}3\\pi} \\approx 100\\,\\text{N} \\cdot 2{,}566 \\approx 257\\,\\text{N}$.",
+      "image": null,
+      "source": "Skript 7.3 Seilreibung, S. 49; Formelsammlung 9.2"
+    },
+    {
+      "id": "statik-186",
+      "type": "numeric",
+      "chapter": "Reibung",
+      "difficulty": 5,
+      "question": "Ein Seemann hält eine Last von $1000\\,\\text{N}$, indem er das Seil zweimal ganz um einen Poller schlingt ($\\varphi = 4\\pi$, $\\mu_0 = 0{,}25$). Mit welcher Kraft muss er mindestens ziehen?",
+      "solution": 43.21,
+      "unit": "N",
+      "hint": "Er hält auf der „schwachen“ Seite: $S_\\text{halten} \\ge S_\\text{Last}\\,e^{-\\mu_0\\,\\varphi}$.",
+      "explanation": "$S \\ge 1000\\,\\text{N} \\cdot e^{-0{,}25 \\cdot 4\\pi} = 1000\\,\\text{N} \\cdot e^{-\\pi} \\approx 43{,}2\\,\\text{N}$. Zwei Wicklungen reichen, um mit wenig Kraft eine große Last zu halten.",
+      "image": null,
+      "source": "Skript 7.3 Seilreibung, S. 49; Formelsammlung 9.2"
+    },
+    {
+      "id": "statik-187",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 5,
+      "question": "Wovon hängt das Kraftverhältnis bei der Seilreibung (Euler-Eytelwein) NICHT ab?",
+      "answers": [
+        "Vom Umschlingungswinkel $\\varphi$",
+        "Davon, ob das Seil haftet oder rutscht",
+        "Vom Radius des Pollers",
+        "Vom Haftreibungskoeffizienten $\\mu_0$"
+      ],
+      "correct": 2,
+      "hint": "Schau dir die Formel $S_2 \\le S_1\\,e^{\\mu_0\\varphi}$ genau an.",
+      "explanation": "In $S_1\\,e^{-\\mu_0\\varphi} \\le S_2 \\le S_1\\,e^{\\mu_0\\varphi}$ kommen nur $\\mu_0$, $\\varphi$ und $S_1$ vor – der Radius nicht. Ein dicker und ein dünner Poller halten bei gleichem Winkel gleich gut.",
+      "image": null,
+      "source": "Skript 7.3 Seilreibung, S. 49"
+    },
+    {
+      "id": "statik-188",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 5,
+      "question": "Du verdoppelst bei der Seilreibung den Umschlingungswinkel. Was passiert mit dem maximalen Kraftverhältnis $S_2/S_1$?",
+      "answers": [
+        "Es halbiert sich",
+        "Es bleibt gleich",
+        "Es verdoppelt sich",
+        "Es wird quadriert"
+      ],
+      "correct": 3,
+      "hint": "$e^{\\mu_0 \\cdot 2\\varphi} = \\left(e^{\\mu_0\\varphi}\\right)^{?}$",
+      "explanation": "$e^{\\mu_0 \\cdot 2\\varphi} = \\left(e^{\\mu_0\\varphi}\\right)^2$. War das Verhältnis z. B. 3, wird es 9. Deshalb wirken schon wenige zusätzliche Wicklungen so stark.",
+      "image": null,
+      "source": "Skript 7.3 Seilreibung, S. 49"
+    },
+    {
+      "id": "statik-189",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 4,
+      "question": "Du ziehst eine Kiste mit einem Seil schräg nach oben statt waagrecht. Was passiert mit der maximal möglichen Haftreibungskraft?",
+      "answers": [
+        "Sie wird größer, weil die Seilkraft größer ist",
+        "Sie bleibt gleich, weil sich das Gewicht nicht ändert",
+        "Sie wird kleiner, weil die Normalkraft kleiner wird",
+        "Sie wird null"
+      ],
+      "correct": 2,
+      "hint": "Die Grenze ist $\\mu_0\\,N$. Wie groß ist $N$ jetzt?",
+      "explanation": "Die senkrechte Komponente der Seilkraft hebt die Kiste teilweise an: $N = G - F \\sin\\alpha$. Damit sinkt auch die Haftgrenze $\\mu_0\\,N$ – schräg nach oben lässt sich die Kiste leichter losziehen.",
+      "image": null,
+      "source": "Skript 7.2 Coulomb’sches Reibgesetz, S. 47"
+    },
+    {
+      "id": "statik-190",
+      "type": "mc",
+      "chapter": "Reibung",
+      "difficulty": 5,
+      "question": "Eine Leiter lehnt an einer glatten Wand und steht auf rauem Boden. Welche Aussage stimmt?",
+      "answers": [
+        "Am Boden wirkt keine Reibung, weil die Leiter ruht",
+        "Die Haftreibung am Boden zeigt zur Wand hin",
+        "An der Wand hält eine Reibungskraft die Leiter nach oben",
+        "Die Haftreibung am Boden zeigt von der Wand weg"
+      ],
+      "correct": 1,
+      "hint": "Die glatte Wand kann nur eine horizontale Kraft übertragen. Was hält horizontal dagegen?",
+      "explanation": "Die glatte Wand überträgt nur eine Normalkraft und drückt die Leiter von der Wand weg. Für das horizontale Gleichgewicht muss die Haftreibung am Fuß zur Wand hin zeigen. Die Leiter steht, solange diese Reibungskraft höchstens $\\mu_0\\,N$ beträgt.",
+      "image": null,
+      "source": "Skript 7.1 und 7.2, S. 46–48"
+    }
+  ]
 }
