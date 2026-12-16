@@ -88,3 +88,30 @@ export async function loadAppData(): Promise<AppData> {
 
   return { subjects: data, globalIssues }
 }
+
+/**
+ * Loads all data files once more through the service worker, so they are cached for offline use
+ * right after the app was installed (the very first start loads them before the worker exists).
+ */
+export async function warmDataCache(): Promise<void> {
+  const sw = navigator.serviceWorker
+  if (!sw) return
+  if (!sw.controller) {
+    // the new worker takes control of the page right after its installation (clientsClaim)
+    await new Promise<void>((resolve) => {
+      const done = () => {
+        clearTimeout(timer)
+        resolve()
+      }
+      const timer = setTimeout(done, 5000)
+      sw.addEventListener('controllerchange', done, { once: true })
+    })
+    if (!sw.controller) return
+  }
+  const subjects = await fetchJson('subjects.json')
+  if (subjects.kind !== 'ok' || !Array.isArray(subjects.json)) return
+  const ids = subjects.json
+    .map((s: unknown) => (s && typeof s === 'object' && 'id' in s ? (s as { id: unknown }).id : null))
+    .filter((id): id is string => typeof id === 'string')
+  await Promise.all(ids.map((id) => fetchJson(questionFilePath(id))))
+}

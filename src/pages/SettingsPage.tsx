@@ -1,14 +1,17 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Check, ChevronLeft, Settings as SettingsIcon } from '../components/icons.tsx'
+import { Check, ChevronLeft, Info, Settings as SettingsIcon, Volume } from '../components/icons.tsx'
 import { useAppData } from '../data/useAppData.ts'
 import { useSettings } from '../data/useSettings.ts'
+import { useSoundEnabled } from '../data/useSound.ts'
 import { useToday } from '../data/useProgress.ts'
 import { updateSettings } from '../db/repo.ts'
 import { DEFAULT_GRADE_SCALE, formatGrade, GRADES, isValidGradeScale, MINUTE_OPTIONS } from '../lib/exam.ts'
 import { examCountdown } from '../lib/motivation.ts'
 import { formatNumber } from '../lib/numbers.ts'
+import { isStandalone } from '../lib/install.ts'
 import { NEW_PER_DAY_MAX, NEW_PER_DAY_MIN, type Settings } from '../lib/settings.ts'
+import { playSound, setSoundEnabled } from '../lib/sound.ts'
 import { useSync } from '../sync/useSync.ts'
 
 const save = (change: Partial<Settings>) => {
@@ -52,7 +55,91 @@ export function SettingsPage() {
           </Section>
         </>
       )}
+      <Section title="Töne">
+        <SoundSetting />
+      </Section>
+      <AppInfo />
     </main>
+  )
+}
+
+function SoundSetting() {
+  const enabled = useSoundEnabled()
+  return (
+    <div className="space-y-3">
+      <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4">
+        <span>
+          <span className="flex items-center gap-2 font-medium">
+            <Volume size={18} className="text-slate-500" /> Töne abspielen
+          </span>
+          <span className="block text-sm text-slate-500 dark:text-slate-400">
+            Dezente eigene Töne beim Einloggen, bei richtigen und falschen Antworten, Jokern und Abzeichen. Gilt nur für
+            dieses Gerät.
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          className="peer sr-only"
+          checked={enabled}
+          onChange={(e) => {
+            setSoundEnabled(e.target.checked)
+            if (e.target.checked) playSound('right')
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="relative h-8 w-14 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-accent-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-500 after:absolute after:top-1 after:left-1 after:size-6 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-6 dark:bg-slate-700 dark:peer-checked:bg-accent-500"
+        />
+      </label>
+      {enabled && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-slate-500 dark:text-slate-400">Probehören:</span>
+          {(
+            [
+              ['right', 'Richtig'],
+              ['wrong', 'Falsch'],
+              ['joker', 'Joker'],
+              ['win', 'Gewinn'],
+            ] as const
+          ).map(([name, label]) => (
+            <button
+              key={name}
+              type="button"
+              className="chip border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              onClick={() => playSound(name)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {enabled && (
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Nichts zu hören? Lauter stellen und auf dem iPhone den Stummschalter prüfen.
+        </p>
+      )}
+    </div>
+  )
+}
+
+const buildDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' })
+
+function AppInfo() {
+  const installed = isStandalone()
+  return (
+    <section
+      className="mt-8 flex items-start gap-3 px-1 text-sm text-slate-500 dark:text-slate-400"
+      aria-label="Über die App"
+    >
+      <Info size={18} className="mt-0.5 shrink-0" />
+      <p>
+        Version {__APP_VERSION__} vom {buildDate.format(new Date(__BUILD_DATE__))}
+        <br />
+        {installed ? 'Läuft als App vom Home-Bildschirm.' : 'Läuft im Browser.'} Fragen und App funktionieren nach dem
+        ersten Start auch offline.
+      </p>
+    </section>
   )
 }
 

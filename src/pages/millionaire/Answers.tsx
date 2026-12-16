@@ -43,7 +43,7 @@ export function McAnswers({ state, item, onSelect }: McAnswersProps) {
             data-state={st}
             data-answer-index={answerIndex}
             className={`answer hex-frame flex w-full text-left transition-[filter,opacity] duration-300 ${
-              st === 'locked' ? 'animate-lock-pulse' : ''
+              st === 'locked' ? 'animate-lock-pulse' : st === 'wrong' ? 'animate-shake' : ''
             } ${st === 'right' && missed ? 'animate-blink' : ''} ${state.phase === 'answering' && !removed ? 'hover:brightness-125' : ''}`}
           >
             <span className="hex-fill flex min-h-14 flex-1 items-center gap-3 px-7 py-3 text-lg leading-snug sm:min-h-16">
@@ -121,7 +121,9 @@ export function NumericAnswer({ state, item, onLock }: NumericAnswerProps) {
         </button>
         <div
           data-state={frameState}
-          className={`answer hex-frame flex-1 ${frameState === 'locked' ? 'animate-lock-pulse' : ''}`}
+          className={`answer hex-frame flex-1 ${
+            frameState === 'locked' ? 'animate-lock-pulse' : frameState === 'wrong' ? 'animate-shake' : ''
+          }`}
         >
           <div className="hex-fill flex min-h-16 items-center gap-3 px-7">
             <input

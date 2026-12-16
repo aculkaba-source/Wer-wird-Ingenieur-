@@ -5,10 +5,12 @@ import { QuestionImage } from '../../components/QuestionImage.tsx'
 import { AnswerText } from '../../components/QuestionReview.tsx'
 import { Cross, Ladder } from '../../components/icons.tsx'
 import { saveGame } from '../../db/repo.ts'
+import { celebrate } from '../../lib/confetti.ts'
 import { audienceEstimate, audienceVote, fiftyFifty, type JokerKind } from '../../lib/jokers.ts'
 import { isSafetyStage, prizeForStage, MAX_STAGES } from '../../lib/millionaire.ts'
 import { formatEuro } from '../../lib/numbers.ts'
 import type { McQuestion, NumericQuestion, Subject } from '../../lib/schema.ts'
+import { playSound } from '../../lib/sound.ts'
 import { McAnswers, NumericAnswer } from './Answers.tsx'
 import { currentPrize, gameReducer, initGame, isLastQuestion, type PlayedQuestion } from './gameState.ts'
 import { JokerBar } from './JokerBar.tsx'
@@ -46,6 +48,18 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
     const t = setTimeout(() => dispatch({ type: 'reveal' }), SUSPENSE_MS)
     return () => clearTimeout(t)
   }, [state.phase])
+
+  // sounds (if switched on) and confetti for the million
+  const lastCorrect = state.log.at(-1)?.correct === true
+  useEffect(() => {
+    if (state.phase === 'locked') playSound('lock')
+    if (state.phase !== 'revealed') return
+    if (!lastCorrect) playSound('wrong')
+    else if (state.outcome === 'won') {
+      playSound('win')
+      celebrate()
+    } else playSound('right')
+  }, [state.phase, state.outcome, lastCorrect])
 
   // show the explanation after the reveal, start each new question at the top
   useEffect(() => {
@@ -90,6 +104,7 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
 
   const applyJoker = useCallback(
     (joker: JokerKind) => {
+      playSound('joker')
       if (joker === 'fiftyFifty' && q.type === 'mc') dispatch({ type: 'fiftyFifty', removed: fiftyFifty(q.correct) })
       if (joker === 'phone') dispatch({ type: 'phone' })
       if (joker === 'audience') {
@@ -297,7 +312,12 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
         </main>
 
         <aside className="hidden w-60 shrink-0 wide:block">
-          <MoneyLadder stages={stages} current={state.index} reached={state.index + (wasRight ? 1 : 0)} />
+          <MoneyLadder
+            stages={stages}
+            current={state.index}
+            reached={state.index + (wasRight ? 1 : 0)}
+            justReached={wasRight ? state.index + 1 : undefined}
+          />
         </aside>
       </div>
 
@@ -323,7 +343,12 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
                 <Cross size={20} />
               </button>
             </div>
-            <MoneyLadder stages={stages} current={state.index} reached={state.index + (wasRight ? 1 : 0)} />
+            <MoneyLadder
+              stages={stages}
+              current={state.index}
+              reached={state.index + (wasRight ? 1 : 0)}
+              justReached={wasRight ? state.index + 1 : undefined}
+            />
           </div>
         </div>
       )}
