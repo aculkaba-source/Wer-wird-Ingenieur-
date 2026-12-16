@@ -8,8 +8,8 @@ import { useSync } from '../sync/useSync.ts'
 export function SyncPage() {
   const sync = useSync()
   const active = ['syncing', 'synced', 'offline', 'error'].includes(sync.status)
-  // the email is stored once an account is attached to this device
-  const signedIn = active && sync.email !== null
+  // the email is stored once an account is attached to this device (guests have none)
+  const signedIn = active && (sync.email !== null || sync.guest)
 
   return (
     <main className="safe-page mx-auto max-w-xl">
@@ -141,6 +141,13 @@ function SignInForm() {
           Dein Konto legst du einmal in Supabase an (README, „Login und Sync einrichten“). Beim ersten Anmelden auf
           einem Gerät wird der bisherige Lernstand dieses Geräts in dein Konto übernommen.
         </p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Kein Konto? In der{' '}
+          <Link to="/bestenliste" className="font-medium text-accent-700 underline dark:text-accent-300">
+            Bestenliste
+          </Link>{' '}
+          kannst du auch ohne Anmeldung mitmachen.
+        </p>
         <button type="submit" className="btn-primary w-full sm:w-auto" disabled={busy}>
           {busy ? 'Wird angemeldet …' : 'Anmelden'}
         </button>
@@ -158,9 +165,10 @@ function SignInForm() {
 }
 
 function SignedIn() {
-  const { status, email, lastSyncAt, pending, error, syncNow, signOut } = useSync()
-  const [confirm, setConfirm] = useState<'none' | 'ask' | 'force'>('none')
+  const { status, email, guest, lastSyncAt, pending, error, syncNow, signOut, deleteAccount } = useSync()
+  const [confirm, setConfirm] = useState<'none' | 'ask' | 'force' | 'delete'>('none')
   const [busy, setBusy] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const statusText =
     status === 'syncing'
@@ -180,6 +188,18 @@ function SignedIn() {
     setConfirm(done ? 'none' : 'force')
   }
 
+  const doDelete = async () => {
+    setBusy(true)
+    setDeleteError(null)
+    try {
+      await deleteAccount(false)
+    } catch (e) {
+      setDeleteError(e instanceof Error ? e.message : 'Das Konto konnte nicht gelöscht werden.')
+      setBusy(false)
+      setConfirm('none')
+    }
+  }
+
   return (
     <section className="card mt-6 space-y-4" aria-labelledby="account-title">
       <div className="flex items-start gap-3">
@@ -195,9 +215,16 @@ function SignedIn() {
         )}
         <div className="min-w-0">
           <h2 id="account-title" className="text-lg font-bold">
-            Angemeldet
+            {guest ? 'Gastkonto' : 'Angemeldet'}
           </h2>
-          <p className="break-all text-slate-600 dark:text-slate-300">{email}</p>
+          {guest ? (
+            <p className="text-slate-600 dark:text-slate-300">
+              Du spielst als Gast in der Bestenliste mit. Dein Lernstand wird in deinem Gastkonto gesichert – es gilt
+              nur für diese App auf diesem Gerät.
+            </p>
+          ) : (
+            <p className="break-all text-slate-600 dark:text-slate-300">{email}</p>
+          )}
         </div>
       </div>
       <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60" aria-live="polite">
@@ -212,13 +239,51 @@ function SignedIn() {
         <button type="button" className="btn-primary" disabled={status === 'syncing'} onClick={() => void syncNow()}>
           Jetzt synchronisieren
         </button>
-        <button type="button" className="btn-secondary" disabled={busy} onClick={() => setConfirm('ask')}>
-          Abmelden
-        </button>
+        {guest ? (
+          // a guest cannot sign in again: leaving and deleting live in the leaderboard
+          <Link to="/bestenliste" className="btn-secondary">
+            Zur Bestenliste
+          </Link>
+        ) : (
+          <button type="button" className="btn-secondary" disabled={busy} onClick={() => setConfirm('ask')}>
+            Abmelden
+          </button>
+        )}
       </div>
 
+      {!guest && (
+        <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
+          <button
+            type="button"
+            className="-ml-2 min-h-11 rounded-lg px-2 text-sm font-medium text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40"
+            disabled={busy}
+            onClick={() => setConfirm('delete')}
+          >
+            Konto löschen …
+          </button>
+          {deleteError && (
+            <p role="alert" className="mt-1 text-sm text-red-700 dark:text-red-300">
+              {deleteError}
+            </p>
+          )}
+        </div>
+      )}
+
       <ConfirmDialog
-        open={confirm !== 'none'}
+        open={confirm === 'delete'}
+        variant="danger"
+        title="Konto endgültig löschen?"
+        confirmLabel={busy ? 'Einen Moment …' : 'Endgültig löschen'}
+        onCancel={() => setConfirm('none')}
+        onConfirm={() => void doDelete()}
+      >
+        Dein Konto, dein Eintrag in der Bestenliste und dein gesamter Lernstand werden gelöscht – auf dem Server und auf
+        diesem Gerät. Das lässt sich nicht rückgängig machen. Ein neues Konto mit E-Mail-Adresse lässt sich nur im
+        Supabase-Dashboard anlegen.
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={confirm === 'ask' || confirm === 'force'}
         title={confirm === 'force' ? 'Nicht alles ist hochgeladen' : 'Abmelden?'}
         confirmLabel={busy ? 'Einen Moment …' : confirm === 'force' ? 'Trotzdem abmelden' : 'Abmelden'}
         cancelLabel="Angemeldet bleiben"

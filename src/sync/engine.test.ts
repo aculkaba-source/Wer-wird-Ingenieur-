@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { AppDatabase, LOCAL_USER } from '../db/db.ts'
 import { getKonto, recordAnswer, saveGame } from '../db/repo.ts'
-import { attachUser, clearLocalState, getSyncMeta, PAGE_SIZE, pendingChanges, syncOnce } from './engine.ts'
+import { attachUser, clearLocalState, detachUser, getSyncMeta, PAGE_SIZE, pendingChanges, syncOnce } from './engine.ts'
 import { FakeRemote } from './fakeRemote.ts'
 
 const USER = '11111111-1111-1111-1111-111111111111'
@@ -186,5 +186,21 @@ describe('changing accounts', () => {
     expect(await getKonto(ipad)).toBe(0)
     expect(await ipad.cardProgress.count()).toBe(0)
     expect((await getSyncMeta(ipad)).userId).toBeNull()
+  })
+
+  it('keeps the learning state when a guest account is deleted, and takes it over again on joining', async () => {
+    await learn(ipad, 'demo-001', true, 100, day(15))
+    await attachUser(ipad, OTHER, null, true)
+    expect((await getSyncMeta(ipad)).guest).toBe(true)
+    await syncOnce(ipad, remote)
+    await learn(ipad, 'demo-002', false, 0, day(15))
+    await detachUser(ipad)
+    expect(await pendingChanges(ipad)).toBe(0)
+    expect((await getSyncMeta(ipad)).userId).toBeNull()
+    expect(await ipad.cardProgress.count()).toBe(2)
+    expect(await getKonto(ipad)).toBe(100)
+    // a new guest account gets everything
+    await attachUser(ipad, USER, null, true)
+    expect(await pendingChanges(ipad)).toBe(3)
   })
 })

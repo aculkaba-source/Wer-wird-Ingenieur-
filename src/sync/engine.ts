@@ -42,16 +42,27 @@ const newer = (a: string, b: string): boolean => Date.parse(a) > Date.parse(b)
  * - first sign-in on this device: everything stored locally is uploaded to the account;
  * - local state of a different account is removed first (it is stored in that account).
  */
-export async function attachUser(db: AppDatabase, userId: string, email: string | null): Promise<void> {
+export async function attachUser(db: AppDatabase, userId: string, email: string | null, guest = false): Promise<void> {
   await db.transaction('rw', [db.meta, db.outbox, db.cardProgress, db.gameResults, db.userStats], async () => {
     const meta = await getSyncMeta(db)
     if (meta.userId === userId) {
-      if (meta.email !== email) await db.meta.put({ ...meta, email })
+      if (meta.email !== email || (meta.guest ?? false) !== guest) await db.meta.put({ ...meta, email, guest })
       return
     }
     if (meta.userId !== null) await clearLocalState(db)
     else await queueEverything(db)
-    await db.meta.put({ ...EMPTY_META, userId, email })
+    await db.meta.put({ ...EMPTY_META, userId, email, guest })
+  })
+}
+
+/**
+ * Keeps the learning state on this device but forgets the account (after a guest account was
+ * deleted on the server). A later sign-in takes the local state over like the first one.
+ */
+export async function detachUser(db: AppDatabase): Promise<void> {
+  await db.transaction('rw', [db.meta, db.outbox], async () => {
+    await db.outbox.clear()
+    await db.meta.delete('sync')
   })
 }
 

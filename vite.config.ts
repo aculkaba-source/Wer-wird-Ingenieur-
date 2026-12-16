@@ -92,7 +92,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     // learning days depend on local time: test in Luca's time zone, daylight saving included
     env: { TZ: 'Europe/Berlin' },
   },

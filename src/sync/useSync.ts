@@ -10,6 +10,10 @@ export interface SyncContextValue {
   status: SyncStatus
   /** e-mail address of the signed-in account */
   email: string | null
+  /** id of the account the local learning state belongs to */
+  userId: string | null
+  /** signed in with a friend's anonymous guest account (only on this device) */
+  guest: boolean
   /** ISO timestamp of the last completed sync */
   lastSyncAt: string | null
   /** local changes that are not uploaded yet */
@@ -24,6 +28,16 @@ export interface SyncContextValue {
    * Returns false, without signing out, if changes could not be uploaded and force is not set.
    */
   signOut: (force?: boolean) => Promise<boolean>
+  /**
+   * Joins the leaderboard. Without a signed-in account, an anonymous guest account is created
+   * first (only if code and nickname are accepted). Throws an Error with a German message.
+   */
+  joinLeaderboard: (code: string, nickname: string) => Promise<void>
+  /**
+   * Deletes the account with all its data on the server and signs out. keepLocalData keeps the
+   * learning state on this device (a friend leaving the leaderboard).
+   */
+  deleteAccount: (keepLocalData: boolean) => Promise<void>
 }
 
 export const SyncContext = createContext<SyncContextValue | null>(null)

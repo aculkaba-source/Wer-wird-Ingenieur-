@@ -3,8 +3,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { db } from '../db/db.ts'
 import { getSupabase, syncConfigured } from './client.ts'
-import { attachUser, clearLocalState, getSyncMeta, pendingChanges, syncOnce } from './engine.ts'
-import { authErrorMessage, syncErrorMessage } from './messages.ts'
+import { attachUser, clearLocalState, detachUser, getSyncMeta, pendingChanges, syncOnce } from './engine.ts'
+import { checkJoin, deleteMyAccountOnServer, joinLeaderboard as joinOnServer } from './leaderboard.ts'
+import { authErrorMessage, leaderboardErrorMessage, syncErrorMessage } from './messages.ts'
 import { supabaseRemote, SyncError } from './remote.ts'
 import { SyncContext, type SyncContextValue, type SyncStatus } from './useSync.ts'
 
@@ -28,6 +29,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const again = useRef(false)
   const lastSyncRef = useRef(0)
   const attaching = useRef<{ id: string; done: Promise<void> } | null>(null)
+  // while a guest account is being created, the sign-in event must not start the sync yet
+  const joining = useRef(false)
 
   const runSync = useCallback(async (): Promise<void> => {
     if (!userRef.current) return
@@ -70,7 +73,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       let attach = attaching.current
       if (attach?.id !== user.id) {
         userRef.current = null
-        attach = { id: user.id, done: attachUser(db, user.id, user.email ?? null) }
+        attach = { id: user.id, done: attachUser(db, user.id, user.email ?? null, user.is_anonymous === true) }
         attaching.current = attach
       }
       try {
@@ -104,6 +107,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
           setTimeout(() => {
             if (cancelled) return
             if (session?.user && (event === 'INITIAL_SESSION' || event === 'SIGNED_IN')) {
+              if (joining.current) return
               signedIn(session.user).catch((e: unknown) => {
                 console.error(e)
                 setStatus('error')
@@ -181,18 +185,66 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     [runSync],
   )
 
+  const joinLeaderboard = useCallback(
+    async (code: string, nickname: string) => {
+      const client = await getSupabase()
+      // check first, so a wrong code or a taken nickname creates no account
+      const check = await checkJoin(code, nickname)
+      if (check !== 'ok') throw new Error(leaderboardErrorMessage({ message: check }))
+      if (userRef.current) {
+        await joinOnServer(code, nickname)
+        await runSync()
+        return
+      }
+      joining.current = true
+      try {
+        const { data, error } = await client.auth.signInAnonymously()
+        if (error || !data.user) throw new Error(leaderboardErrorMessage(error ?? { message: 'no user' }))
+        try {
+          await joinOnServer(code, nickname)
+        } catch (e) {
+          // nothing was stored yet: drop the new account, keep the learning state on this device
+          await client.auth.signOut({ scope: 'local' }).catch(() => {})
+          throw e
+        }
+        // the guest takes over the learning state of this device
+        await signedIn(data.user)
+      } finally {
+        joining.current = false
+      }
+    },
+    [runSync, signedIn],
+  )
+
+  const deleteAccount = useCallback(async (keepLocalData: boolean) => {
+    if (running.current) await running.current.catch(() => {})
+    await deleteMyAccountOnServer()
+    const client = await getSupabase()
+    forgetUser()
+    // the account is gone on the server: only the session on this device is left to remove
+    await client.auth.signOut({ scope: 'local' }).catch(() => {})
+    if (keepLocalData) await detachUser(db)
+    else await clearLocalState(db)
+    setStatus('signedOut')
+    setError(null)
+  }, [])
+
   const value = useMemo<SyncContextValue>(
     () => ({
       status,
       email: meta?.email ?? null,
+      userId: meta?.userId ?? null,
+      guest: meta?.guest ?? false,
       lastSyncAt: meta?.lastSyncAt ?? null,
       pending,
       error,
       signIn,
       syncNow: runSync,
       signOut,
+      joinLeaderboard,
+      deleteAccount,
     }),
-    [status, meta, pending, error, signIn, runSync, signOut],
+    [status, meta, pending, error, signIn, runSync, signOut, joinLeaderboard, deleteAccount],
   )
 
   return <SyncContext value={value}>{children}</SyncContext>

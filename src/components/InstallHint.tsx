@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from 'react'
 import { installMode, promptInstall, subscribeInstall } from '../lib/install.ts'
+import { useSync } from '../sync/useSync.ts'
 import { Cross, Download, Share } from './icons.tsx'
 
 const HIDDEN_KEY = 'wer-wird-ingenieur:install-hint'
@@ -16,6 +17,7 @@ function readHidden(): boolean {
 export function InstallHint() {
   const mode = useSyncExternalStore(subscribeInstall, installMode, () => 'none' as const)
   const [hidden, setHidden] = useState(readHidden)
+  const { guest } = useSync()
 
   if (hidden || mode === 'installed' || mode === 'none') return null
 
@@ -38,8 +40,10 @@ export function InstallHint() {
         {mode === 'ios' ? (
           <p className="text-slate-600 dark:text-slate-300">
             Tippe in Safari auf <strong>Teilen</strong> <Share size={14} className="inline align-[-2px]" /> und dann auf{' '}
-            <strong>„Zum Home-Bildschirm“</strong>. Die App startet dann im Vollbild und funktioniert auch offline.
-            Melde dich in der installierten App einmal an, damit dein Lernstand dort erscheint.
+            <strong>„Zum Home-Bildschirm“</strong>. Die App startet dann im Vollbild und funktioniert auch offline.{' '}
+            {guest
+              ? 'Achtung: Dein Gastkonto der Bestenliste gilt nur hier in Safari – in der installierten App fängst du neu an.'
+              : 'Die installierte App hat einen eigenen Speicher: Mit Konto meldest du dich dort einmal an, dann ist dein Lernstand wieder da.'}
           </p>
         ) : (
           <>

@@ -37,5 +37,43 @@ export function authErrorMessage(error: unknown): string {
 /** German text for a failed sync. */
 export function syncErrorMessage(error: unknown): string {
   const e = (typeof error === 'object' && error !== null ? error : { message: String(error) }) as ErrorLike
+  // a friend's guest account that is no longer in the leaderboard may not store anything
+  if (/row-level security|42501/.test(e.message ?? '')) {
+    return 'Dein Lernstand kann gerade nicht gesichert werden: Du bist nicht (mehr) in der Bestenliste. Tritt dort wieder bei.'
+  }
   return `Synchronisieren fehlgeschlagen: ${e.message ?? 'unbekannter Fehler'}`
+}
+
+const LEADERBOARD_MESSAGES: Record<string, string> = {
+  invalid_code: 'Der Beitrittscode stimmt nicht. Frag nach dem richtigen Code.',
+  nickname_taken: 'Diesen Spitznamen gibt es schon. Wähle bitte einen anderen.',
+  invalid_nickname: 'Der Spitzname ist ungültig: 2 bis 20 Zeichen, Buchstaben, Ziffern, Leerzeichen sowie . _ und -.',
+  not_configured: 'Die Bestenliste ist noch nicht eingerichtet: Es gibt noch keinen Beitrittscode.',
+  not_member: 'Du bist nicht in der Bestenliste.',
+  not_signed_in: 'Bitte melde dich zuerst an.',
+}
+
+/** German text for problems with the leaderboard (joining, loading, nickname, deleting). */
+export function leaderboardErrorMessage(error: unknown): string {
+  const e = (typeof error === 'object' && error !== null ? error : { message: String(error) }) as ErrorLike
+  const message = e.message ?? ''
+  if (LEADERBOARD_MESSAGES[message]) return LEADERBOARD_MESSAGES[message]
+  if (e.name === 'TypeError' || /failed to fetch|load failed|network/i.test(message)) {
+    return 'Keine Verbindung zum Server. Bist du online?'
+  }
+  // the database functions of phase 6 are missing (migration not run yet)
+  if (e.code === 'PGRST202' || /could not find the function/i.test(message)) {
+    return 'Die Bestenliste ist auf dem Server noch nicht eingerichtet.'
+  }
+  if (
+    e.code === 'anonymous_provider_disabled' ||
+    e.code === 'signup_disabled' ||
+    /anonymous sign-ins are disabled|signups not allowed/i.test(message)
+  ) {
+    return 'Mitmachen ist gerade nicht möglich: Neue Spieler sind auf dem Server noch nicht freigeschaltet.'
+  }
+  if (e.code === 'over_request_rate_limit' || e.status === 429) {
+    return 'Zu viele Versuche. Warte ein paar Minuten und versuche es dann noch einmal.'
+  }
+  return `Das hat nicht geklappt: ${message || 'unbekannter Fehler'}`
 }
