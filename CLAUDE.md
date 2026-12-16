@@ -130,6 +130,7 @@ Regeln:
 - zod-Schema für das Format. `npm run validate-questions` prüft alle Dateien (Schema, doppelte IDs, Bildpfade, Verteilung der Schwierigkeitsgrade) und gibt verständliche Fehlermeldungen aus.
 - In der App: Fehlerhafte Fragen werden übersprungen und auf einer Seite „Fragen-Check“ aufgelistet, statt die App abstürzen zu lassen.
 - Phase 1: Lege ein Fach `demo` mit ca. 40 einfachen Technik-Fragen an (beide Typen, alle Schwierigkeitsgrade), damit alle Modi testbar sind.
+- Entscheidung von Luca, Dezember 2026: Das Fach `demo` ist entfernt, weil die echten Fächer genug Fragen haben.
 
 ## 6. Karteikasten (Leitner-System)
 
