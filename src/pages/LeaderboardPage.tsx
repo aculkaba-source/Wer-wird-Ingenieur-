@@ -232,6 +232,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
 
 const VIEWS: { id: LeaderboardView; label: string }[] = [
   { id: 'week', label: 'Wochenliga' },
+  { id: 'total', label: 'Gesamt' },
   { id: 'streak', label: 'Streak' },
   { id: 'mastery', label: 'Gemeistert' },
 ]
@@ -244,44 +245,54 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
   const [view, setView] = useState<LeaderboardView>('week')
   const [subjectId, setSubjectId] = useState<string | undefined>(subjects[0]?.id)
   const entries = viewEntries(rows, view, subjectId)
+  // the all-time ranking needs the SQL file 20261216200000_leaderboard_total.sql in Supabase
+  const totalMissing = view === 'total' && rows.every((r) => r.totalPoints === null)
 
   const format = (v: number) =>
-    view === 'week' ? formatEuro(v) : view === 'streak' ? pluralize(v, 'Tag', 'Tage') : `${v} %`
-  const empty =
-    view === 'week'
-      ? 'Diese Woche hat noch niemand Punkte. Spiel eine Runde!'
-      : view === 'streak'
-        ? 'Gerade hat niemand einen Streak.'
-        : 'In diesem Fach hat noch niemand Fragen gemeistert.'
+    view === 'week' || view === 'total' ? formatEuro(v) : view === 'streak' ? pluralize(v, 'Tag', 'Tage') : `${v} %`
+  const empty = {
+    week: 'Diese Woche hat noch niemand Punkte. Spiel eine Runde!',
+    total: 'Noch hat niemand Punkte. Spiel eine Runde!',
+    streak: 'Gerade hat niemand einen Streak.',
+    mastery: 'In diesem Fach hat noch niemand Fragen gemeistert.',
+  }[view]
+  const explanation = {
+    week: 'Punkte seit Montag, 4:00 Uhr – gezählt wie beim Konto. Jeden Montag um 4:00 Uhr beginnt eine neue Woche.',
+    total: 'Alle Punkte seit der Woche des Beitritts – gezählt wie beim Konto. Diese Wertung beginnt nie neu.',
+    streak: 'Lerntage am Stück mit mindestens 10 beantworteten Fragen.',
+    mastery: 'Anteil der Fragen eines Fachs, die im Karteikasten in Fach 5 liegen.',
+  }[view]
 
   return (
     <section className="card mt-6 space-y-4" aria-label="Rangliste">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div
-          role="tablist"
-          aria-label="Wertung"
-          className="flex flex-1 rounded-xl bg-slate-100 p-1 sm:flex-none dark:bg-slate-800"
-        >
-          {VIEWS.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              role="tab"
-              aria-selected={view === v.id}
-              onClick={() => setView(v.id)}
-              className={`min-h-11 flex-1 rounded-lg px-1 text-sm font-semibold transition sm:flex-none sm:px-4 ${
-                view === v.id
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
-              }`}
-            >
-              {v.label}
-            </button>
-          ))}
-        </div>
+      <div
+        role="tablist"
+        aria-label="Wertung"
+        className="flex rounded-xl bg-slate-100 p-1 sm:inline-flex dark:bg-slate-800"
+      >
+        {VIEWS.map((v) => (
+          <button
+            key={v.id}
+            type="button"
+            role="tab"
+            aria-selected={view === v.id}
+            onClick={() => setView(v.id)}
+            className={`min-h-11 flex-1 rounded-lg px-1 text-sm font-semibold transition sm:flex-none sm:px-4 ${
+              view === v.id
+                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+            }`}
+          >
+            {v.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-start gap-2">
+        <p className="flex-1 text-sm text-slate-500 dark:text-slate-400">{explanation}</p>
         <button
           type="button"
-          className="grid size-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="-mt-2.5 grid size-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
           onClick={onRefresh}
           aria-label="Aktualisieren"
           title="Aktualisieren"
@@ -289,14 +300,6 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
           <Refresh size={20} />
         </button>
       </div>
-
-      <p className="text-sm text-slate-500 dark:text-slate-400">
-        {view === 'week'
-          ? 'Punkte seit Montag, 4:00 Uhr – gezählt wie beim Konto. Jeden Montag um 4:00 Uhr beginnt eine neue Woche.'
-          : view === 'streak'
-            ? 'Lerntage am Stück mit mindestens 10 beantworteten Fragen.'
-            : 'Anteil der Fragen eines Fachs, die im Karteikasten in Fach 5 liegen.'}
-      </p>
 
       {view === 'mastery' && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Fach">
@@ -318,7 +321,11 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
         </div>
       )}
 
-      {entries.length === 0 || (entries.length === 1 && entries[0].isMe && entries[0].value === 0) ? (
+      {totalMissing ? (
+        <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+          Die Gesamtwertung wird gerade eingerichtet und erscheint hier bald.
+        </p>
+      ) : entries.length === 0 || (entries.length === 1 && entries[0].isMe && entries[0].value === 0) ? (
         <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
           {empty}
         </p>

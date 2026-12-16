@@ -206,6 +206,7 @@ Freunde (z. B. aus dem Semester) lernen mit derselben App und spornen sich gegen
 
 - **Freiwillig und nur mit Spitznamen:** Wer mitmachen will, wählt einen Spitznamen. In der Bestenliste stehen nur Spitzname und Punkte, nie E-Mail-Adresse oder Lernstand der anderen. Den Spitznamen ändern und aus der Bestenliste austreten geht jederzeit.
 - **Wochenliga** als Hauptwertung: Punkte der laufenden Woche, gezählt wie beim Konto. Neustart jeden Montag um 4:00 Uhr deutscher Zeit (passend zum Lerntag). Dazu Ansichten für Streak und „% gemeistert“ pro Fach.
+- Entscheidung von Luca, Dezember 2026: Zusätzlich gibt es eine **Gesamtwertung**, die nie neu beginnt, damit es am Ende einen Gesamtsieger gibt. Sie zählt ab dem Beitritt, genauer ab Montag 4:00 Uhr der Beitrittswoche, damit die Punkte aus der Wochenliga erhalten bleiben.
 - Eigene Seite „Bestenliste“, erreichbar von der Startseite. Der eigene Eintrag ist hervorgehoben.
 - **Mitmachen ohne Anmeldung (entschieden):** Freunde bekommen im Hintergrund ein anonymes Supabase-Konto (Anonymous Sign-In). Sie sehen keinen Login, keine E-Mail und kein Passwort, sondern geben einmal Spitzname und Beitrittscode ein. Danach erscheinen sie automatisch in der Bestenliste.
 - **Ein Gerät pro Freund:** Konto und Lernstand gelten nur in diesem Browser. Kein Wechsel auf andere Geräte; löscht Safari die Website-Daten, fangen sie als neuer Spieler an. Der alte Eintrag fällt aus der Wochenliga, sobald er in einer Woche keine Punkte mehr hat.

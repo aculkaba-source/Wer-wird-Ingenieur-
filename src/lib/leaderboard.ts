@@ -26,6 +26,8 @@ export interface LeaderboardRow {
   nickname: string
   isMe: boolean
   weekPoints: number
+  /** all points since the week of joining; null while the database does not have the all-time ranking yet */
+  totalPoints: number | null
   streak: number
   /** % mastered per subject id */
   mastery: Record<string, number>
@@ -38,7 +40,7 @@ export interface RankedEntry {
   value: number
 }
 
-export type LeaderboardView = 'week' | 'streak' | 'mastery'
+export type LeaderboardView = 'week' | 'total' | 'streak' | 'mastery'
 
 /**
  * Sorted list for one view. Others appear only with a value above 0 (so a former player drops out
@@ -61,6 +63,8 @@ export function viewEntries(rows: readonly LeaderboardRow[], view: LeaderboardVi
   switch (view) {
     case 'week':
       return rankBy(rows, (r) => r.weekPoints)
+    case 'total':
+      return rankBy(rows, (r) => r.totalPoints ?? 0)
     case 'streak':
       return rankBy(rows, (r) => r.streak)
     case 'mastery':
@@ -84,6 +88,7 @@ export function parseLeaderboardRows(data: unknown): LeaderboardRow[] {
         nickname: r.nickname,
         isMe: r.is_me === true,
         weekPoints: Number(r.week_points) || 0,
+        totalPoints: r.total_points === undefined || r.total_points === null ? null : Number(r.total_points) || 0,
         streak: Number(r.streak) || 0,
         mastery,
       },

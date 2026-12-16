@@ -15,6 +15,7 @@ const row = (nickname: string, weekPoints: number, extra: Partial<LeaderboardRow
   nickname,
   isMe: false,
   weekPoints,
+  totalPoints: weekPoints,
   streak: 0,
   mastery: {},
   ...extra,
@@ -58,18 +59,52 @@ describe('ranking', () => {
     expect(viewEntries(rows, 'mastery', 'statik').map((e) => e.nickname)).toEqual(['Anna', 'Ben'])
     expect(viewEntries(rows, 'mastery', 'chemie').map((e) => e.nickname)).toEqual(['Ben'])
   })
+
+  it('has an all-time view that keeps former players with points', () => {
+    const rows = [
+      row('Anna', 0, { totalPoints: 120000 }),
+      row('Ben', 3000, { totalPoints: 45000 }),
+      row('Cem', 0, { totalPoints: 0 }),
+      row('Ich', 1000, { isMe: true, totalPoints: 1000 }),
+    ]
+    expect(viewEntries(rows, 'total').map((e) => [e.rank, e.nickname, e.value])).toEqual([
+      [1, 'Anna', 120000],
+      [2, 'Ben', 45000],
+      [3, 'Ich', 1000],
+    ])
+    // the weekly league of the same rows: Anna has no points this week
+    expect(viewEntries(rows, 'week').map((e) => e.nickname)).toEqual(['Ben', 'Ich'])
+  })
+
+  it('counts a missing all-time value as 0', () => {
+    expect(viewEntries([row('Ich', 500, { isMe: true, totalPoints: null })], 'total')[0].value).toBe(0)
+  })
 })
 
 describe('database rows', () => {
   it('converts names and numbers and skips broken rows', () => {
     expect(
       parseLeaderboardRows([
-        { nickname: 'Max', is_me: true, week_points: '32000', streak: 4, mastery: { demo: 42, x: 'a' } },
+        {
+          nickname: 'Max',
+          is_me: true,
+          week_points: '32000',
+          total_points: '1250000',
+          streak: 4,
+          mastery: { statik: 42, x: 'a' },
+        },
         { nickname: 7 },
         null,
       ]),
-    ).toEqual([{ nickname: 'Max', isMe: true, weekPoints: 32000, streak: 4, mastery: { demo: 42 } }])
+    ).toEqual([
+      { nickname: 'Max', isMe: true, weekPoints: 32000, totalPoints: 1250000, streak: 4, mastery: { statik: 42 } },
+    ])
     expect(parseLeaderboardRows(null)).toEqual([])
+  })
+
+  it('marks the all-time value as missing while the database does not have it yet', () => {
+    const [r] = parseLeaderboardRows([{ nickname: 'Max', is_me: true, week_points: 100, streak: 0, mastery: {} }])
+    expect(r.totalPoints).toBeNull()
   })
 })
 

@@ -151,6 +151,7 @@ interface Row {
   nickname: string
   is_me: boolean
   week_points: string | number
+  total_points: string | number
   streak: number
   mastery: Record<string, number>
 }
@@ -158,6 +159,8 @@ interface Row {
 describe('leaderboard', () => {
   it('is only visible for members', async () => {
     expect(await as(FRIEND2, true, `select * from public.leaderboard()`)).toEqual([])
+    // also after the all-time migration created the function again (Supabase grants new functions to anon)
+    await expect(as(null, false, `select * from public.leaderboard()`)).rejects.toThrow(/permission denied/)
   })
 
   it('shows nicknames and this week’s plausible points only', async () => {
@@ -171,7 +174,37 @@ describe('leaderboard', () => {
       ['Max', 32000, true],
       ['Luca', 1500, false],
     ])
-    expect(Object.keys(rows[0]).sort()).toEqual(['is_me', 'mastery', 'nickname', 'streak', 'week_points'])
+    expect(Object.keys(rows[0]).sort()).toEqual([
+      'is_me',
+      'mastery',
+      'nickname',
+      'streak',
+      'total_points',
+      'week_points',
+    ])
+    // both joined this week: the all-time ranking has the same points (the round from 2020 does not count)
+    expect(rows.map((r) => [r.nickname, Number(r.total_points)])).toEqual([
+      ['Max', 32000],
+      ['Luca', 1500],
+    ])
+  })
+
+  it('keeps every point since the week of joining in the all-time ranking', async () => {
+    const weekStart = (
+      await db.query<{ e: number }>(`select extract(epoch from public.league_week_start(now()))::float8 as e`)
+    ).rows[0].e
+    const daysBefore = (days: number) => new Date((weekStart - days * 86400) * 1000).toISOString()
+    // Max joined on a Thursday two weeks ago
+    await db.query(`update public.leaderboard_members set joined_at = $2 where user_id = $1`, [FRIEND, daysBefore(11)])
+    await friend(insertRound('friend-join-week', 'millionaire', 64000, daysBefore(13))) // Tuesday of that week
+    await friend(insertRound('friend-last-week', 'learn', 2500, daysBefore(3)))
+    await friend(insertRound('friend-before', 'millionaire', 125000, daysBefore(20))) // before the week of joining
+    await friend(insertRound('friend-odd', 'millionaire', 777, daysBefore(3))) // not plausible
+    const rows = await friend<Row>(`select * from public.leaderboard() order by total_points desc`)
+    expect(rows.map((r) => [r.nickname, Number(r.week_points), Number(r.total_points)])).toEqual([
+      ['Max', 32000, 32000 + 64000 + 2500],
+      ['Luca', 1500, 1500],
+    ])
   })
 
   it('shows a streak only while it is alive and cleans the published mastery', async () => {

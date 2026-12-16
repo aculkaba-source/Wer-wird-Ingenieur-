@@ -35,6 +35,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
    - [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
 8. [Bestenliste mit Freunden](#bestenliste-mit-freunden)
    - [Bestenliste einrichten](#bestenliste-einrichten)
+   - [Gesamtwertung einrichten](#gesamtwertung-einrichten)
    - [Freunde einladen](#freunde-einladen)
    - [Verwalten und aufräumen](#verwalten-und-aufräumen)
 9. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
@@ -104,7 +105,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 - **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit E-Mail-Adresse und Passwort, danach ist der
   Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
   Einrichtung: siehe [Login und Sync einrichten](#login-und-sync-einrichten).
-- **Bestenliste** (Kachel auf der Startseite): Wochenliga, Streak und „% gemeistert“ pro Fach. Sichtbar sind nur
+- **Bestenliste** (Kachel auf der Startseite): Wochenliga, Gesamtwertung, Streak und „% gemeistert“ pro Fach. Sichtbar sind nur
   Spitznamen und Punkte. Freunde machen ohne E-Mail-Adresse und Passwort mit, nur mit Spitznamen und Beitrittscode.
   Einrichtung: siehe [Bestenliste mit Freunden](#bestenliste-mit-freunden).
 - **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
@@ -614,11 +615,15 @@ verschickt.
 - **Wochenliga** (Hauptwertung): die Punkte seit Montag, 4:00 Uhr (deutsche Zeit) – gezählt wie beim Konto, also
   Millionär-Gewinne plus Schwierigkeit × 100 € pro richtiger Antwort in den anderen Modi. Jeden Montag um 4:00 Uhr
   beginnt eine neue Woche. In der Liste stehen alle, die diese Woche Punkte haben, und immer du selbst.
+- **Gesamt:** alle Punkte seit dem Beitritt – gezählt wie in der Wochenliga, aber ohne Neustart. So gibt es am Ende
+  einen Gesamtsieger. Gezählt wird ab Montag, 4:00 Uhr der Woche, in der jemand beigetreten ist; dadurch sind alle
+  Punkte aus der Wochenliga immer auch in der Gesamtwertung enthalten. Wer einmal Punkte hat, bleibt in der Liste.
+  Einrichtung: siehe [Gesamtwertung einrichten](#gesamtwertung-einrichten).
 - **Streak:** Lerntage am Stück. Er zählt nur, solange er noch läuft (heute oder gestern gelernt).
 - **Gemeistert:** wie viel Prozent der Fragen eines Fachs im Karteikasten in Fach 5 liegen, pro Fach wählbar.
 - **Dein Eintrag** ist farbig umrandet und mit „(du)“ markiert. Bei Gleichstand teilen sich mehrere einen Platz.
 - **Sichtbar** sind nur Spitznamen und diese Zahlen – nie E-Mail-Adressen oder der Lernstand der anderen.
-- **Die Punkte der Woche berechnet die Datenbank** aus den hochgeladenen Runden. Unmögliche Werte zählen nicht
+- **Die Punkte (Woche und Gesamt) berechnet die Datenbank** aus den hochgeladenen Runden. Unmögliche Werte zählen nicht
   (im Millionär nur Beträge der Gewinnleiter, in den anderen Modi nur Vielfache von 100 € bis 250.000 € pro Runde;
   mehr als 1.000.000 € in einer Runde lehnt die Datenbank ganz ab). Einen vollständigen Schutz vor Schummeln gibt es
   nicht – das ist auch nicht das Ziel.
@@ -712,6 +717,24 @@ Fehlt die Kachel **Bestenliste**, fehlen der App die Supabase-Werte (siehe
 [Schritt 4 von „Login und Sync einrichten“](#schritt-4-die-beiden-werte-in-vercel-eintragen)). Für die Vorschau eines
 Pull Requests müssen die Werte bei Vercel für **alle** Preview-Branches gelten (bei **Environments** → **Preview**
 kein einzelner Branch ausgewählt), sonst fehlt die Kachel nur in der Vorschau.
+
+### Gesamtwertung einrichten
+
+Die Gesamtwertung (Reiter **Gesamt** in der Bestenliste) braucht eine kleine Erweiterung der Datenbank. Du machst das
+**einmal**, Dauer etwa 2 Minuten. Voraussetzung: Die Bestenliste ist eingerichtet (siehe oben). Am besten **vor** dem
+Merge des Pull Requests – die bisherige App funktioniert mit der erweiterten Datenbank ganz normal weiter.
+
+1. Die Datei
+   [`supabase/migrations/20261216200000_leaderboard_total.sql`](supabase/migrations/20261216200000_leaderboard_total.sql)
+   auf GitHub öffnen und oben rechts über dem Code auf **Copy raw file** tippen.
+2. In Supabase links **SQL Editor** → **New query** → den Text einfügen → **Run**.
+3. Supabase warnt vermutlich vor einer „destructive operation“: mit **Run this query** bestätigen. Die Datei ersetzt
+   nur die Funktion, die die Bestenliste ausliest (`drop function` … `create function`); Daten werden dabei weder
+   gelöscht noch geändert.
+4. Unten erscheint „Success. No rows returned“. Fertig – die Datei darf auch ein zweites Mal ausgeführt werden.
+
+Solange dieser Schritt fehlt, steht im Reiter **Gesamt** „Die Gesamtwertung wird gerade eingerichtet und erscheint hier
+bald.“ Alles andere funktioniert trotzdem.
 
 ### Freunde einladen
 
