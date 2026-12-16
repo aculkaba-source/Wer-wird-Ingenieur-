@@ -118,8 +118,6 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   Jokern, Gewinnen und Abzeichen. Einschalten unter Einstellungen → Töne; die Einstellung gilt pro Gerät.
 - Am PC: Tasten **A–D** (oder 1–4) wählen eine Antwort, **Enter** loggt ein bzw. geht weiter.
 
-Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetypen, alle Schwierigkeitsgrade).
-
 **Fragenstand:**
 
 | Fach | Fragen | Kapitel |
@@ -343,7 +341,6 @@ Für ein volles Millionär-Spiel braucht ein Fach mindestens 15 Fragen, ideal si
 2. Die Datei `public/data/questions/thermodynamik.json` anlegen (Aufbau wie oben, `"subject": "thermodynamik"`).
 
 Mehr ist nicht nötig – der Code muss nicht geändert werden.
-**Demo-Fach entfernen:** den Eintrag `demo` aus `subjects.json` löschen.
 
 ### Vorlage für den Claude-Chat
 
