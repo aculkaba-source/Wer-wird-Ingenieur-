@@ -7,6 +7,7 @@ import { QuestionImage } from '../../components/QuestionImage.tsx'
 import { ChevronLeft, ChevronRight, Clock } from '../../components/icons.tsx'
 import { saveGame, type SaveGameResult } from '../../db/repo.ts'
 import { formatClock } from '../../lib/exam.ts'
+import { numberInputEcho } from '../../lib/numbers.ts'
 import { pluralize } from '../../lib/format.ts'
 import type { McQuestion, NumericQuestion, Subject } from '../../lib/schema.ts'
 import { LETTERS } from '../millionaire/gameState.ts'
@@ -401,7 +402,15 @@ function ExamNumber({
           Das ist keine gültige Zahl und würde nicht gewertet. Bitte nur die Zahl eingeben, z. B. 12,5.
         </p>
       ) : (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Wird beim Abgeben gewertet.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+          {numberInputEcho(text) ? (
+            <>
+              Erkannt als <strong>{numberInputEcho(text)}</strong>. Wird beim Abgeben gewertet.
+            </>
+          ) : (
+            'Wird beim Abgeben gewertet.'
+          )}
+        </p>
       )}
     </form>
   )
