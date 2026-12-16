@@ -122,6 +122,7 @@ Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetyp
 |---|---|---|
 | Statik | 190 (138 Multiple Choice, 52 Rechenaufgaben) | Grundbegriffe · Lösungsweg und Freischneiden · Moment und Kraftwinder · Kräftesysteme und Gleichgewicht · Lager und Bauelemente · Statische Bestimmtheit · Fachwerke · Schwerpunkt · Schnittgrößen am Balken · Reibung |
 | Werkstofftechnik | 310 (257 Multiple Choice, 53 Rechenaufgaben) | Grundlagen & Zugversuch · Bindung & Kristallgitter · Gitterfehler & Verfestigung · Erholung & Rekristallisation · Erstarrung & Phasendiagramme · Eisen-Kohlenstoff-Diagramm · Wärmebehandlung · Werkstoffprüfung · Stähle & Bezeichnungen · Gusseisen · Leichtmetalle (Al, Mg, Ti) · Ni-Legierungen & Kriechen |
+| Chemie | 437 (355 Multiple Choice, 82 Rechenaufgaben) | Stoffe & Grundbegriffe · Atombau & Orbitale · Periodensystem · Chemische Bindung · Formeln & Stöchiometrie · Gase & Aggregatzustände · Energie & Kinetik · Lösungen, Säuren & Basen · Redoxreaktionen · Chemisches Gleichgewicht · Elektrochemie · Korrosion · Erdöl & Kraftstoffe · Organische Chemie · Polymere |
 
 Die Statik-Fragen sind aus dem Skript und der Formelsammlung erstellt. Schwerpunkt sind Begriffe, Zusammenhänge und das
 Vorgehen beim Lösen; die Rechenaufgaben sind kurz und lassen sich im Kopf oder mit dem Taschenrechner lösen. Unter jeder
@@ -131,6 +132,12 @@ Die Werkstofftechnik-Fragen sind aus dem Skript „Metalle“, einer Zusammenfas
 2010, 2015) erstellt. Themen, die in den Klausuren immer wieder vorkamen (Stahlecke und Hebelgesetz, Stahlbezeichnungen,
 Wärmebehandlung, Wöhler- und Kerbschlagversuch, Ausscheidungshärtung), sind besonders gut abgedeckt. Unter jeder
 Erklärung steht das Kapitel im Skript und, falls die Frage an eine Klausuraufgabe angelehnt ist, Jahr und Aufgabe.
+
+Die Chemie-Fragen sind aus dem Skript, den Übungsblättern, der Formelsammlung und der Probeklausur (WS 2014/15)
+erstellt. Stellen, die im Skript als prüfungsrelevant markiert sind, und Aufgabentypen aus den Übungen (Stöchiometrie,
+Gasgesetze, pH-Wert, Oxidationszahlen, Zellspannung, Elektrolyse) sind besonders gut abgedeckt. Reaktionsgleichungen
+stehen als normaler Text (z. B. 2 H₂ + O₂ → 2 H₂O), damit sie auch auf dem iPhone umbrechen. Unter jeder Erklärung steht
+das Kapitel und die Seite im Skript, die Übung und Aufgabe oder die Aufgabe der Probeklausur.
 Die übrigen Fächer folgen.
 
 ### So funktioniert der Karteikasten
