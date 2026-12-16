@@ -128,6 +128,7 @@ Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetyp
 | Werkstofftechnik | 310 (257 Multiple Choice, 53 Rechenaufgaben) | Grundlagen & Zugversuch · Bindung & Kristallgitter · Gitterfehler & Verfestigung · Erholung & Rekristallisation · Erstarrung & Phasendiagramme · Eisen-Kohlenstoff-Diagramm · Wärmebehandlung · Werkstoffprüfung · Stähle & Bezeichnungen · Gusseisen · Leichtmetalle (Al, Mg, Ti) · Ni-Legierungen & Kriechen |
 | Chemie | 437 (355 Multiple Choice, 82 Rechenaufgaben) | Stoffe & Grundbegriffe · Atombau & Orbitale · Periodensystem · Chemische Bindung · Formeln & Stöchiometrie · Gase & Aggregatzustände · Energie & Kinetik · Lösungen, Säuren & Basen · Redoxreaktionen · Chemisches Gleichgewicht · Elektrochemie · Korrosion · Erdöl & Kraftstoffe · Organische Chemie · Polymere |
 | BWL im Ingenieurwesen | 661 (514 Multiple Choice, 147 Rechenaufgaben) | Grundlagen der BWL · Geschäftsmodelle und Start-ups · Strategisches Management · Marketing und Vertrieb · Materialwirtschaft und Logistik · Produktion · Finanzwirtschaft · Externes Rechnungswesen · Kostenrechnung und Controlling · Organisation · Personal und Führung · Geschäftsbericht lesen · PM: Grundlagen und Ziele · PM: Organisation und Phasen · PM: Methoden und Netzplan · PM: Risiko und Reporting |
+| DG/Konstruktion I | 384 (308 Multiple Choice, 76 Rechenaufgaben) | Darstellende Geometrie · Technisches Zeichnen · Bemaßung · Maßtoleranzen und Passungen · Form- und Lagetoleranzen · Oberflächen · Schweißnähte · Normteile und Maschinenelemente |
 
 Die Statik-Fragen sind aus dem Skript und der Formelsammlung erstellt. Schwerpunkt sind Begriffe, Zusammenhänge und das
 Vorgehen beim Lösen; die Rechenaufgaben sind kurz und lassen sich im Kopf oder mit dem Taschenrechner lösen. Unter jeder
@@ -153,6 +154,13 @@ EBIT-Marge, Eigenkapitalquote, Liquiditätsgrade, Free Cashflow …). Die Tabell
 Beispielfirmen (im Bild als „Fiktives Beispielunternehmen“ markiert) und zur BayWa-GuV 2020–2024 aus dem Anhang der
 Altklausur. Die Tabellen liegen als SVG unter `public/data/images/bwl/`. Unter jeder Erklärung steht das Kapitel und die
 Seite im Skript oder die Aufgabe der Altklausur.
+
+Die Fragen zu DG/Konstruktion I sind aus dem Skript „Darstellende Geometrie und Konstruktion 1“ (Kapitel 2 bis 8) und den Musterlösungen
+der Übungen zu Kapitel 6 und 7 erstellt. Viele Fragen orientieren sich an den Aufgaben 1 bis 30 im Skript, weil die
+Prüfung ähnlich aufgebaut sein soll. Alle Zeichnungen sind selbst erstellte SVG-Bilder unter `public/data/images/konstruktion/`
+(antippen zum Vergrößern): Raumbilder mit der Frage „Welche Ansicht passt?“, Ansichten nach Projektionsmethode 1,
+Toleranzrahmen, Form- und Lagetoleranzen an Beispielteilen, Oberflächen- und Schweißsymbole sowie eine Platte mit
+Bemaßungsfehlern. Unter jeder Erklärung steht das Kapitel und die Seite im Skript oder die Aufgabe.
 
 Die übrigen Fächer folgen.
 
