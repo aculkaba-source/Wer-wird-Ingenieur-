@@ -3,9 +3,10 @@
 Persönliche Lern-App im Stil einer Quiz-Show für das Maschinenbaustudium (Hochschule Landshut).
 Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch auf iPhone und PC.
 
-**Stand: Phase 5** – Millionär, Lernmodus, Prüfungssimulation, Survival und Schwächen-Training, dazu Karteikasten,
+**Stand: Phase 6** – Millionär, Lernmodus, Prüfungssimulation, Survival und Schwächen-Training, dazu Karteikasten,
 Konto mit Zielen, Streak, Abzeichen, Prüfungs-Countdown, Einstellungen sowie Login und Sync zwischen deinen Geräten.
-Die App lässt sich auf dem Home-Bildschirm installieren und funktioniert offline.
+Die App lässt sich auf dem Home-Bildschirm installieren und funktioniert offline. Freunde können ohne Anmeldung, nur
+mit Spitznamen und Beitrittscode, in der Bestenliste mitmachen.
 Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 | Phase | Inhalt | Status |
@@ -15,7 +16,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 | 3 | Login und Sync zwischen Geräten | ✅ |
 | 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | ✅ |
 | 5 | Installierbare Web-App (offline), Animationen, Sounds | ✅ |
-| 6 | Bestenliste mit Freunden | offen |
+| 6 | Bestenliste mit Freunden | ✅ |
 
 ---
 
@@ -32,8 +33,12 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 7. [Login und Sync einrichten](#login-und-sync-einrichten)
    - [So funktioniert der Sync](#so-funktioniert-der-sync)
    - [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
-8. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
-9. [Projektstruktur](#projektstruktur)
+8. [Bestenliste mit Freunden](#bestenliste-mit-freunden)
+   - [Bestenliste einrichten](#bestenliste-einrichten)
+   - [Freunde einladen](#freunde-einladen)
+   - [Verwalten und aufräumen](#verwalten-und-aufräumen)
+9. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
+10. [Projektstruktur](#projektstruktur)
 
 ---
 
@@ -95,6 +100,9 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 - **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit E-Mail-Adresse und Passwort, danach ist der
   Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
   Einrichtung: siehe [Login und Sync einrichten](#login-und-sync-einrichten).
+- **Bestenliste** (Kachel auf der Startseite): Wochenliga, Streak und „% gemeistert“ pro Fach. Sichtbar sind nur
+  Spitznamen und Punkte. Freunde machen ohne E-Mail-Adresse und Passwort mit, nur mit Spitznamen und Beitrittscode.
+  Einrichtung: siehe [Bestenliste mit Freunden](#bestenliste-mit-freunden).
 - **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
 - **Hell- und Dunkelmodus** folgen der Systemeinstellung; die Show-Optik gibt es nur im Millionär-Modus.
 - **Installierbar und offline nutzbar** (siehe [Als App installieren](#als-app-installieren-und-offline-lernen)).
@@ -448,7 +456,9 @@ Nutzer nur seine eigenen Zeilen lesen und schreiben kann.
 4. Links **Authentication** → **Sign In / Providers** → bei „User Signups“ **Allow new users to sign up** ausschalten →
    **Save changes**.
 
-Dein Konto funktioniert auf allen Geräten, aber niemand sonst kann sich ein Konto anlegen.
+Dein Konto funktioniert auf allen Geräten, aber niemand sonst kann sich ein Konto anlegen. Für die Bestenliste
+(Phase 6) wird der Schalter wieder eingeschaltet – den Schutz übernimmt dann der Beitrittscode (siehe
+[Bestenliste einrichten](#bestenliste-einrichten)).
 
 ### Schritt 4: Die beiden Werte in Vercel eintragen
 
@@ -539,6 +549,173 @@ bleibt. Dein Lernstand bleibt erhalten. Auf Geräten, auf denen du angemeldet bi
 
 ---
 
+## Bestenliste mit Freunden
+
+Freunde aus dem Semester lernen mit derselben App und spornen sich gegenseitig an. Wer mitmacht, wählt einen
+**Spitznamen** und gibt einmal den **Beitrittscode** ein. Freunde brauchen dafür kein Konto, keine E-Mail-Adresse und
+kein Passwort: Die App legt im Hintergrund ein anonymes **Gastkonto** an. Es kostet nichts, und es werden keine E-Mails
+verschickt.
+
+### So funktioniert die Bestenliste
+
+- **Wochenliga** (Hauptwertung): die Punkte seit Montag, 4:00 Uhr (deutsche Zeit) – gezählt wie beim Konto, also
+  Millionär-Gewinne plus Schwierigkeit × 100 € pro richtiger Antwort in den anderen Modi. Jeden Montag um 4:00 Uhr
+  beginnt eine neue Woche. In der Liste stehen alle, die diese Woche Punkte haben, und immer du selbst.
+- **Streak:** Lerntage am Stück. Er zählt nur, solange er noch läuft (heute oder gestern gelernt).
+- **Gemeistert:** wie viel Prozent der Fragen eines Fachs im Karteikasten in Fach 5 liegen, pro Fach wählbar.
+- **Dein Eintrag** ist farbig umrandet und mit „(du)“ markiert. Bei Gleichstand teilen sich mehrere einen Platz.
+- **Sichtbar** sind nur Spitznamen und diese Zahlen – nie E-Mail-Adressen oder der Lernstand der anderen.
+- **Die Punkte der Woche berechnet die Datenbank** aus den hochgeladenen Runden. Unmögliche Werte zählen nicht
+  (im Millionär nur Beträge der Gewinnleiter, in den anderen Modi nur Vielfache von 100 € bis 250.000 € pro Runde;
+  mehr als 1.000.000 € in einer Runde lehnt die Datenbank ganz ab). Einen vollständigen Schutz vor Schummeln gibt es
+  nicht – das ist auch nicht das Ziel.
+- **Streak und „% gemeistert“** schickt die App nach jeder Runde mit. „% gemeistert“ wird nur gezeigt, wenn jemand in
+  den letzten vier Wochen aktiv war.
+- **Runden von vor dem Beitritt** werden beim Mitmachen hochgeladen und zählen mit, sofern sie aus dieser Woche sind.
+
+**Du (mit E-Mail und Passwort)** machst ganz normal mit: einmal Spitzname und Code eingeben, fertig. Dein Sync über
+alle Geräte bleibt, wie er ist. **Austreten** entfernt nur deinen Eintrag; Konto und Lernstand bleiben.
+
+**Freunde (Gastkonto)**
+
+- Das Gastkonto gilt **nur in dieser App auf diesem Gerät**. Ein Wechsel auf ein anderes Gerät ist nicht möglich.
+- Auf iPad und iPhone haben Safari und die App auf dem Home-Bildschirm getrennte Speicher. Deshalb erst die App
+  installieren, dann darin mitmachen – die App weist in Safari selbst darauf hin.
+- Löscht jemand die App oder die Website-Daten, fängt er als neuer Spieler an. Der alte Eintrag fällt aus der
+  Wochenliga, sobald er in einer Woche keine Punkte mehr hat.
+- **Austreten** löscht das Gastkonto samt Daten auf dem Server; der Spielstand auf dem Gerät bleibt, und man kann
+  später wieder mitmachen (dann als neuer Eintrag).
+- **Konto löschen** löscht alles, auf dem Server und auf dem Gerät.
+- Ein Gastkonto kann sich nicht abmelden (es gibt ja kein Passwort, mit dem man zurückkäme).
+
+Ohne Beitrittscode funktioniert die App für alle weiter wie bisher, nur lokal und ohne Bestenliste.
+
+### Bestenliste einrichten
+
+Du machst das **einmal**, Dauer etwa 10 Minuten. Voraussetzung: Login und Sync sind eingerichtet (siehe oben) und
+dein Konto existiert schon.
+
+**Schritt 1: Datenbank erweitern**
+
+1. Die Datei [`supabase/migrations/20261216120000_leaderboard.sql`](supabase/migrations/20261216120000_leaderboard.sql)
+   auf GitHub öffnen und oben rechts über dem Code auf **Copy raw file** tippen.
+2. In Supabase links **SQL Editor** → **New query** → den Text einfügen → **Run**.
+3. Unten erscheint „Success. No rows returned“. Zeigt Supabase vorher eine Warnung (z. B. „destructive operation“),
+   mit **Run this query** bestätigen: Die Datei legt nur Neues an. Die `delete`-Befehle darin stecken in Funktionen,
+   die später nur den eigenen Eintrag bzw. das eigene Konto löschen, wenn jemand in der App darauf tippt.
+
+Kommt die Meldung `relation "leaderboard_config" already exists`, wurde der Text schon einmal ausgeführt – dann ist
+dieser Schritt fertig.
+
+Dabei wird dein Konto als **vertrauenswürdig** eingetragen (Tabelle `trusted_accounts`). Das ist wichtig für
+Schritt 3: Konten, die nicht in dieser Tabelle stehen, können nur dann etwas speichern, wenn sie mit dem
+Beitrittscode in der Bestenliste sind.
+
+**Schritt 2: Beitrittscode festlegen**
+
+1. Im **SQL Editor** eine neue Abfrage öffnen, das hier einfügen und `DEIN-CODE` durch deinen Code ersetzen:
+
+   ```sql
+   insert into public.leaderboard_config (id, join_code)
+   values (true, 'DEIN-CODE')
+   on conflict (id) do update set join_code = excluded.join_code;
+   ```
+
+2. **Run**. Unten steht „Success. No rows returned“.
+
+Der Code muss mindestens 6 Zeichen lang sein; besser sind 8 oder mehr, die man nicht erraten kann (z. B.
+`Statik-Kaffee-27`). Groß- und Kleinschreibung spielt beim Eingeben keine Rolle. **Code ändern:** dieselbe Abfrage
+mit einem neuen Code noch einmal ausführen. Wer schon mitmacht, bleibt drin; nur neue Spieler brauchen den neuen Code.
+
+**Schritt 3: Gastkonten erlauben**
+
+1. Links **Authentication** → **Sign In / Providers**.
+2. Bei „User Signups“:
+   - **Allow new users to sign up:** einschalten
+   - **Allow anonymous sign-ins:** einschalten
+   - **Confirm email:** eingeschaltet lassen
+3. **Save changes**.
+
+Warum das sicher ist: Ohne „Allow new users to sign up“ gibt es auch keine Gastkonten, deshalb muss der Schalter
+wieder an. Theoretisch könnte sich jetzt jemand mit einer E-Mail-Adresse registrieren. Weil die Adresse aber bestätigt
+werden müsste, kann er sich nicht anmelden – und selbst dann könnte er ohne Beitrittscode nichts speichern und die
+Bestenliste nicht sehen. Ein CAPTCHA ist nicht eingebaut (Entscheidung: nur Beitrittscode).
+
+Legst du später noch ein weiteres Konto mit E-Mail-Adresse an (Authentication → Users → Add user), trage es danach
+im SQL Editor als vertrauenswürdig ein – sonst kann es nur mit dem Beitrittscode etwas speichern:
+
+```sql
+insert into public.trusted_accounts (user_id)
+select id from auth.users where email = 'neue@adresse.de';
+```
+
+**Schritt 4: Selbst mitmachen**
+
+1. Die App auf dem iPad öffnen (angemeldet, über das Symbol auf dem Home-Bildschirm).
+2. Startseite → Kachel **Bestenliste** → Spitzname und Beitrittscode eingeben → **Mitmachen**.
+3. Du stehst jetzt in der Liste. Spielst du eine Runde, steigen deine Punkte der Woche.
+
+Fehlt die Kachel **Bestenliste**, fehlen der App die Supabase-Werte (siehe
+[Schritt 4 von „Login und Sync einrichten“](#schritt-4-die-beiden-werte-in-vercel-eintragen)). Für die Vorschau eines
+Pull Requests müssen die Werte bei Vercel für **alle** Preview-Branches gelten (bei **Environments** → **Preview**
+kein einzelner Branch ausgewählt), sonst fehlt die Kachel nur in der Vorschau.
+
+### Freunde einladen
+
+Auf der Seite **Bestenliste** gibt es den Knopf **Freunde einladen**. Er teilt die Adresse der Bestenliste (z. B. per
+WhatsApp); den Beitrittscode schickst du selbst dazu. Bequemer ist ein Link, der den Code gleich mitbringt – dann ist
+das Feld schon ausgefüllt:
+
+```
+https://DEINE-ADRESSE.vercel.app/bestenliste?code=DEIN-CODE
+```
+
+Den Link nur an Leute schicken, die mitmachen sollen: Wer ihn hat, kann beitreten.
+
+Text zum Weiterschicken:
+
+> Lern mit mir für die Prüfungen! So machst du mit (dauert 1 Minute, ohne Anmeldung):
+> 1. Den Link in Safari öffnen.
+> 2. Auf **Teilen** tippen → **Zum Home-Bildschirm** → **Hinzufügen**.
+> 3. Die App über das neue Symbol öffnen → **Bestenliste** → Spitzname wählen (bitte nicht dein voller Name), Code
+>    eingeben → **Mitmachen**.
+>
+> Dein Spielstand gilt nur in dieser App auf diesem Gerät.
+
+Am PC (Chrome oder Edge) reicht es, den Link zu öffnen und dort mitzumachen.
+
+### Verwalten und aufräumen
+
+Alles im Supabase-Dashboard:
+
+| Was | Wie |
+| --- | --- |
+| Spitznamen ändern | **Table Editor** → `leaderboard_members` → Zelle `nickname` anklicken, ändern, speichern. |
+| Jemanden aus der Bestenliste nehmen | **Table Editor** → `leaderboard_members` → Zeile auswählen → **Delete**. Ein Gast kann danach nichts mehr speichern, bis er wieder mit Code beitritt. |
+| Jemanden ganz löschen | In `leaderboard_members` die `user_id` des Spitznamens kopieren → **Authentication** → **Users** → nach dieser ID suchen (Gastkonten haben keine E-Mail-Adresse) → Nutzer anklicken → **Delete user**. Eintrag und Lernstand werden mitgelöscht. |
+| Beitrittscode ändern | Schritt 2 noch einmal. |
+| Keine neuen Spieler mehr | Unter **Sign In / Providers** **Allow anonymous sign-ins** ausschalten. Wer schon mitmacht, bleibt drin. |
+| Gastkonten ohne Eintrag aufräumen (selten nötig) | Im SQL Editor: `delete from auth.users u where u.is_anonymous and not exists (select 1 from public.leaderboard_members m where m.user_id = u.id);` |
+
+**Datenschutz:** In der App gibt es auf der Seite Bestenliste einen kurzen Hinweis (aufklappbar unter
+„Datenschutz“). Gespeichert werden der freiwillige Spitzname und der Lernstand, bei Freunden keine E-Mail-Adresse.
+Jeder kann sein Konto samt aller Daten selbst löschen: Freunde auf der Seite Bestenliste, du zusätzlich auf der Seite
+**Geräte synchronisieren** (**Konto löschen …**).
+
+**Wenn etwas nicht klappt**
+
+| Meldung in der App | Lösung |
+| --- | --- |
+| „Die Bestenliste ist auf dem Server noch nicht eingerichtet.“ | Schritt 1 fehlt. |
+| „Die Bestenliste ist noch nicht eingerichtet: Es gibt noch keinen Beitrittscode.“ | Schritt 2 fehlt. |
+| „Mitmachen ist gerade nicht möglich: Neue Spieler sind auf dem Server noch nicht freigeschaltet.“ | Schritt 3: beide Schalter einschalten und speichern. |
+| „Der Beitrittscode stimmt nicht.“ | Tippfehler? Groß- und Kleinschreibung ist egal. Oder der Code wurde geändert. |
+| „Zu viele Versuche …“ beim Mitmachen | Supabase erlaubt pro Stunde nur eine begrenzte Zahl neuer Gastkonten pro Internetanschluss (z. B. alle im selben Uni-WLAN). Etwas später noch einmal versuchen oder kurz das mobile Netz nehmen. Die Grenze lässt sich unter **Authentication** → **Rate Limits** erhöhen. |
+| Bei dir: Sync-Fehler „… Du bist nicht (mehr) in der Bestenliste …“ | Dein Konto steht nicht in `trusted_accounts` (z. B. weil es nach Schritt 1 angelegt wurde). Mit der Abfrage aus Schritt 3 eintragen. |
+| Bei einem Freund: derselbe Sync-Fehler | Er wurde aus der Bestenliste genommen. Auf der Seite Bestenliste wieder mitmachen. |
+
+---
+
 ## Wo der Lernstand gespeichert wird
 
 Die App speichert alles zuerst **im Browser des Geräts** (IndexedDB): Spielergebnisse, den Karteikasten (Fach,
@@ -552,6 +729,10 @@ Bist du angemeldet, liegt eine Kopie davon in deinem Supabase-Konto, und alle Ge
 Gut zu wissen: Safari kann gespeicherte Website-Daten löschen, wenn du die Seite mehrere Wochen nicht öffnest. Mit
 Anmeldung ist das kein Problem – einfach wieder anmelden, und der Lernstand ist zurück.
 
+Freunde mit Gastkonto (Bestenliste) haben ebenfalls eine Kopie auf dem Server, kommen aber nur auf diesem einen Gerät
+an sie heran. Die Bestenliste selbst liest nie den Lernstand, sondern nur Spitznamen und Punkte (siehe
+[Bestenliste mit Freunden](#bestenliste-mit-freunden)).
+
 Die Fragen selbst liegen als Dateien im Repository. Die App lädt sie bei jedem Start frisch und hält eine Kopie für
 den Offline-Modus bereit.
 
@@ -563,6 +744,7 @@ den Offline-Modus bereit.
 public/data/                 Fächer, Fragen und Bilder (siehe „Fragen hinzufügen“)
 public/icons/                App-Icon (Vorlage app-icon.svg und daraus erzeugte PNG-Dateien)
 scripts/validate-questions.ts  Prüfskript für die Fragendateien
+scripts/migrations.test.ts   Tests der Datenbank-Dateien (laufen mit PGlite, einem Postgres im Test)
 src/
   lib/                       Kernlogik ohne Oberfläche (mit Tests *.test.ts)
     schema.ts                  Fragenformat (zod)
@@ -582,13 +764,15 @@ src/
     sound.ts                   Optionale Töne (Web Audio, ohne Audiodateien)
     confetti.ts                Konfetti für große Momente
     install.ts                 Installiert? Wie installieren (iPad/iPhone, PC)?
+    leaderboard.ts             Bestenliste: Spitzname, Ranglisten, Streak und „% gemeistert“ zum Veröffentlichen
   db/                        Lokaler Speicher (Dexie/IndexedDB)
-  sync/                      Login und Sync mit Supabase (Abgleich mit Tests, Anmeldung, Status)
+  sync/                      Login und Sync mit Supabase (Abgleich mit Tests, Anmeldung, Status), Bestenliste
   data/                      Laden der Fragendateien, Hooks für den Lernstand
   components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog, Update-Hinweis …)
   pages/                     Seiten: Start, Fach, Fragen-Check, Millionär, Lernmodus, Prüfung, Survival,
-                             Schwächen-Training, Einstellungen, Abzeichen, Sync
-supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, siehe „Login und Sync einrichten“)
+                             Schwächen-Training, Einstellungen, Abzeichen, Sync, Bestenliste
+supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, siehe „Login und Sync einrichten“
+                             und „Bestenliste einrichten“)
 .github/workflows/           GitHub Action, die Supabase wach hält
 .env.example                 Vorlage für die Umgebungsvariablen (echte Werte nur in .env.local bzw. bei Vercel)
 vercel.json                  Weiterleitung aller Seiten auf die App (für Vercel)

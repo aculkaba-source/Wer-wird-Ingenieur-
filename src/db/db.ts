@@ -79,6 +79,8 @@ export interface SyncMeta {
   /** Supabase user the local state belongs to; null while signed out */
   userId: string | null
   email: string | null
+  /** an anonymous account of a friend (phase 6): exists only on this device */
+  guest?: boolean
   /** per table: the highest server synced_at seen so far */
   cursors: Partial<Record<SyncTable, string>>
   /** ISO timestamp of the last completed sync */

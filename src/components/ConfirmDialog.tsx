@@ -8,8 +8,8 @@ interface ConfirmDialogProps {
   cancelLabel?: string
   onConfirm: () => void
   onCancel: () => void
-  /** dark show look for the Millionär mode */
-  variant?: 'default' | 'show'
+  /** dark show look for the Millionär mode, red confirm button for what cannot be undone */
+  variant?: 'default' | 'show' | 'danger'
 }
 
 export function ConfirmDialog({
@@ -61,7 +61,13 @@ export function ConfirmDialog({
           </button>
           <button
             type="button"
-            className={show ? 'btn bg-show-gold text-slate-950 hover:brightness-110' : 'btn-primary'}
+            className={
+              show
+                ? 'btn bg-show-gold text-slate-950 hover:brightness-110'
+                : variant === 'danger'
+                  ? 'btn bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-400'
+                  : 'btn-primary'
+            }
             onClick={onConfirm}
           >
             {confirmLabel}

@@ -1,0 +1,550 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useSearchParams } from 'react-router'
+import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
+import { ChevronLeft, Refresh, Share, Trophy } from '../components/icons.tsx'
+import { useAppData } from '../data/useAppData.ts'
+import { pluralize } from '../lib/format.ts'
+import { isIosBrowser } from '../lib/install.ts'
+import {
+  cleanNickname,
+  NICKNAME_MAX,
+  nicknameProblem,
+  viewEntries,
+  type LeaderboardRow,
+  type LeaderboardView,
+  type RankedEntry,
+} from '../lib/leaderboard.ts'
+import { formatEuro } from '../lib/numbers.ts'
+import { syncConfigured } from '../sync/client.ts'
+import { fetchLeaderboard, leaveLeaderboard, setNickname } from '../sync/leaderboard.ts'
+import { useSync } from '../sync/useSync.ts'
+
+type Board =
+  | { state: 'loading' }
+  | { state: 'join' }
+  | { state: 'error'; message: string }
+  | { state: 'ready'; rows: LeaderboardRow[] }
+
+const inputClass =
+  'min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
+
+export function LeaderboardPage() {
+  const sync = useSync()
+  const signedIn = ['syncing', 'synced', 'offline', 'error'].includes(sync.status) && sync.userId !== null
+  const [board, setBoard] = useState<Board>({ state: 'loading' })
+  const [reload, setReload] = useState(0)
+
+  const { status, syncNow } = sync
+  const ready = status !== 'starting' && status !== 'disabled'
+  useEffect(() => {
+    if (!signedIn) return
+    let cancelled = false
+    // upload the latest rounds first, so the own points are up to date
+    syncNow()
+      .catch(() => {})
+      .then(() => fetchLeaderboard())
+      .then(
+        (rows) => !cancelled && setBoard(rows === null ? { state: 'join' } : { state: 'ready', rows }),
+        (e: unknown) => !cancelled && setBoard({ state: 'error', message: (e as Error).message }),
+      )
+    return () => {
+      cancelled = true
+    }
+  }, [signedIn, reload, syncNow])
+  // without an account there is nothing to load: show how to join
+  const shown: Board = signedIn ? board : { state: 'join' }
+
+  return (
+    <main className="safe-page mx-auto max-w-2xl">
+      <Link to="/" className="link-back">
+        <ChevronLeft size={18} /> Startseite
+      </Link>
+      <h1 className="mt-2 flex items-center gap-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <Trophy size={28} className="text-amber-500" /> Bestenliste
+      </h1>
+      <p className="mt-1 text-slate-500 dark:text-slate-400">
+        Lernt gemeinsam und spornt euch an – sichtbar sind nur Spitznamen und Punkte.
+      </p>
+
+      {!syncConfigured ? (
+        <p className="card mt-6 text-slate-600 dark:text-slate-300">
+          Die Bestenliste ist in dieser Version der App nicht verfügbar.
+        </p>
+      ) : !ready || shown.state === 'loading' ? (
+        <p className="card mt-6 text-slate-500" role="status">
+          Wird geladen …
+        </p>
+      ) : shown.state === 'join' ? (
+        <JoinForm signedIn={signedIn} onJoined={() => setReload((n) => n + 1)} />
+      ) : shown.state === 'error' ? (
+        <section className="card mt-6" role="alert">
+          <p className="font-semibold">Die Bestenliste konnte nicht geladen werden.</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{shown.message}</p>
+          <button type="button" className="btn-secondary mt-4" onClick={() => setReload((n) => n + 1)}>
+            <Refresh size={18} /> Erneut versuchen
+          </button>
+        </section>
+      ) : (
+        <>
+          <Standings rows={shown.rows} onRefresh={() => setReload((n) => n + 1)} />
+          <MyMembership rows={shown.rows} onChanged={() => setReload((n) => n + 1)} />
+        </>
+      )}
+      <PrivacyNote />
+    </main>
+  )
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+
+function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => void }) {
+  const { joinLeaderboard } = useSync()
+  const [params] = useSearchParams()
+  const [nickname, setNicknameInput] = useState('')
+  const [code, setCode] = useState(() => params.get('code') ?? '')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  // Safari and the home screen app keep separate data on iPad and iPhone: join where you will play
+  const installFirst = !signedIn && isIosBrowser()
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    const name = cleanNickname(nickname)
+    const problem = nicknameProblem(name)
+    if (problem) {
+      setError(problem)
+      return
+    }
+    if (!code.trim()) {
+      setError('Bitte gib den Beitrittscode ein.')
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      await joinLeaderboard(code.trim(), name)
+      onJoined()
+    } catch (err) {
+      setError((err as Error).message)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="card mt-6 space-y-4" aria-labelledby="join-title">
+      <div>
+        <h2 id="join-title" className="text-lg font-bold">
+          Mitmachen
+        </h2>
+        <p className="mt-1 text-slate-600 dark:text-slate-300">
+          {signedIn
+            ? 'Wähle einen Spitznamen und gib den Beitrittscode ein.'
+            : 'Du brauchst kein Konto, keine E-Mail-Adresse und kein Passwort – nur einen Spitznamen und den Beitrittscode.'}
+        </p>
+      </div>
+
+      {installFirst && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+          <p className="font-semibold">Tipp: Erst die App installieren, dann mitmachen</p>
+          <p className="mt-1">
+            Safari und die App auf dem Home-Bildschirm speichern getrennt. Lege die App zuerst über{' '}
+            <strong>Teilen</strong> <Share size={14} className="inline align-[-2px]" /> →{' '}
+            <strong>„Zum Home-Bildschirm“</strong> an, öffne sie und tritt dort bei.
+            {code.trim() && (
+              <>
+                {' '}
+                Dein Beitrittscode: <strong className="font-mono">{code.trim()}</strong>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+
+      <form onSubmit={submit} className="space-y-3" noValidate>
+        <div className="space-y-1">
+          <label htmlFor="nickname" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+            Spitzname
+          </label>
+          <input
+            id="nickname"
+            autoComplete="nickname"
+            autoCapitalize="words"
+            spellCheck={false}
+            maxLength={NICKNAME_MAX}
+            enterKeyHint="next"
+            value={nickname}
+            onChange={(e) => setNicknameInput(e.target.value)}
+            className={inputClass}
+            placeholder="z. B. Statik-Profi"
+          />
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            2–{NICKNAME_MAX} Zeichen. Bitte nicht dein voller Name.
+          </p>
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="join-code" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+            Beitrittscode
+          </label>
+          <input
+            id="join-code"
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            className={inputClass}
+          />
+        </div>
+        <button type="submit" className="btn-primary w-full sm:w-auto" disabled={busy}>
+          {busy ? 'Einen Moment …' : 'Mitmachen'}
+        </button>
+      </form>
+      {error && (
+        <p
+          role="alert"
+          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
+        >
+          {error}
+        </p>
+      )}
+
+      {!signedIn && (
+        <div className="space-y-1 border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <p>
+            <strong className="text-slate-700 dark:text-slate-200">Gut zu wissen:</strong> Dein Spielstand gilt nur in
+            dieser App auf diesem Gerät. Löschst du die App oder die Website-Daten, fängst du neu an.
+          </p>
+          <p>
+            Du hast ein Konto mit E-Mail und Passwort?{' '}
+            <Link to="/sync" className="font-medium text-accent-700 underline dark:text-accent-300">
+              Dann melde dich zuerst an.
+            </Link>
+          </p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+
+const VIEWS: { id: LeaderboardView; label: string }[] = [
+  { id: 'week', label: 'Wochenliga' },
+  { id: 'streak', label: 'Streak' },
+  { id: 'mastery', label: 'Gemeistert' },
+]
+
+const MEDALS = ['🥇', '🥈', '🥉']
+
+function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () => void }) {
+  const { data } = useAppData()
+  const subjects = data.subjects.filter((s) => s.questions.length > 0).map((s) => s.subject)
+  const [view, setView] = useState<LeaderboardView>('week')
+  const [subjectId, setSubjectId] = useState<string | undefined>(subjects[0]?.id)
+  const entries = viewEntries(rows, view, subjectId)
+
+  const format = (v: number) =>
+    view === 'week' ? formatEuro(v) : view === 'streak' ? pluralize(v, 'Tag', 'Tage') : `${v} %`
+  const empty =
+    view === 'week'
+      ? 'Diese Woche hat noch niemand Punkte. Spiel eine Runde!'
+      : view === 'streak'
+        ? 'Gerade hat niemand einen Streak.'
+        : 'In diesem Fach hat noch niemand Fragen gemeistert.'
+
+  return (
+    <section className="card mt-6 space-y-4" aria-label="Rangliste">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div
+          role="tablist"
+          aria-label="Wertung"
+          className="flex flex-1 rounded-xl bg-slate-100 p-1 sm:flex-none dark:bg-slate-800"
+        >
+          {VIEWS.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              role="tab"
+              aria-selected={view === v.id}
+              onClick={() => setView(v.id)}
+              className={`min-h-11 flex-1 rounded-lg px-1 text-sm font-semibold transition sm:flex-none sm:px-4 ${
+                view === v.id
+                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="grid size-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          onClick={onRefresh}
+          aria-label="Aktualisieren"
+          title="Aktualisieren"
+        >
+          <Refresh size={20} />
+        </button>
+      </div>
+
+      <p className="text-sm text-slate-500 dark:text-slate-400">
+        {view === 'week'
+          ? 'Punkte seit Montag, 4:00 Uhr – gezählt wie beim Konto. Jeden Montag um 4:00 Uhr beginnt eine neue Woche.'
+          : view === 'streak'
+            ? 'Lerntage am Stück mit mindestens 10 beantworteten Fragen.'
+            : 'Anteil der Fragen eines Fachs, die im Karteikasten in Fach 5 liegen.'}
+      </p>
+
+      {view === 'mastery' && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Fach">
+          {subjects.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={subjectId === s.id}
+              onClick={() => setSubjectId(s.id)}
+              className={`chip ${
+                subjectId === s.id
+                  ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
+                  : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
+              }`}
+            >
+              {s.name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {entries.length === 0 || (entries.length === 1 && entries[0].isMe && entries[0].value === 0) ? (
+        <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+          {empty}
+        </p>
+      ) : (
+        <ol className="space-y-1.5" data-testid="leaderboard-list">
+          {entries.map((e) => (
+            <Entry key={`${e.nickname}-${e.isMe}`} entry={e} value={format(e.value)} />
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}
+
+function Entry({ entry: e, value }: { entry: RankedEntry; value: string }) {
+  return (
+    <li
+      aria-current={e.isMe ? 'true' : undefined}
+      className={`flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ${
+        e.isMe
+          ? 'bg-accent-50 ring-2 ring-accent-500 dark:bg-accent-950 dark:ring-accent-400'
+          : 'bg-slate-50 dark:bg-slate-800/60'
+      }`}
+    >
+      <span className="w-8 shrink-0 text-center text-lg font-bold tabular-nums" aria-label={`Platz ${e.rank}`}>
+        {e.value > 0 && e.rank <= 3 ? MEDALS[e.rank - 1] : e.rank}
+      </span>
+      <span className="min-w-0 flex-1 truncate font-semibold">
+        {e.nickname}
+        {e.isMe && <span className="ml-2 text-sm font-medium text-accent-700 dark:text-accent-300">(du)</span>}
+      </span>
+      <span className="shrink-0 font-semibold tabular-nums">{value}</span>
+    </li>
+  )
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+
+function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: () => void }) {
+  const { guest, deleteAccount } = useSync()
+  const me = rows.find((r) => r.isMe)
+  const [editing, setEditing] = useState(false)
+  const [name, setName] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [confirm, setConfirm] = useState<'none' | 'leave' | 'delete'>('none')
+  const [shared, setShared] = useState(false)
+
+  const saveName = async (e: FormEvent) => {
+    e.preventDefault()
+    const clean = cleanNickname(name)
+    const problem = nicknameProblem(clean)
+    if (problem) {
+      setError(problem)
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      await setNickname(clean)
+      setEditing(false)
+      onChanged()
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const act = async (action: 'leave' | 'delete') => {
+    setBusy(true)
+    setError(null)
+    try {
+      if (action === 'leave' && !guest) await leaveLeaderboard()
+      // a friend's guest account exists only for the leaderboard: leaving deletes it,
+      // the learning state stays on the device
+      else await deleteAccount(action === 'leave')
+      setConfirm('none')
+      onChanged()
+    } catch (err) {
+      setConfirm('none')
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const invite = async () => {
+    const url = `${window.location.origin}/bestenliste`
+    const text = 'Lern mit mir für die Prüfungen – in der Bestenliste von „Wer wird Ingenieur?“.'
+    try {
+      if (navigator.share) await navigator.share({ title: 'Wer wird Ingenieur?', text, url })
+      else {
+        await navigator.clipboard.writeText(`${text} ${url}`)
+        setShared(true)
+      }
+    } catch {
+      // closed the share sheet
+    }
+  }
+
+  return (
+    <section className="card mt-6 space-y-4" aria-labelledby="me-title">
+      <h2 id="me-title" className="text-lg font-bold">
+        Dein Eintrag
+      </h2>
+      {editing ? (
+        <form onSubmit={saveName} className="flex flex-col gap-2 sm:flex-row" noValidate>
+          <label htmlFor="new-nickname" className="sr-only">
+            Neuer Spitzname
+          </label>
+          <input
+            id="new-nickname"
+            autoFocus
+            maxLength={NICKNAME_MAX}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputClass}
+          />
+          <div className="flex gap-2">
+            <button type="submit" className="btn-primary" disabled={busy}>
+              Speichern
+            </button>
+            <button type="button" className="btn-secondary" onClick={() => setEditing(false)}>
+              Abbrechen
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p>
+            Spitzname: <strong data-testid="my-nickname">{me?.nickname}</strong>
+          </p>
+          <button
+            type="button"
+            className="btn-secondary min-h-11 px-4 text-sm"
+            onClick={() => {
+              setName(me?.nickname ?? '')
+              setError(null)
+              setEditing(true)
+            }}
+          >
+            Ändern
+          </button>
+        </div>
+      )}
+      {error && (
+        <p
+          role="alert"
+          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
+        >
+          {error}
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+        <button type="button" className="btn-secondary min-h-11 px-4 text-sm" onClick={() => void invite()}>
+          <Share size={18} /> {shared ? 'Link kopiert' : 'Freunde einladen'}
+        </button>
+        <button type="button" className="btn-secondary min-h-11 px-4 text-sm" onClick={() => setConfirm('leave')}>
+          Austreten
+        </button>
+        <button
+          type="button"
+          className="btn min-h-11 border border-red-300 px-4 text-sm text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950"
+          onClick={() => setConfirm('delete')}
+        >
+          Konto löschen
+        </button>
+      </div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">
+        Zum Einladen brauchen deine Freunde zusätzlich den Beitrittscode – den gibst du ihnen selbst.
+      </p>
+
+      <ConfirmDialog
+        open={confirm === 'leave'}
+        title="Aus der Bestenliste austreten?"
+        confirmLabel={busy ? 'Einen Moment …' : 'Austreten'}
+        cancelLabel="Dabeibleiben"
+        onCancel={() => setConfirm('none')}
+        onConfirm={() => void act('leave')}
+      >
+        {guest
+          ? 'Dein Eintrag und dein Gastkonto werden gelöscht. Dein Lernstand bleibt auf diesem Gerät, und du kannst jederzeit wieder mitmachen.'
+          : 'Dein Eintrag verschwindet aus der Bestenliste. Dein Konto und der Sync zwischen deinen Geräten bleiben.'}
+      </ConfirmDialog>
+      <ConfirmDialog
+        open={confirm === 'delete'}
+        title="Konto endgültig löschen?"
+        variant="danger"
+        confirmLabel={busy ? 'Einen Moment …' : 'Endgültig löschen'}
+        cancelLabel="Abbrechen"
+        onCancel={() => setConfirm('none')}
+        onConfirm={() => void act('delete')}
+      >
+        {guest
+          ? 'Dein Eintrag, dein Gastkonto und dein gesamter Lernstand werden gelöscht – auf dem Server und auf diesem Gerät. Das lässt sich nicht rückgängig machen.'
+          : 'Dein Konto und dein gesamter Lernstand werden gelöscht – auf dem Server und auf diesem Gerät. Auch der Sync mit deinen anderen Geräten endet. Das lässt sich nicht rückgängig machen.'}
+      </ConfirmDialog>
+    </section>
+  )
+}
+
+function PrivacyNote() {
+  return (
+    <details className="mt-6 px-1 text-sm text-slate-500 dark:text-slate-400">
+      <summary className="min-h-11 cursor-pointer py-2 font-medium text-slate-600 dark:text-slate-300">
+        Datenschutz
+      </summary>
+      <div className="space-y-2 pb-2">
+        <p>
+          Für die Bestenliste speichert die App deinen Spitznamen und deinen Lernstand (Spielergebnisse und
+          Karteikasten) in einer Datenbank in Frankfurt (Supabase). Andere sehen nur deinen Spitznamen, deine Punkte
+          dieser Woche, deinen Streak und wie viel Prozent du pro Fach gemeistert hast – nie deinen Lernstand, keine
+          E-Mail-Adresse.
+        </p>
+        <p>
+          Wer ohne Konto mitmacht, bekommt ein anonymes Gastkonto ohne E-Mail-Adresse, das nur auf diesem Gerät gilt. Es
+          gibt kein Tracking und keine Werbung.
+        </p>
+        <p>
+          Austreten geht jederzeit: Dein Eintrag verschwindet sofort. Ein Gastkonto wird dabei samt seiner Daten auf dem
+          Server gelöscht, dein Spielstand auf diesem Gerät bleibt. „Konto löschen“ löscht alles – auf dem Server und
+          auf diesem Gerät.
+        </p>
+      </div>
+    </details>
+  )
+}

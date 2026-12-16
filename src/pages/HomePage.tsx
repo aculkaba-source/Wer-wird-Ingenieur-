@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
-import { Alert, ChevronRight, ClipboardCheck, Flame, Logo, Medal, Settings } from '../components/icons.tsx'
+import { Alert, ChevronRight, ClipboardCheck, Flame, Logo, Medal, Settings, Trophy } from '../components/icons.tsx'
 import { useAppData } from '../data/useAppData.ts'
 import type { SubjectData } from '../data/loader.ts'
 import { useMotivation, type Motivation } from '../data/useMotivation.ts'
@@ -17,6 +17,7 @@ import { formatDateTime, pluralize } from '../lib/format.ts'
 import { summarizeProgress, type LeitnerState } from '../lib/leitner.ts'
 import { examCountdown, examDateOf, formatGoal, STREAK_MIN_ANSWERS } from '../lib/motivation.ts'
 import { formatEuro } from '../lib/numbers.ts'
+import { syncConfigured } from '../sync/client.ts'
 
 const MODE_NAMES: Record<string, string> = {
   millionaire: 'Millionär',
@@ -217,6 +218,24 @@ function Dashboard({ motivation: m }: { motivation: Motivation }) {
         </div>
         <ChevronRight className="shrink-0 text-slate-400" />
       </Link>
+
+      {syncConfigured && (
+        <Link
+          to="/bestenliste"
+          className="card flex items-center gap-4 py-4 transition hover:border-accent-300 hover:shadow-md md:col-span-2 dark:hover:border-accent-700"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300">
+            <Trophy size={24} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Bestenliste</span>
+            <span className="block text-sm text-slate-600 dark:text-slate-300">
+              Wochenliga mit Freunden – wer sammelt diese Woche die meisten Punkte?
+            </span>
+          </span>
+          <ChevronRight className="shrink-0 text-slate-400" />
+        </Link>
+      )}
     </div>
   )
 }
