@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { BadgeWatcher } from './components/BadgeWatcher.tsx'
 import { LeaderboardPublisher } from './components/LeaderboardPublisher.tsx'
@@ -21,6 +22,8 @@ import { syncConfigured } from './sync/client.ts'
 import { SyncProvider } from './sync/SyncProvider.tsx'
 
 export default function App() {
+  // tell the start guard in index.html that the app is running
+  useEffect(() => window.__wwiStarted?.(), [])
   return (
     <BrowserRouter>
       <ScrollToTop />

@@ -58,6 +58,20 @@ export default defineConfig({
         // on the very first installation the worker takes over the open page right away (offline mode
         // without a restart); updates still wait for "Aktualisieren"
         clientsClaim: true,
+        // Own cache name: the first worker with this name downloads every file again instead of keeping
+        // entries from the old cache "workbox-precache-v2-…", which cleanupOutdatedCaches then deletes.
+        // (December 2026: an update during a deployment stored index.html under a script name on the iPad.)
+        cacheId: 'wer-wird-ingenieur',
+        // The worker downloads the files one after another and keeps what it already has if the
+        // installation fails. Files with a hash in their name come first: while a deployment is still
+        // switching they do not exist yet (404), so the installation stops before index.html and the
+        // other files without a hash could be stored in their old version. index.html comes last.
+        manifestTransforms: [
+          (entries) => {
+            const rank = (url: string) => (url.startsWith('assets/') ? 0 : url === 'index.html' ? 2 : 1)
+            return { manifest: [...entries].sort((a, b) => rank(a.url) - rank(b.url)), warnings: [] }
+          },
+        ],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {

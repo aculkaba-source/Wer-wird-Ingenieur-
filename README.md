@@ -449,6 +449,14 @@ Runde wird also nie mitten im Spiel unterbrochen. Welche Version gerade läuft, 
 Neue Fragen erscheinen online auch ohne Aktualisieren: Die App lädt die Fragendateien bei jedem Start frisch und nimmt
 nur offline die zuletzt geladene Version.
 
+**Wenn die App nach einem Update nicht startet:** Die App merkt das selbst, leert einmal ihren Offline-Speicher und lädt
+neu (der Lernstand bleibt erhalten). Klappt auch das nicht, erscheint „Die App konnte nicht gestartet werden.“ mit dem
+Knopf **App neu laden**. Hilft auch der nicht: App ganz schließen (in der App-Übersicht nach oben wischen) und wieder
+öffnen. Hintergrund (Dezember 2026): Kam ein Update genau in dem Moment, in dem Vercel die neue Version freischaltet,
+konnte sich die App eine falsche Datei merken und blieb dunkelblau. Dagegen helfen jetzt drei Dinge: Fehlende Dateien
+liefern einen Fehler statt der Startseite (`vercel.json`), beim Update lädt die App die Programmdateien vor der
+Startseite (`vite.config.ts`), und eine Startsicherung in `index.html` greift ein, falls die App trotzdem nicht startet.
+
 **App-Icon ändern:** Die Vorlage ist `public/icons/app-icon.svg`. Die PNG-Dateien daneben (`pwa-192.png`,
 `pwa-512.png`, `apple-touch-icon.png`, `favicon-32.png`) sind daraus erzeugt und müssen bei einer Änderung neu
 erzeugt werden (z. B. Claude Code darum bitten).
@@ -821,7 +829,7 @@ supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, sieh
                              und „Bestenliste einrichten“)
 .github/workflows/           GitHub Action, die Supabase wach hält
 .env.example                 Vorlage für die Umgebungsvariablen (echte Werte nur in .env.local bzw. bei Vercel)
-vercel.json                  Weiterleitung aller Seiten auf die App (für Vercel)
+vercel.json                  Weiterleitung der App-Seiten auf die App (für Vercel); fehlende Dateien → 404
 ```
 
 Technik: Vite, React, TypeScript, Tailwind CSS, KaTeX, Dexie, Supabase, zod, Vitest, vite-plugin-pwa (Workbox).

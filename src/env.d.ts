@@ -12,3 +12,10 @@ interface ImportMetaEnv {
 declare const __APP_VERSION__: string
 /** ISO time of this build */
 declare const __BUILD_DATE__: string
+
+interface Window {
+  /** start guard (index.html): the app has rendered, no recovery needed */
+  __wwiStarted?: () => void
+  /** start guard (index.html): empties the offline cache once and reloads (true); force also after the start */
+  __wwiRecover?: (force: boolean) => boolean
+}

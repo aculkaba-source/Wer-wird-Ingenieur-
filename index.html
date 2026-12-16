@@ -15,6 +15,72 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Start guard: if the app does not start (e.g. a broken file in the offline cache after an update),
+      // the offline cache is emptied once and the page reloaded. The learning progress (IndexedDB) stays.
+      ;(function () {
+        var KEY = 'wer-wird-ingenieur:recovery-at'
+        var started = false
+        function clearAppCache() {
+          var jobs = []
+          if (navigator.serviceWorker)
+            jobs.push(
+              navigator.serviceWorker.getRegistrations().then(function (rs) {
+                return Promise.all(rs.map(function (r) { return r.unregister() }))
+              }),
+            )
+          if (window.caches)
+            jobs.push(
+              caches.keys().then(function (ks) {
+                return Promise.all(ks.map(function (k) { return caches.delete(k) }))
+              }),
+            )
+          return Promise.all(jobs).catch(function () {})
+        }
+        function reset() {
+          clearAppCache().then(function () { location.reload() })
+        }
+        function showHelp() {
+          var root = document.getElementById('root')
+          if (!root || document.getElementById('start-help')) return
+          root.innerHTML =
+            '<div id="start-help" style="font-family:system-ui,sans-serif;max-width:28rem;margin:20vh auto 0;padding:1.5rem;text-align:center;color:#64748b">' +
+            '<p style="font-size:1.15rem;font-weight:600;margin:0 0 .5rem">Die App konnte nicht gestartet werden.</p>' +
+            '<p style="margin:0 0 1.25rem">Dein Lernstand bleibt erhalten. Tippe auf „App neu laden“. Hilft das nicht, schließe die App ganz und öffne sie wieder.</p>' +
+            '<button type="button" style="font:inherit;font-weight:600;color:#fff;background:#4f46e5;border:0;border-radius:.75rem;padding:.75rem 1.25rem;min-height:48px">App neu laden</button></div>'
+          root.querySelector('button').onclick = reset
+        }
+        // returns true if the page is reloaded
+        function recover(force) {
+          if (started && !force) return false
+          var last = 0
+          try { last = Number(localStorage.getItem(KEY)) || 0 } catch (e) {}
+          // at most one automatic attempt every 10 minutes, so a broken version cannot reload forever
+          if (Date.now() - last < 10 * 60 * 1000) {
+            if (!started) showHelp()
+            return false
+          }
+          try { localStorage.setItem(KEY, String(Date.now())) } catch (e) {}
+          reset()
+          return true
+        }
+        window.__wwiStarted = function () { started = true }
+        window.__wwiRecover = recover
+        // a script or stylesheet of the app could not be loaded
+        window.addEventListener(
+          'error',
+          function (e) {
+            var t = e.target
+            if (!t || !t.tagName) return
+            if (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && /stylesheet|modulepreload/.test(t.rel))) recover(false)
+          },
+          true,
+        )
+        // from the offline cache the app starts in well under a second; from the network it may take longer
+        var fromCache = !!(navigator.serviceWorker && navigator.serviceWorker.controller)
+        setTimeout(function () { recover(false) }, fromCache ? 8000 : 30000)
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
