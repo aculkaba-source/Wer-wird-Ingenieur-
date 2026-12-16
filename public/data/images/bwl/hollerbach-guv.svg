@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="567" height="604" viewBox="0 0 567 604" font-family="-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Inter, Roboto, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="38" font-size="20" font-weight="700" fill="#0f172a">Hollerbach Handels-AG</text>
+<rect x="275.5" y="22" width="201.7" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="376.4" y="37.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">Fiktives Beispielunternehmen</text>
+<text x="18" y="64" font-size="14" fill="#475569">Konzern-Gewinn- und Verlustrechnung (Gesamtkostenverfahren) · in Mio. €</text>
+<rect x="18" y="78" width="531" height="28" fill="#1e293b" rx="4"/>
+<text x="28" y="97" font-size="14" font-weight="700" fill="#ffffff">Position</text>
+<text x="414.4" y="97" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">2025</text>
+<text x="516.0" y="97" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">2024</text>
+<text x="28" y="125" font-size="15" font-weight="400" fill="#0f172a">Umsatzerlöse</text>
+<text x="414.4" y="125" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">6.842,7</text>
+<text x="516.0" y="125" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">7.315,4</text>
+<rect x="18" y="134" width="531" height="28" fill="#f8fafc"/>
+<text x="28" y="153" font-size="15" font-weight="400" fill="#0f172a">Bestandsveränderungen</text>
+<text x="414.4" y="153" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">12,4</text>
+<text x="516.0" y="153" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">38,9</text>
+<text x="28" y="181" font-size="15" font-weight="400" fill="#0f172a">Andere aktivierte Eigenleistungen</text>
+<text x="414.4" y="181" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">8,3</text>
+<text x="516.0" y="181" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">9,1</text>
+<rect x="18" y="190" width="531" height="28" fill="#f8fafc"/>
+<text x="28" y="209" font-size="15" font-weight="400" fill="#0f172a">Sonstige betriebliche Erträge</text>
+<text x="414.4" y="209" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">121,6</text>
+<text x="516.0" y="209" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">104,2</text>
+<text x="28" y="237" font-size="15" font-weight="400" fill="#0f172a">Materialaufwand</text>
+<text x="414.4" y="237" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−6.028,5</text>
+<text x="516.0" y="237" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−6.402,7</text>
+<rect x="18" y="246" width="531" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="246" x2="549" y2="246" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="265" font-size="15" font-weight="600" fill="#0f172a">Rohergebnis</text>
+<text x="414.4" y="265" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">956,5</text>
+<text x="516.0" y="265" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.064,9</text>
+<text x="28" y="293" font-size="15" font-weight="400" fill="#0f172a">Personalaufwand</text>
+<text x="414.4" y="293" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−512,8</text>
+<text x="516.0" y="293" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−498,6</text>
+<rect x="18" y="302" width="531" height="28" fill="#f8fafc"/>
+<text x="28" y="321" font-size="15" font-weight="400" fill="#0f172a">Abschreibungen</text>
+<text x="414.4" y="321" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−186,4</text>
+<text x="516.0" y="321" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−121,5</text>
+<text x="28" y="349" font-size="15" font-weight="400" fill="#0f172a">Sonstige betriebliche Aufwendungen</text>
+<text x="414.4" y="349" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−241,9</text>
+<text x="516.0" y="349" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−228,3</text>
+<rect x="18" y="358" width="531" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="358" x2="549" y2="358" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="377" font-size="15" font-weight="600" fill="#0f172a">Betriebsergebnis (EBIT)</text>
+<text x="414.4" y="377" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">15,4</text>
+<text x="516.0" y="377" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">216,5</text>
+<text x="28" y="405" font-size="15" font-weight="400" fill="#0f172a">Ergebnis aus at-Equity-Beteiligungen</text>
+<text x="414.4" y="405" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−4,2</text>
+<text x="516.0" y="405" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">3,1</text>
+<rect x="18" y="414" width="531" height="28" fill="#f8fafc"/>
+<text x="28" y="433" font-size="15" font-weight="400" fill="#0f172a">Zinserträge</text>
+<text x="414.4" y="433" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">6,8</text>
+<text x="516.0" y="433" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">5,9</text>
+<text x="28" y="461" font-size="15" font-weight="400" fill="#0f172a">Zinsaufwendungen</text>
+<text x="414.4" y="461" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−98,7</text>
+<text x="516.0" y="461" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−71,4</text>
+<rect x="18" y="470" width="531" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="470" x2="549" y2="470" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="489" font-size="15" font-weight="600" fill="#0f172a">Finanzergebnis</text>
+<text x="414.4" y="489" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−96,1</text>
+<text x="516.0" y="489" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−62,4</text>
+<rect x="18" y="498" width="531" height="28" fill="#e2e8f0"/>
+<line x1="18" y1="498" x2="549" y2="498" stroke="#64748b" stroke-width="1"/>
+<text x="28" y="517" font-size="15" font-weight="600" fill="#0f172a">Ergebnis vor Ertragsteuern (EBT)</text>
+<text x="414.4" y="517" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−80,7</text>
+<text x="516.0" y="517" font-size="15" font-weight="600" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">154,1</text>
+<text x="28" y="545" font-size="15" font-weight="400" fill="#0f172a">Ertragsteuern</text>
+<text x="414.4" y="545" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−9,6</text>
+<text x="516.0" y="545" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−41,2</text>
+<rect x="18" y="554" width="531" height="28" fill="#cbd5e1"/>
+<line x1="18" y1="554" x2="549" y2="554" stroke="#0f172a" stroke-width="1"/>
+<line x1="18" y1="557" x2="549" y2="557" stroke="#0f172a" stroke-width="1"/>
+<text x="28" y="573" font-size="15" font-weight="700" fill="#0f172a">Jahresergebnis</text>
+<text x="414.4" y="573" font-size="15" font-weight="700" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−90,3</text>
+<text x="516.0" y="573" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">112,9</text>
+<line x1="18" y1="582" x2="549" y2="582" stroke="#0f172a" stroke-width="1.5"/>
+</svg>

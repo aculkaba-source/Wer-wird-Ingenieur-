@@ -1,17 +1,39 @@
 /**
  * Parses a number typed by the user. Accepts comma or dot as decimal separator,
  * spaces as digit groups, a unicode minus and scientific notation ("1,5e3").
- * Returns null if the input is not a single number (e.g. "1.000,5").
+ * Thousands separators are accepted where they are unambiguous: "1.234,5", "1,234.5" and
+ * "1.234.567" (several groups of three). A single dot as in "2.718" stays a decimal point.
+ * Returns null if the input is not a single number (e.g. "1,2,3").
  */
 export function parseNumberInput(input: string): number | null {
-  const s = input
+  const compact = input
     .trim()
     .replace(/[\s  ']/g, '')
     .replace(/[−–]/g, '-')
-    .replace(',', '.')
+  const [, sign, body] = /^([+-]?)(.*)$/.exec(compact) as RegExpExecArray
+  let digits: string
+  if (/^\d{1,3}(\.\d{3})+,\d*$/.test(body)) digits = body.replace(/\./g, '').replace(',', '.')
+  else if (/^\d{1,3}(,\d{3})+\.\d*$/.test(body)) digits = body.replace(/,/g, '')
+  else if (/^\d{1,3}(\.\d{3}){2,}$/.test(body)) digits = body.replace(/\./g, '')
+  else if (/^\d{1,3}(,\d{3}){2,}$/.test(body)) digits = body.replace(/,/g, '')
+  else digits = body.replace(',', '.')
+  const s = sign + digits
   if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return null
   const n = Number(s)
   return Number.isFinite(n) ? n : null
+}
+
+/**
+ * How a typed number with a dot was understood, in German format ("2.718" → "2,718"), so that a dot meant as a
+ * thousands separator does not go unnoticed. Null if there is nothing to point out.
+ */
+export function numberInputEcho(input: string): string | null {
+  const trimmed = input.trim()
+  if (!trimmed.includes('.')) return null
+  const value = parseNumberInput(trimmed)
+  if (value === null) return null
+  const shown = formatNumber(value)
+  return shown === trimmed ? null : shown
 }
 
 /** Absolute tolerance used when the solution is exactly 0. */

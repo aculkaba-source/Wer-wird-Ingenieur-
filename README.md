@@ -96,6 +96,10 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   (im Millionär zählt stattdessen der Gewinn).
 - **Rechenaufgaben**: Komma und Punkt werden akzeptiert, die Einheit steht neben dem Feld, auf iPad/iPhone erscheint die
   Zifferntastatur. Die **±-Taste** wechselt das Vorzeichen (die iPhone-Zifferntastatur hat kein Minus).
+  Tausenderpunkte gehen auch: „21.153.100“ und „1.234,5“ werden richtig gelesen. Ein einzelner Punkt wie in „2.718“
+  bleibt ein Dezimalpunkt; die App zeigt dann unter dem Feld „Erkannt als 2,718“.
+- **Bilder zum Vergrößern**: Ein Bild in der Frage (z. B. eine Bilanz) antippen → Vollbild mit Zoom (+/−) und Wischen.
+  „Schließen“ oder die Escape-Taste führt zurück zur Frage.
 - **Formeln** in Fragen, Antworten, Tipps und Erklärungen (KaTeX), auch chemische Formeln mit `\ce{…}`.
 - **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit E-Mail-Adresse und Passwort, danach ist der
   Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
@@ -123,6 +127,7 @@ Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetyp
 | Statik | 190 (138 Multiple Choice, 52 Rechenaufgaben) | Grundbegriffe · Lösungsweg und Freischneiden · Moment und Kraftwinder · Kräftesysteme und Gleichgewicht · Lager und Bauelemente · Statische Bestimmtheit · Fachwerke · Schwerpunkt · Schnittgrößen am Balken · Reibung |
 | Werkstofftechnik | 310 (257 Multiple Choice, 53 Rechenaufgaben) | Grundlagen & Zugversuch · Bindung & Kristallgitter · Gitterfehler & Verfestigung · Erholung & Rekristallisation · Erstarrung & Phasendiagramme · Eisen-Kohlenstoff-Diagramm · Wärmebehandlung · Werkstoffprüfung · Stähle & Bezeichnungen · Gusseisen · Leichtmetalle (Al, Mg, Ti) · Ni-Legierungen & Kriechen |
 | Chemie | 437 (355 Multiple Choice, 82 Rechenaufgaben) | Stoffe & Grundbegriffe · Atombau & Orbitale · Periodensystem · Chemische Bindung · Formeln & Stöchiometrie · Gase & Aggregatzustände · Energie & Kinetik · Lösungen, Säuren & Basen · Redoxreaktionen · Chemisches Gleichgewicht · Elektrochemie · Korrosion · Erdöl & Kraftstoffe · Organische Chemie · Polymere |
+| BWL im Ingenieurwesen | 661 (514 Multiple Choice, 147 Rechenaufgaben) | Grundlagen der BWL · Geschäftsmodelle und Start-ups · Strategisches Management · Marketing und Vertrieb · Materialwirtschaft und Logistik · Produktion · Finanzwirtschaft · Externes Rechnungswesen · Kostenrechnung und Controlling · Organisation · Personal und Führung · Geschäftsbericht lesen · PM: Grundlagen und Ziele · PM: Organisation und Phasen · PM: Methoden und Netzplan · PM: Risiko und Reporting |
 
 Die Statik-Fragen sind aus dem Skript und der Formelsammlung erstellt. Schwerpunkt sind Begriffe, Zusammenhänge und das
 Vorgehen beim Lösen; die Rechenaufgaben sind kurz und lassen sich im Kopf oder mit dem Taschenrechner lösen. Unter jeder
@@ -138,6 +143,17 @@ erstellt. Stellen, die im Skript als prüfungsrelevant markiert sind, und Aufgab
 Gasgesetze, pH-Wert, Oxidationszahlen, Zellspannung, Elektrolyse) sind besonders gut abgedeckt. Reaktionsgleichungen
 stehen als normaler Text (z. B. 2 H₂ + O₂ → 2 H₂O), damit sie auch auf dem iPhone umbrechen. Unter jeder Erklärung steht
 das Kapitel und die Seite im Skript, die Übung und Aufgabe oder die Aufgabe der Probeklausur.
+
+Die BWL-Fragen sind aus dem BWL-Skript (13 Kapitel), dem Skript „Grundlagen Projektmanagement“ und der Altklausur
+WS 2025/26 erstellt. Weil beide Teile in einer gemeinsamen Prüfung (120 Minuten) abgefragt werden, ist
+Projektmanagement kein eigenes Fach, sondern steckt mit vier Kapiteln „PM: …“ im Fach BWL. Das Kapitel
+**„Geschäftsbericht lesen“** übt Aufgabe 1 der Altklausur: Zu jeder Frage gibt es eine Tabelle als Bild
+(antippen zum Vergrößern), aus der Werte abgelesen, in T€ umgerechnet und Kennzahlen berechnet werden (Veränderung in %,
+EBIT-Marge, Eigenkapitalquote, Liquiditätsgrade, Free Cashflow …). Die Tabellen gehören zu drei erfundenen
+Beispielfirmen (im Bild als „Fiktives Beispielunternehmen“ markiert) und zur BayWa-GuV 2020–2024 aus dem Anhang der
+Altklausur. Die Tabellen liegen als SVG unter `public/data/images/bwl/`. Unter jeder Erklärung steht das Kapitel und die
+Seite im Skript oder die Aufgabe der Altklausur.
+
 Die übrigen Fächer folgen.
 
 ### So funktioniert der Karteikasten

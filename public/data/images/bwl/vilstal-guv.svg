@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="761" height="484" viewBox="0 0 761 484" font-family="-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Inter, Roboto, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="38" font-size="20" font-weight="700" fill="#0f172a">Vilstal Präzisionsteile GmbH</text>
+<rect x="323.9" y="22" width="201.7" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="424.8" y="37.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">Fiktives Beispielunternehmen</text>
+<text x="18" y="64" font-size="14" fill="#475569">Gewinn- und Verlustrechnung (Gesamtkostenverfahren, § 275 HGB) · in T€</text>
+<rect x="18" y="78" width="725" height="28" fill="#1e293b" rx="4"/>
+<text x="28" y="97" font-size="14" font-weight="700" fill="#ffffff">Position</text>
+<text x="634.3" y="97" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">2025</text>
+<text x="731.0" y="97" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">2024</text>
+<text x="28" y="125" font-size="15" font-weight="400" fill="#0f172a">1. Umsatzerlöse</text>
+<text x="634.3" y="125" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">58.420</text>
+<text x="731.0" y="125" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">51.360</text>
+<rect x="18" y="134" width="725" height="28" fill="#f8fafc"/>
+<text x="28" y="153" font-size="15" font-weight="400" fill="#0f172a">2. Erhöhung des Bestands an fertigen und unfertigen Erzeugnissen</text>
+<text x="634.3" y="153" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.860</text>
+<text x="731.0" y="153" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">420</text>
+<text x="28" y="181" font-size="15" font-weight="400" fill="#0f172a">3. Andere aktivierte Eigenleistungen</text>
+<text x="634.3" y="181" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">240</text>
+<text x="731.0" y="181" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">180</text>
+<rect x="18" y="190" width="725" height="28" fill="#f8fafc"/>
+<text x="28" y="209" font-size="15" font-weight="400" fill="#0f172a">4. Sonstige betriebliche Erträge</text>
+<text x="634.3" y="209" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">610</text>
+<text x="731.0" y="209" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">540</text>
+<text x="28" y="237" font-size="15" font-weight="400" fill="#0f172a">5. Materialaufwand</text>
+<text x="634.3" y="237" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−27.940</text>
+<text x="731.0" y="237" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−23.880</text>
+<rect x="18" y="246" width="725" height="28" fill="#f8fafc"/>
+<text x="28" y="265" font-size="15" font-weight="400" fill="#0f172a">6. Personalaufwand</text>
+<text x="634.3" y="265" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−18.350</text>
+<text x="731.0" y="265" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−16.920</text>
+<text x="28" y="293" font-size="15" font-weight="400" fill="#0f172a">7. Abschreibungen</text>
+<text x="634.3" y="293" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−3.920</text>
+<text x="731.0" y="293" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−3.610</text>
+<rect x="18" y="302" width="725" height="28" fill="#f8fafc"/>
+<text x="28" y="321" font-size="15" font-weight="400" fill="#0f172a">8. Sonstige betriebliche Aufwendungen</text>
+<text x="634.3" y="321" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−5.480</text>
+<text x="731.0" y="321" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−4.960</text>
+<text x="28" y="349" font-size="15" font-weight="400" fill="#0f172a">9. Sonstige Zinsen und ähnliche Erträge</text>
+<text x="634.3" y="349" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">30</text>
+<text x="731.0" y="349" font-size="15" font-weight="400" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">60</text>
+<rect x="18" y="358" width="725" height="28" fill="#f8fafc"/>
+<text x="28" y="377" font-size="15" font-weight="400" fill="#0f172a">10. Zinsen und ähnliche Aufwendungen</text>
+<text x="634.3" y="377" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−1.180</text>
+<text x="731.0" y="377" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−760</text>
+<text x="28" y="405" font-size="15" font-weight="400" fill="#0f172a">11. Steuern vom Einkommen und vom Ertrag</text>
+<text x="634.3" y="405" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−1.290</text>
+<text x="731.0" y="405" font-size="15" font-weight="400" fill="#b91c1c" text-anchor="end" style="font-variant-numeric: tabular-nums">−720</text>
+<rect x="18" y="414" width="725" height="28" fill="#cbd5e1"/>
+<line x1="18" y1="414" x2="743" y2="414" stroke="#0f172a" stroke-width="1"/>
+<line x1="18" y1="417" x2="743" y2="417" stroke="#0f172a" stroke-width="1"/>
+<text x="28" y="433" font-size="15" font-weight="700" fill="#0f172a">12. Jahresüberschuss</text>
+<text x="634.3" y="433" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">3.000</text>
+<text x="731.0" y="433" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end" style="font-variant-numeric: tabular-nums">1.710</text>
+<line x1="18" y1="442" x2="743" y2="442" stroke="#0f172a" stroke-width="1.5"/>
+<text x="18" y="466" font-size="12" fill="#64748b">Mitarbeitende im Jahresdurchschnitt: 265 (2025), 248 (2024)</text>
+</svg>

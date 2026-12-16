@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatEuro, formatNumber, isNumericCorrect, parseNumberInput } from './numbers.ts'
+import { formatEuro, formatNumber, isNumericCorrect, numberInputEcho, parseNumberInput } from './numbers.ts'
 
 describe('parseNumberInput', () => {
   it.each([
@@ -14,12 +14,38 @@ describe('parseNumberInput', () => {
     ['1,5e3', 1500],
     ['2E-3', 0.002],
     ['10.', 10],
+    ['1.000,5', 1000.5],
+    ['21.153,1', 21153.1],
+    ['-1.604,1', -1604.1],
+    ['21.153.100', 21153100],
+    ['1,234.5', 1234.5],
+    ['1,234,567', 1234567],
+    ['2.718', 2.718],
+    ['0,281', 0.281],
   ])('parses %j as %d', (input, expected) => {
     expect(parseNumberInput(input)).toBe(expected)
   })
 
-  it.each(['', 'abc', '1.000,5', '1,2,3', '5 kN', '--1', 'e5', '.'])('rejects %j', (input) => {
-    expect(parseNumberInput(input)).toBeNull()
+  it.each(['', 'abc', '1,2,3', '1.2.3', '12.34,5', '1.000.5', '1.000,000,5', '5 kN', '--1', 'e5', '.'])(
+    'rejects %j',
+    (input) => {
+      expect(parseNumberInput(input)).toBeNull()
+    },
+  )
+})
+
+describe('numberInputEcho', () => {
+  it('shows how an input with a dot was read', () => {
+    expect(numberInputEcho('2.718')).toBe('2,718')
+    expect(numberInputEcho('5.25')).toBe('5,25')
+    expect(numberInputEcho('21.153,1')).toBe(null)
+    expect(numberInputEcho('21.153.100')).toBe(null)
+  })
+
+  it('stays quiet without a dot or for invalid input', () => {
+    expect(numberInputEcho('12,5')).toBe(null)
+    expect(numberInputEcho('1.2.3')).toBe(null)
+    expect(numberInputEcho('')).toBe(null)
   })
 })
 

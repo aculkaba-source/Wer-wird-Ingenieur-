@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { MathText } from '../../components/MathText.tsx'
-import { formatNumber, parseNumberInput } from '../../lib/numbers.ts'
+import { formatNumber, numberInputEcho, parseNumberInput } from '../../lib/numbers.ts'
 import type { McQuestion, NumericQuestion } from '../../lib/schema.ts'
 import { LETTERS } from '../millionaire/gameState.ts'
 
@@ -89,7 +89,7 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
     if (answered) return
     const value = parseNumberInput(input)
     if (value === null) {
-      setError('Bitte gib eine Zahl ein, z. B. 12,5 (ohne Einheit).')
+      setError('Bitte gib eine Zahl ein, z. B. 12,5 oder 1.250,5 (ohne Einheit).')
       return
     }
     setError(null)
@@ -149,6 +149,11 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
           )}
         </div>
       </div>
+      {!answered && !error && numberInputEcho(input) && (
+        <p className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
+          Erkannt als <strong>{numberInputEcho(input)}</strong>
+        </p>
+      )}
       {error && (
         <p id="learn-error" role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
           {error}
