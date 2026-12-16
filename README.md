@@ -121,10 +121,17 @@ Für Tests gibt es das **Demo-Fach** mit 40 Fragen in 5 Kapiteln (beide Fragetyp
 | Fach | Fragen | Kapitel |
 |---|---|---|
 | Statik | 190 (138 Multiple Choice, 52 Rechenaufgaben) | Grundbegriffe · Lösungsweg und Freischneiden · Moment und Kraftwinder · Kräftesysteme und Gleichgewicht · Lager und Bauelemente · Statische Bestimmtheit · Fachwerke · Schwerpunkt · Schnittgrößen am Balken · Reibung |
+| Werkstofftechnik | 310 (257 Multiple Choice, 53 Rechenaufgaben) | Grundlagen & Zugversuch · Bindung & Kristallgitter · Gitterfehler & Verfestigung · Erholung & Rekristallisation · Erstarrung & Phasendiagramme · Eisen-Kohlenstoff-Diagramm · Wärmebehandlung · Werkstoffprüfung · Stähle & Bezeichnungen · Gusseisen · Leichtmetalle (Al, Mg, Ti) · Ni-Legierungen & Kriechen |
 
 Die Statik-Fragen sind aus dem Skript und der Formelsammlung erstellt. Schwerpunkt sind Begriffe, Zusammenhänge und das
 Vorgehen beim Lösen; die Rechenaufgaben sind kurz und lassen sich im Kopf oder mit dem Taschenrechner lösen. Unter jeder
-Erklärung steht die Stelle im Skript (Abschnitt und Seite). Die übrigen Fächer folgen.
+Erklärung steht die Stelle im Skript (Abschnitt und Seite).
+
+Die Werkstofftechnik-Fragen sind aus dem Skript „Metalle“, einer Zusammenfassung davon und drei alten Klausuren (2009,
+2010, 2015) erstellt. Themen, die in den Klausuren immer wieder vorkamen (Stahlecke und Hebelgesetz, Stahlbezeichnungen,
+Wärmebehandlung, Wöhler- und Kerbschlagversuch, Ausscheidungshärtung), sind besonders gut abgedeckt. Unter jeder
+Erklärung steht das Kapitel im Skript und, falls die Frage an eine Klausuraufgabe angelehnt ist, Jahr und Aufgabe.
+Die übrigen Fächer folgen.
 
 ### So funktioniert der Karteikasten
 
