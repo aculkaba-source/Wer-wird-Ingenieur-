@@ -1,12 +1,18 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type { Settings } from '../lib/settings.ts'
 
 /**
  * Local learning state (IndexedDB). The app works fully offline with it; when signed in, the
  * sync (src/sync) mirrors it to the Supabase tables card_progress, game_results and user_stats.
  */
 
-/** carryover: balance from before phase 3 that no stored round accounted for (hidden in lists) */
-export type GameMode = 'millionaire' | 'learn' | 'carryover'
+/**
+ * The rounds of the game modes, plus two kinds of rows that are not rounds and are hidden in lists:
+ * carryover – balance from before phase 3 that no stored round accounted for;
+ * badge – an earned badge (one row per badge, id "badge:<badgeId>", score 0). Stored here because
+ * results from several devices are merged row by row, so no badge is ever lost in the sync.
+ */
+export type GameMode = 'millionaire' | 'learn' | 'exam' | 'survival' | 'weakness' | 'carryover' | 'badge'
 
 export interface GameResult<Details = unknown> {
   /** UUID, so results from several devices never collide */
@@ -42,13 +48,6 @@ export interface CardProgress {
   updatedAt: string
 }
 
-export interface Settings {
-  /** new questions per subject and day in the Lernmodus */
-  newPerDay: number
-}
-
-export const DEFAULT_SETTINGS: Settings = { newPerDay: 15 }
-
 export interface UserStats {
   /** always LOCAL_USER: the local database holds the state of one person */
   id: string
@@ -57,7 +56,7 @@ export interface UserStats {
    * game results (see getKonto)
    */
   konto?: number
-  /** only stored values; missing ones fall back to DEFAULT_SETTINGS (settings page: phase 4) */
+  /** only stored values; missing or broken ones fall back to DEFAULT_SETTINGS (see normalizeSettings) */
   settings?: Partial<Settings>
   updatedAt: string
 }

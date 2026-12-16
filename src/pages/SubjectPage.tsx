@@ -1,25 +1,24 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
-import { Alert, Cards, Check, ChevronLeft, Trophy } from '../components/icons.tsx'
+import type { ReactNode } from 'react'
+import { Alert, Cards, Check, ChevronLeft, Exam, Shield, Target, Trophy } from '../components/icons.tsx'
 import { BoxCounts, ProgressBar } from '../components/Progress.tsx'
 import { useSubject } from '../data/useAppData.ts'
 import { useLeitnerStates, useNewAllowance, useToday } from '../data/useProgress.ts'
-import { getBestScore } from '../db/repo.ts'
+import { useSettings } from '../data/useSettings.ts'
+import { getBestScore, getProgress, getSurvivalBest } from '../db/repo.ts'
 import { chaptersFromSearch, chaptersToSearch, filterByChapters } from '../lib/chapters.ts'
+import { examDurationMs, examSizeOptions } from '../lib/exam.ts'
 import { percentOf, pluralize } from '../lib/format.ts'
 import { planLearnSession } from '../lib/learn.ts'
 import { describeDue, summarizeProgress } from '../lib/leitner.ts'
 import { MAX_STAGES, prizeForStage } from '../lib/millionaire.ts'
-import { formatEuro } from '../lib/numbers.ts'
-import { DueBadge, ExamTag } from './HomePage.tsx'
+import { examCountdown, examDateOf } from '../lib/motivation.ts'
+import { formatEuro, formatNumber } from '../lib/numbers.ts'
+import { selectWeakQuestions, WEAKNESS_MAX } from '../lib/weakness.ts'
+import { CountdownTag, DueBadge, ExamTag } from './HomePage.tsx'
 import { NotFoundPage } from './NotFoundPage.tsx'
-
-const UPCOMING_MODES = [
-  { name: 'Prüfungssimulation', text: 'Mit Zeitlimit und Note' },
-  { name: 'Survival', text: 'Bis zum ersten Fehler' },
-  { name: 'Schwächen-Training', text: 'Deine kniffligsten Fragen' },
-]
 
 export function SubjectPage() {
   const { subjectId } = useParams()
@@ -30,6 +29,9 @@ export function SubjectPage() {
     subject ? chaptersFromSearch(searchParams, subject.chapters) : [],
   )
   const best = useLiveQuery(() => (subjectId ? getBestScore(subjectId, 'millionaire') : null), [subjectId], null)
+  const survivalBest = useLiveQuery(() => (subjectId ? getSurvivalBest(subjectId) : 0), [subjectId], 0)
+  const progressRows = useLiveQuery(() => getProgress(subjectId ?? ''), [subjectId])
+  const settings = useSettings()
   const today = useToday()
   const states = useLeitnerStates(subjectId)
   const newAllowance = useNewAllowance(subjectId ?? '', today)
@@ -48,6 +50,13 @@ export function SubjectPage() {
       )
     : null
   const plan = states && newAllowance ? planLearnSession(pool, states, today, newAllowance.allowance) : null
+  const weakCount = progressRows
+    ? selectWeakQuestions(pool, new Map(progressRows.map((r) => [r.questionId, r])), WEAKNESS_MAX, () => 0).length
+    : null
+  const countdown = examCountdown(examDateOf(subject.subject, settings?.examDates ?? {}), today)
+  const examSizes = examSizeOptions(pool.length)
+  const minutes = settings?.examMinutesPerQuestion ?? 2
+  const search = chaptersToSearch(selected)
 
   const toggle = (chapter: string) => {
     setSelected((prev) => {
@@ -64,7 +73,11 @@ export function SubjectPage() {
       </Link>
       <header className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{subject.subject.name}</h1>
-        <ExamTag examThisTerm={subject.subject.examThisTerm} />
+        {countdown ? (
+          <CountdownTag text={countdown.text} days={countdown.days} />
+        ) : (
+          <ExamTag examThisTerm={subject.subject.examThisTerm} />
+        )}
       </header>
       <p className="mt-1 text-slate-500 dark:text-slate-400">
         {questions.length > 0
@@ -145,7 +158,7 @@ export function SubjectPage() {
               <button
                 type="button"
                 disabled={pool.length === 0}
-                onClick={() => navigate(`/fach/${subject.subject.id}/millionaer${chaptersToSearch(selected)}`)}
+                onClick={() => navigate(`/fach/${subject.subject.id}/millionaer${search}`)}
                 className="group relative overflow-hidden rounded-2xl p-5 text-left text-white shadow-md transition show-bg active:scale-[0.99] disabled:opacity-50 md:col-span-2"
               >
                 <span className="flex items-center gap-2 text-xl font-bold">
@@ -170,22 +183,85 @@ export function SubjectPage() {
                 newLimit={newAllowance?.limit ?? null}
                 nextDue={progress?.nextDue ?? null}
                 today={today}
-                onStart={() => navigate(`/fach/${subject.subject.id}/lernen${chaptersToSearch(selected)}`)}
+                onStart={() => navigate(`/fach/${subject.subject.id}/lernen${search}`)}
               />
-              {UPCOMING_MODES.map((m) => (
-                <div
-                  key={m.name}
-                  className="rounded-2xl border border-dashed border-slate-300 p-4 text-slate-400 dark:border-slate-700 dark:text-slate-500"
-                >
-                  <p className="font-semibold">{m.name}</p>
-                  <p className="text-sm">{m.text} – bald verfügbar</p>
-                </div>
-              ))}
+            </div>
+            <div className="mt-3 grid gap-3 md:grid-cols-3">
+              <ModeCard
+                icon={<Exam size={22} />}
+                title="Prüfungssimulation"
+                text="10, 20 oder 30 Fragen mit Zeitlimit. Kein Feedback bis zum Schluss, dann Note und Lösungen."
+                info={
+                  examSizes.length > 0
+                    ? `${formatNumber(minutes)} min pro Frage · z. B. ${examSizes.at(-1)} Fragen in ${formatNumber(examDurationMs(examSizes.at(-1) ?? 0, minutes) / 60_000)} min`
+                    : null
+                }
+                action="Prüfung vorbereiten"
+                disabled={pool.length === 0}
+                onStart={() => navigate(`/fach/${subject.subject.id}/pruefung${search}`)}
+              />
+              <ModeCard
+                icon={<Shield size={22} />}
+                title="Survival"
+                text="Zufällige Fragen, langsam schwerer – bis zum ersten Fehler."
+                info={survivalBest > 0 ? `Dein Rekord: ${survivalBest} in Folge` : 'Noch kein Rekord'}
+                action="Survival starten"
+                disabled={pool.length === 0}
+                onStart={() => navigate(`/fach/${subject.subject.id}/survival${search}`)}
+              />
+              <ModeCard
+                icon={<Target size={22} />}
+                title="Schwächen-Training"
+                text="Bis zu 20 Fragen aus Fach 1–2 und mit der höchsten Fehlerquote."
+                info={
+                  weakCount === null
+                    ? null
+                    : weakCount > 0
+                      ? `${pluralize(weakCount, 'Frage', 'Fragen')} zum Üben`
+                      : progressRows?.length
+                        ? 'Gerade keine Schwächen – super!'
+                        : 'Verfügbar, sobald du ein paar Fragen beantwortet hast'
+                }
+                action="Training starten"
+                disabled={!weakCount}
+                onStart={() => navigate(`/fach/${subject.subject.id}/schwaechen${search}`)}
+              />
             </div>
           </section>
         </>
       )}
     </main>
+  )
+}
+
+function ModeCard({
+  icon,
+  title,
+  text,
+  info,
+  action,
+  disabled,
+  onStart,
+}: {
+  icon: ReactNode
+  title: string
+  text: string
+  info: string | null
+  action: string
+  disabled: boolean
+  onStart: () => void
+}) {
+  return (
+    <div className="card flex flex-col">
+      <p className="flex items-center gap-2 text-lg font-bold">
+        <span className="text-accent-600 dark:text-accent-400">{icon}</span> {title}
+      </p>
+      <p className="mt-1 flex-1 text-sm text-slate-600 dark:text-slate-300">{text}</p>
+      {info && <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">{info}</p>}
+      <button type="button" className="btn-secondary mt-4" disabled={disabled} onClick={onStart}>
+        {action}
+      </button>
+    </div>
   )
 }
 

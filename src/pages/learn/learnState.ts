@@ -4,6 +4,11 @@ import { isNumericCorrect } from '../../lib/numbers.ts'
 import { defaultRng, shuffle, type Rng } from '../../lib/random.ts'
 import type { Question } from '../../lib/schema.ts'
 
+export type LearnKind = 'learn' | 'weakness'
+
+/** Names of a round in the Lernmodus and in the Schwächen-Training. */
+export const ROUND_NAMES: Record<LearnKind, string> = { learn: 'Lernrunde', weakness: 'Schwächen-Training' }
+
 /** A question as shown in this session. */
 export interface LearnItem {
   question: Question

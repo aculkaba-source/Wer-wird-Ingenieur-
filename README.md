@@ -3,7 +3,8 @@
 Persönliche Lern-App im Stil einer Quiz-Show für das Maschinenbaustudium (Hochschule Landshut).
 Läuft im Browser – gedacht vor allem für das iPad, funktioniert aber auch auf iPhone und PC.
 
-**Stand: Phase 3** – Millionär-Modus, Karteikasten, Lernmodus sowie Login und Sync zwischen deinen Geräten.
+**Stand: Phase 4** – Millionär, Lernmodus, Prüfungssimulation, Survival und Schwächen-Training, dazu Karteikasten,
+Konto mit Zielen, Streak, Abzeichen, Prüfungs-Countdown, Einstellungen sowie Login und Sync zwischen deinen Geräten.
 Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 | Phase | Inhalt | Status |
@@ -11,7 +12,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 | 1 | Grundgerüst, Fragenformat, Fragen-Check, Millionär-Modus, lokaler Speicher | ✅ |
 | 2 | Karteikasten (Leitner) und Lernmodus | ✅ |
 | 3 | Login und Sync zwischen Geräten | ✅ |
-| 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | offen |
+| 4 | Prüfungssimulation, Survival, Schwächen-Training, Streak, Abzeichen | ✅ |
 | 5 | Installierbare Web-App (offline), Animationen, Sounds | offen |
 | 6 | Bestenliste mit Freunden | offen |
 
@@ -21,6 +22,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 1. [Was die App kann](#was-die-app-kann)
    - [So funktioniert der Karteikasten](#so-funktioniert-der-karteikasten)
+   - [Konto, Streak und Abzeichen](#konto-streak-und-abzeichen)
 2. [Auf dem eigenen PC starten](#auf-dem-eigenen-pc-starten)
 3. [Befehle](#befehle)
 4. [Fragen hinzufügen](#fragen-hinzufügen)
@@ -35,8 +37,9 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 ## Was die App kann
 
-- **Startseite** mit allen Fächern, dem Kontostand und den letzten Runden. Pro Fach: Fortschrittsbalken,
-  „X von Y gemeistert“ und wie viele Fragen heute fällig sind.
+- **Startseite (Dashboard)**: Kontostand mit dem „Weg zur Million“, Streak, Abzeichen und die letzten Runden.
+  Pro Fach: Fortschrittsbalken, „X von Y gemeistert“, wie viele Fragen heute fällig sind und der Countdown bis zur
+  Prüfung (sobald ein Termin eingetragen ist; in der letzten Woche rot).
 - **Fachseite** mit Fortschritt (Fragen pro Fach im Karteikasten), Kapitelfilter (mehrere Kapitel wählbar) und Modusauswahl.
 - **Millionär-Modus**
   - 15 Fragen mit steigender Schwierigkeit (Stufe 1–3: Schwierigkeit 1, … Stufe 13–15: Schwierigkeit 5).
@@ -50,13 +53,40 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   - Am Ende eine Auswertung mit der falsch beantworteten Frage, der Frage beim Aussteigen und allen Fragen der Runde.
   - Jede beantwortete Frage zählt auch für den Karteikasten (siehe unten).
 - **Lernmodus** (Karteikarten)
-  - Fragt alle heute fälligen Fragen des Fachs ab, dazu neue Fragen bis zum Tageslimit (15 pro Fach und Tag; einstellbar
-    ab Phase 4). Neue Fragen kommen in der Reihenfolge der Fragendatei, fällige Fragen gemischt.
+  - Fragt alle heute fälligen Fragen des Fachs ab, dazu neue Fragen bis zum Tageslimit (Standard 15 pro Fach und Tag,
+    änderbar in den Einstellungen). Neue Fragen kommen in der Reihenfolge der Fragendatei, fällige Fragen gemischt.
   - Multiple Choice: Antippen wertet sofort aus. Rechenaufgaben: Zahl eingeben → „Prüfen“.
   - Nach jeder Antwort: richtig/falsch, die Lösung, die Erklärung und wohin die Frage im Karteikasten wandert.
   - Falsch beantwortete Fragen kommen am Ende noch einmal (zählt nicht mehr für den Karteikasten).
   - „Beenden“ ist jederzeit möglich – jede Antwort wird sofort gespeichert.
   - Pro richtiger Antwort gibt es Schwierigkeit × 100 € aufs Konto.
+- **Prüfungssimulation**
+  - 10, 20 oder 30 Fragen (bei kleineren Auswahlen: alle), gemischte Schwierigkeit: Die App nimmt reihum Fragen aus
+    jedem Schwierigkeitsgrad, die Reihenfolge ist zufällig.
+  - Zeitlimit: 2 Minuten pro Frage (einstellbar), die Uhr läuft oben mit und wird in den letzten 5 Minuten gelb,
+    in der letzten Minute rot. Ist die Zeit um, wird automatisch abgegeben.
+  - Kein Feedback während der Prüfung. Du kannst über „Zurück“, „Weiter“ und die Übersicht zwischen den Fragen springen
+    und Antworten ändern; eine angetippte Antwort noch einmal antippen nimmt sie zurück.
+  - Am Ende: Note, Prozent, Bearbeitungszeit, alle falschen und unbeantworteten Fragen mit Erklärung und die Liste
+    aller Fragen. Unbeantwortete Fragen zählen als falsch.
+  - Notenschlüssel (einstellbar): ≥ 95 % 1,0 · ≥ 90 % 1,3 · ≥ 85 % 1,7 · ≥ 80 % 2,0 · ≥ 75 % 2,3 · ≥ 70 % 2,7 ·
+    ≥ 65 % 3,0 · ≥ 60 % 3,3 · ≥ 55 % 3,7 · ≥ 50 % 4,0 · darunter 5,0.
+  - Wird die App während der Prüfung geschlossen (z. B. weil das iPad sie im Hintergrund beendet), geht es beim
+    nächsten Öffnen der Prüfung genau dort weiter – die Uhr läuft in der Zwischenzeit weiter.
+  - „Abbrechen“ verwirft die Prüfung: keine Wertung, der Karteikasten bleibt unverändert. Beim Abgeben wandern die
+    beantworteten Fragen wie gewohnt im Karteikasten, unbeantwortete bleiben, wo sie sind.
+- **Survival**
+  - Zufällige Fragen, bis zum ersten Fehler. Die Schwierigkeit steigt langsam: alle 3 richtigen Antworten eine Stufe
+    (Stufe 5 ab 12 richtigen). Keine Frage kommt in einem Durchgang doppelt.
+  - Nach jeder Antwort Lösung und Erklärung. Rekord pro Fach, „Neuer Rekord!“ in der Auswertung.
+- **Schwächen-Training**
+  - Bis zu 20 Fragen: zuerst alle aus Fach 1 und 2 des Karteikastens, dann andere Fragen, die du schon einmal falsch
+    hattest – jeweils mit der höchsten Fehlerquote zuerst. Abläufe wie im Lernmodus (sofortiges Feedback,
+    Wiederholung der falschen Fragen am Ende).
+- **Einstellungen** (Zahnrad oben rechts): neue Fragen pro Tag, Prüfungstermine pro Fach, Zeit pro Frage und
+  Notenschlüssel der Prüfungssimulation. Mit Anmeldung werden sie mit deinen anderen Geräten synchronisiert.
+- **Alle Modi** zählen für den Karteikasten und geben pro richtiger Antwort Schwierigkeit × 100 € aufs Konto
+  (im Millionär zählt stattdessen der Gewinn).
 - **Rechenaufgaben**: Komma und Punkt werden akzeptiert, die Einheit steht neben dem Feld, auf iPad/iPhone erscheint die
   Zifferntastatur. Die **±-Taste** wechselt das Vorzeichen (die iPhone-Zifferntastatur hat kein Minus).
 - **Formeln** in Fragen, Antworten, Tipps und Erklärungen (KaTeX), auch chemische Formeln mit `\ce{…}`.
@@ -84,8 +114,22 @@ Der Karteikasten hat 5 Fächer. Je weiter hinten eine Frage liegt, desto seltene
 - Eine Frage in Fach 5 gilt als **gemeistert**.
 - Ein Lerntag endet erst um **4:00 Uhr nachts** – wer nach Mitternacht lernt, lernt noch für den Vortag.
 - Der Fortschrittsbalken gewichtet nach Fach: Neu zählt 0, Fach 1 zählt 1 … Fach 5 zählt 5 (100 % = alles in Fach 5).
-- Das Tageslimit für neue Fragen zählt nur Fragen, die der Lernmodus neu einführt. Neue Fragen, die du im Millionär
-  beantwortest, kommen ohne Limit in den Karteikasten.
+- Das Tageslimit für neue Fragen zählt nur Fragen, die der Lernmodus neu einführt. Neue Fragen, die du in den anderen
+  Modi beantwortest, kommen ohne Limit in den Karteikasten.
+
+### Konto, Streak und Abzeichen
+
+- **Konto:** alle Millionär-Gewinne plus Schwierigkeit × 100 € pro richtiger Antwort in den anderen Modi. Die
+  Startseite zeigt den **Weg zur Million**; danach geht es weiter mit 2 Mio., 5 Mio., 10 Mio. € …
+- **Streak:** Lerntage am Stück mit mindestens **10 beantworteten Fragen** (alle Modi zählen, Wiederholungen auch).
+  Der heutige Tag hält die Serie auch dann, wenn du die 10 Fragen erst später am Tag schaffst. Ein Lerntag endet um 4:00 Uhr.
+- **Abzeichen** (Seite „Abzeichen“, erreichbar über die Kachel auf der Startseite): erste Runde, 100 und 1.000
+  beantwortete Fragen, 3-, 7- und 30-Tage-Streak, erste Million auf dem Konto, die Million in einer Millionär-Runde,
+  fehlerfreie Prüfungssimulation (mindestens 10 Fragen), 10 richtige am Stück im Survival und pro Fach „Halbzeit“
+  (50 % gemeistert) und „gemeistert“ (100 %). Ein neues Abzeichen wird unten kurz eingeblendet. Einmal erreicht,
+  bleibt es – auch wenn Fragen später wieder in ein vorderes Fach rutschen.
+- **Prüfungs-Countdown:** Den Termin trägst du in den Einstellungen ein. Alternativ kann er als `examDate` in
+  `subjects.json` stehen; der Wert aus der App hat Vorrang.
 
 ---
 
@@ -451,9 +495,10 @@ bleibt. Dein Lernstand bleibt erhalten. Auf Geräten, auf denen du angemeldet bi
 
 ## Wo der Lernstand gespeichert wird
 
-Die App speichert alles zuerst **im Browser des Geräts** (IndexedDB): Spielergebnisse und den Karteikasten (Fach,
-Fälligkeit und Statistik jeder Frage). Deshalb funktioniert sie auch offline. Der Kontostand wird aus den
-Spielergebnissen berechnet.
+Die App speichert alles zuerst **im Browser des Geräts** (IndexedDB): Spielergebnisse, den Karteikasten (Fach,
+Fälligkeit und Statistik jeder Frage), die Einstellungen und die erreichten Abzeichen. Deshalb funktioniert sie auch
+offline. Kontostand, Streak und Rekorde werden aus den Spielergebnissen berechnet. Für Phase 4 musst du in Supabase
+nichts ändern: Die Einstellungen liegen in `user_stats.settings`, Abzeichen als eigene Zeilen in `game_results`.
 
 Bist du angemeldet, liegt eine Kopie davon in deinem Supabase-Konto, und alle Geräte gleichen sich darüber ab
 (siehe [So funktioniert der Sync](#so-funktioniert-der-sync)). Ohne Anmeldung hat jedes Gerät seinen eigenen Stand.
@@ -477,6 +522,12 @@ src/
     leitner.ts                 Karteikasten: Fächer, Fälligkeit, Lerntag, Fortschritt
     learn.ts                   Lernmodus: welche Fragen heute drankommen
     millionaire.ts             Gewinnleiter, Sicherheitsstufen, Fragenauswahl
+    exam.ts                    Prüfungssimulation: Fragenauswahl, Zeit, Notenschlüssel
+    survival.ts                Survival: Schwierigkeit und nächste Frage
+    weakness.ts                Schwächen-Training: Auswahl nach Fach und Fehlerquote
+    motivation.ts              Streak, Ziele fürs Konto, Prüfungs-Countdown
+    badges.ts                  Abzeichen
+    settings.ts                Einstellungen mit Standardwerten
     jokers.ts                  50:50, Publikum, Schätzbereich
     numbers.ts                 Zahleneingabe, Toleranz, deutsche Zahlenformate
     math.ts                    Formeln (KaTeX)
@@ -484,7 +535,8 @@ src/
   sync/                      Login und Sync mit Supabase (Abgleich mit Tests, Anmeldung, Status)
   data/                      Laden der Fragendateien, Hooks für den Lernstand
   components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog …)
-  pages/                     Seiten: Start, Fach, Fragen-Check, Millionär, Lernmodus, Sync
+  pages/                     Seiten: Start, Fach, Fragen-Check, Millionär, Lernmodus, Prüfung, Survival,
+                             Schwächen-Training, Einstellungen, Abzeichen, Sync
 supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, siehe „Login und Sync einrichten“)
 .github/workflows/           GitHub Action, die Supabase wach hält
 .env.example                 Vorlage für die Umgebungsvariablen (echte Werte nur in .env.local bzw. bei Vercel)

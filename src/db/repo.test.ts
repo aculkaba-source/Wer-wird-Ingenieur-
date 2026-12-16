@@ -1,8 +1,19 @@
 import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_SETTINGS } from '../lib/settings.ts'
 import { AppDatabase, LOCAL_USER } from './db.ts'
 import {
+  awardBadges,
+  badgeRowId,
+  countResults,
+  getEarnedBadges,
+  getSurvivalBest,
+  recordRoundAnswer,
+  updateRoundDetails,
+  updateSettings,
+  type RoundAnswerInput,
+  type SurvivalDetails,
   countIntroduced,
   getBestScore,
   getKonto,
@@ -196,14 +207,96 @@ describe('Lernmodus', () => {
   })
 
   it('reads stored settings and falls back to the default limit', async () => {
-    expect(await getSettings(db)).toEqual({ newPerDay: 15 })
+    expect((await getSettings(db)).newPerDay).toBe(15)
     await db.userStats.put({ id: LOCAL_USER, konto: 0, settings: { newPerDay: 20 }, updatedAt: '' })
     await recordAnswer(
       learnAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 100, introduced: true }),
       db,
     )
-    expect(await getSettings(db)).toEqual({ newPerDay: 20 })
+    expect((await getSettings(db)).newPerDay).toBe(20)
     expect(await getKonto(db)).toBe(100)
+  })
+})
+
+describe('settings', () => {
+  it('stores changes, keeps the other values and queues them for the upload', async () => {
+    await db.userStats.put({ id: LOCAL_USER, konto: 42, settings: { newPerDay: 20 }, updatedAt: '' })
+    const saved = await updateSettings({ examDates: { statik: '2027-02-10' } }, db, evening)
+    expect(saved).toEqual({ ...DEFAULT_SETTINGS, newPerDay: 20, examDates: { statik: '2027-02-10' } })
+    expect(await getSettings(db)).toEqual(saved)
+    expect((await db.userStats.get(LOCAL_USER))?.konto).toBe(42)
+    expect((await db.userStats.get(LOCAL_USER))?.updatedAt).toBe(evening.toISOString())
+    expect(await db.outbox.get('user_stats/local')).toBeDefined()
+  })
+
+  it('ignores invalid values', async () => {
+    const saved = await updateSettings({ newPerDay: -3, examMinutesPerQuestion: 3 }, db)
+    expect(saved.newPerDay).toBe(DEFAULT_SETTINGS.newPerDay)
+    expect(saved.examMinutesPerQuestion).toBe(3)
+  })
+})
+
+describe('Survival and Schwächen-Training', () => {
+  const survivalAnswer = (questionId: string, correct: boolean): RoundAnswerInput<SurvivalDetails> => ({
+    roundId: 'run-1',
+    mode: 'survival',
+    questionId,
+    subjectId: 'demo',
+    correct,
+    points: correct ? 200 : 0,
+    initial: { chapters: [], answered: 0, correct: 0, outcome: null },
+    update: (d) => ({
+      ...d,
+      answered: d.answered + 1,
+      correct: d.correct + (correct ? 1 : 0),
+      outcome: correct ? null : 'wrong',
+    }),
+  })
+
+  it('grows a run answer by answer and remembers the best run', async () => {
+    expect(await getSurvivalBest('demo', db)).toBe(0)
+    await recordRoundAnswer(survivalAnswer('demo-001', true), db, evening)
+    await recordRoundAnswer(survivalAnswer('demo-002', true), db, evening)
+    const { konto, change } = await recordRoundAnswer(survivalAnswer('demo-003', false), db, evening)
+    expect(konto).toBe(400)
+    expect(change.after.box).toBe(1)
+    const run = await db.gameResults.get('run-1')
+    expect(run).toMatchObject({ mode: 'survival', score: 400 })
+    expect(run?.details).toEqual({ chapters: [], answered: 3, correct: 2, outcome: 'wrong' })
+    expect(await getSurvivalBest('demo', db)).toBe(2)
+    expect(await getSurvivalBest('statik', db)).toBe(0)
+
+    await updateRoundDetails<SurvivalDetails>('run-1', (d) => ({ ...d, outcome: 'quit' }), db)
+    expect((await db.gameResults.get('run-1'))?.details).toMatchObject({ outcome: 'quit' })
+  })
+
+  it('stores Schwächen-Training rounds with their own mode', async () => {
+    await recordAnswer(
+      {
+        ...learnAnswer({ questionId: 'demo-001', subjectId: 'demo', correct: true, points: 100, introduced: false }),
+        mode: 'weakness',
+      },
+      db,
+    )
+    expect((await db.gameResults.get('round-1'))?.mode).toBe('weakness')
+  })
+})
+
+describe('badges', () => {
+  it('stores each badge once and keeps it out of the round lists and the balance', async () => {
+    await saveGame({ mode: 'millionaire', subjectId: 'demo', score: 500, details: {}, answers: [] }, db)
+    expect(await awardBadges([{ id: 'first-round' }, { id: 'half-demo', subjectId: 'demo' }], db, evening)).toEqual([
+      'first-round',
+      'half-demo',
+    ])
+    expect(await awardBadges([{ id: 'first-round' }], db)).toEqual([])
+    const earned = await getEarnedBadges(db)
+    expect([...earned.keys()]).toEqual(['first-round', 'half-demo'])
+    expect(earned.get('first-round')).toBe(evening.toISOString())
+    expect(await getKonto(db)).toBe(500)
+    expect(await countResults(db)).toBe(1)
+    expect(await getRecentResults(5, db)).toHaveLength(1)
+    expect(await db.outbox.get(`game_results/${badgeRowId('first-round')}`)).toBeDefined()
   })
 })
 
