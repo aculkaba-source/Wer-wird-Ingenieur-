@@ -81,6 +81,27 @@ describe('saveGame', () => {
     expect((await getLastAnswered('statik', db)).size).toBe(0)
   })
 
+  it('files each answer of a round across all subjects under the subject of its question', async () => {
+    await saveGame(
+      {
+        mode: 'millionaire',
+        subjectId: 'alle',
+        score: 100,
+        details: {},
+        answers: [
+          { questionId: 'statik-001', subjectId: 'statik', correct: true },
+          { questionId: 'bwl-007', subjectId: 'bwl', correct: true },
+        ],
+      },
+      db,
+    )
+    expect(await db.cardProgress.get('statik-001')).toMatchObject({ subjectId: 'statik', box: 1 })
+    expect(await db.cardProgress.get('bwl-007')).toMatchObject({ subjectId: 'bwl', box: 1 })
+    expect((await db.gameResults.toArray()).map((r) => r.subjectId)).toEqual(['alle'])
+    expect([...(await getLastAnswered('bwl', db)).keys()]).toEqual(['bwl-007'])
+    expect([...(await getLastAnswered(null, db)).keys()].sort()).toEqual(['bwl-007', 'statik-001'])
+  })
+
   it('updates the card box: correct one box further, wrong back to box 1, joker unchanged', async () => {
     await db.cardProgress.put({
       questionId: 'demo-003',

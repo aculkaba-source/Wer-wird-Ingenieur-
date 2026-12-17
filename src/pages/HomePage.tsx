@@ -11,9 +11,10 @@ import { InstallHint } from '../components/InstallHint.tsx'
 import { ProgressBar } from '../components/Progress.tsx'
 import { SyncBadge } from '../components/SyncBadge.tsx'
 import type { GameResult } from '../db/db.ts'
-import { getRecentResults } from '../db/repo.ts'
+import { getBestScore, getRecentResults } from '../db/repo.ts'
 import { formatGrade } from '../lib/exam.ts'
 import { formatDateTime, pluralize } from '../lib/format.ts'
+import { ALL_SUBJECTS_ID, ALL_SUBJECTS_NAME } from '../lib/millionaire.ts'
 import { summarizeProgress, type LeitnerState } from '../lib/leitner.ts'
 import { examCountdown, examDateOf, formatGoal, STREAK_MIN_ANSWERS } from '../lib/motivation.ts'
 import { formatEuro } from '../lib/numbers.ts'
@@ -46,7 +47,9 @@ export function HomePage() {
   const errorCount =
     data.globalIssues.filter((i) => i.severity === 'error').length +
     data.subjects.reduce((n, s) => n + s.issues.filter((i) => i.severity === 'error').length, 0)
-  const subjectName = (id: string) => data.subjects.find((s) => s.subject.id === id)?.subject.name ?? id
+  const subjectName = (id: string) =>
+    id === ALL_SUBJECTS_ID ? ALL_SUBJECTS_NAME : (data.subjects.find((s) => s.subject.id === id)?.subject.name ?? id)
+  const playable = data.subjects.filter((s) => s.questions.length > 0).length
 
   return (
     <main className="safe-page mx-auto max-w-4xl">
@@ -74,6 +77,8 @@ export function HomePage() {
       <InstallHint />
 
       {motivation && <Dashboard motivation={motivation} />}
+
+      {playable >= 2 && <MixedMillionaireCard subjects={playable} />}
 
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-bold">Deine Fächer</h2>
@@ -237,6 +242,35 @@ function Dashboard({ motivation: m }: { motivation: Motivation }) {
         </Link>
       )}
     </div>
+  )
+}
+
+/** Millionär with questions from all subjects (the subjects keep their own Millionär too). */
+function MixedMillionaireCard({ subjects }: { subjects: number }) {
+  const best = useLiveQuery(() => getBestScore(ALL_SUBJECTS_ID, 'millionaire'), [], null)
+  return (
+    <section className="mt-8" aria-label="Millionär mit allen Fächern">
+      <Link
+        to="/millionaer"
+        className="group block overflow-hidden rounded-2xl p-5 text-white shadow-md transition show-bg active:scale-[0.99]"
+      >
+        <span className="flex items-center gap-2 text-xl font-bold">
+          <Trophy size={22} className="text-show-gold" /> Millionär – alle Fächer
+        </span>
+        <span className="mt-1 block text-indigo-100">
+          15 Fragen quer durch alle {subjects} Fächer, gleichmäßig gemischt – mit steigender Schwierigkeit, drei Jokern
+          und zwei Sicherheitsstufen.
+        </span>
+        {best !== null && (
+          <span className="mt-2 block text-sm text-indigo-200">
+            Bester Gewinn mit allen Fächern: {formatEuro(best)}
+          </span>
+        )}
+        <span className="mt-4 inline-flex min-h-12 items-center rounded-full bg-show-gold px-6 font-bold text-slate-950 transition group-hover:brightness-110">
+          Spiel starten
+        </span>
+      </Link>
+    </section>
   )
 }
 

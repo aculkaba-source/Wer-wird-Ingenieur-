@@ -60,6 +60,11 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   - Hat die Auswahl weniger als 15 Fragen (z. B. nur ein Kapitel), wird das Spiel entsprechend kürzer.
   - Am Ende eine Auswertung mit der falsch beantworteten Frage, der Frage beim Aussteigen und allen Fragen der Runde.
   - Jede beantwortete Frage zählt auch für den Karteikasten (siehe unten).
+  - **Millionär – alle Fächer** (große Kachel auf der Startseite): 15 Fragen quer durch alle Fächer mit Fragen,
+    gleichmäßig gemischt – bei 5 Fächern 3 Fragen pro Fach, jeweils in verschiedenen Schwierigkeitsgraden. So drängt
+    ein Fach mit vielen Fragen (z. B. BWL) die anderen nicht weg. Über jeder Frage steht, aus welchem Fach sie kommt.
+    Jede Antwort zählt für den Karteikasten ihres Fachs; der Gewinn geht wie immer aufs Konto und in die Bestenliste.
+    In den Fächern selbst gibt es den Millionär weiterhin, auch mit Kapitelfilter.
 - **Lernmodus** (Karteikarten)
   - Fragt alle heute fälligen Fragen des Fachs ab, dazu neue Fragen bis zum Tageslimit (Standard 15 pro Fach und Tag,
     änderbar in den Einstellungen). Neue Fragen kommen in der Reihenfolge der Fragendatei, fällige Fragen gemischt.
