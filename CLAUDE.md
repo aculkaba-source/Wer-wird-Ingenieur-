@@ -171,6 +171,7 @@ Startseite → Fach wählen → optional Kapitel filtern → Modus wählen → s
 - Falsche Antwort: Spiel endet, Gewinn fällt auf die letzte Sicherheitsstufe. Richtige Lösung und Erklärung anzeigen.
 - Spannungsmoment: Antwort einloggen → Feld wird orange → nach ca. 1,5 s grün oder rot.
 - Der Gewinn wird dem Konto gutgeschrieben (Abschnitt 8).
+- Entscheidung von Luca, Dezember 2026: Zusätzlich gibt es den Millionär mit Fragen **aus allen Fächern** (Startseite, Route `/millionaer`). Die Fächer kommen gleichmäßig dran (bei 5 Fächern je 3 Fragen), über jeder Frage steht ihr Fach. Jede Antwort zählt für den Karteikasten ihres Fachs; das Ergebnis wird mit `subject_id = 'alle'` gespeichert. Der Millionär pro Fach bleibt.
 
 ### 7.2 Lernmodus (Karteikarten)
 

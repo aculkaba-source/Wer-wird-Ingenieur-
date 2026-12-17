@@ -1,5 +1,9 @@
 import type { Question } from './schema.ts'
-import { defaultRng, type Rng } from './random.ts'
+import { defaultRng, shuffle, type Rng } from './random.ts'
+
+/** Subject id stored with a Millionär round that mixes all subjects (game_results.subject_id). */
+export const ALL_SUBJECTS_ID = 'alle'
+export const ALL_SUBJECTS_NAME = 'Alle Fächer'
 
 /** Prize per stage in euros (stage 1 = index 0). */
 export const PRIZE_LADDER = [
@@ -47,22 +51,64 @@ export function selectMillionaireQuestions(
   const remaining = [...pool]
   const picked: Question[] = []
   const stages = Math.min(MAX_STAGES, pool.length)
-
   for (let stage = 1; stage <= stages; stage++) {
-    const target = targetDifficulty(stage)
-    let best = -1
-    for (let i = 0; i < remaining.length; i++) {
-      if (best === -1 || compare(remaining[i], remaining[best], target, lastAnswered, tieBreak) < 0) best = i
-    }
-    picked.push(remaining[best])
-    remaining.splice(best, 1)
+    picked.push(takeBest(remaining, targetDifficulty(stage), lastAnswered, tieBreak))
   }
-  // keep the difficulty rising even if the nearest grade had to be borrowed from above
-  return picked
+  return sortByDifficulty(picked)
+}
+
+/**
+ * Picks up to 15 questions from several subjects, spread evenly: the subjects take turns in a
+ * random order (with 5 subjects each gets 3 stages, at different difficulties), so a subject with
+ * many questions does not crowd out the others. Within the subject of a stage the choice works
+ * like selectMillionaireQuestions. A subject that runs out of questions is skipped. Questions of
+ * the same difficulty are shuffled, so the subjects do not come in a fixed rotation.
+ */
+export function selectMixedMillionaireQuestions(
+  pools: readonly (readonly Question[])[],
+  lastAnswered: LastAnswered = new Map(),
+  rng: Rng = defaultRng,
+): Question[] {
+  const remaining = pools.filter((p) => p.length > 0).map((p) => [...p])
+  const tieBreak = new Map(remaining.flat().map((q) => [q.id, rng()]))
+  const turns = shuffle(
+    remaining.map((_, i) => i),
+    rng,
+  )
+  const picked: Question[] = []
+  const stages = Math.min(
+    MAX_STAGES,
+    remaining.reduce((n, p) => n + p.length, 0),
+  )
+  for (let stage = 1, turn = 0; stage <= stages; stage++) {
+    // the next subject in turn that still has questions (there is one: stages ≤ all questions)
+    let pool = remaining[turns[turn++ % turns.length]]
+    while (pool.length === 0) pool = remaining[turns[turn++ % turns.length]]
+    picked.push(takeBest(pool, targetDifficulty(stage), lastAnswered, tieBreak))
+  }
+  return sortByDifficulty(shuffle(picked, rng))
+}
+
+/** Removes and returns the best question for the target difficulty from a non-empty list. */
+function takeBest(
+  remaining: Question[],
+  target: number,
+  lastAnswered: LastAnswered,
+  tieBreak: Map<string, number>,
+): Question {
+  let best = 0
+  for (let i = 1; i < remaining.length; i++) {
+    if (compare(remaining[i], remaining[best], target, lastAnswered, tieBreak) < 0) best = i
+  }
+  return remaining.splice(best, 1)[0]
+}
+
+/** Keeps the difficulty rising even if the nearest grade had to be borrowed from above. */
+const sortByDifficulty = (picked: readonly Question[]): Question[] =>
+  picked
     .map((q, i) => ({ q, i }))
     .sort((a, b) => a.q.difficulty - b.q.difficulty || a.i - b.i)
     .map(({ q }) => q)
-}
 
 function compare(
   a: Question,

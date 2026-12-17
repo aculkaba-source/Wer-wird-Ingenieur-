@@ -7,7 +7,7 @@ import { Cross, Ladder } from '../../components/icons.tsx'
 import { saveGame } from '../../db/repo.ts'
 import { celebrate } from '../../lib/confetti.ts'
 import { audienceEstimate, audienceVote, fiftyFifty, type JokerKind } from '../../lib/jokers.ts'
-import { isSafetyStage, prizeForStage, MAX_STAGES } from '../../lib/millionaire.ts'
+import { ALL_SUBJECTS_ID, isSafetyStage, prizeForStage, MAX_STAGES } from '../../lib/millionaire.ts'
 import { formatEuro } from '../../lib/numbers.ts'
 import type { McQuestion, NumericQuestion, Subject } from '../../lib/schema.ts'
 import { playSound } from '../../lib/sound.ts'
@@ -22,13 +22,16 @@ import { MoneyLadder } from './MoneyLadder.tsx'
 export const SUSPENSE_MS = 1500
 
 interface MillionaireGameProps {
-  subject: Subject
+  /** the subject of the round; null for a round with questions from all subjects */
+  subject: Subject | null
+  /** the subject a question of this round belongs to */
+  subjectOf: (questionId: string) => Subject
   items: PlayedQuestion[]
   chapters: string[]
   onRestart: () => void
 }
 
-export function MillionaireGame({ subject, items, chapters, onRestart }: MillionaireGameProps) {
+export function MillionaireGame({ subject, subjectOf, items, chapters, onRestart }: MillionaireGameProps) {
   const [state, dispatch] = useReducer(gameReducer, items, initGame)
   const [confirmQuit, setConfirmQuit] = useState(false)
   const [ladderOpen, setLadderOpen] = useState(false)
@@ -84,12 +87,13 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
     }
     saveGame({
       mode: 'millionaire',
-      subjectId: subject.id,
+      subjectId: subject?.id ?? ALL_SUBJECTS_ID,
       score: state.prize,
       details,
       answers: state.log.map((l) => ({
         questionId: l.questionId,
-        subjectId: subject.id,
+        // each answer goes to the card box of its own subject
+        subjectId: subjectOf(l.questionId).id,
         correct: l.correct,
         withJoker: l.jokers.length > 0,
       })),
@@ -100,7 +104,7 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
         setSaveError(true)
       },
     )
-  }, [state.outcome, state.log, state.prize, state.jokersThisQuestion, chapters, stages, subject.id, q.id])
+  }, [state.outcome, state.log, state.prize, state.jokersThisQuestion, chapters, stages, subject, subjectOf, q.id])
 
   const applyJoker = useCallback(
     (joker: JokerKind) => {
@@ -142,7 +146,14 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
 
   if (state.phase === 'finished') {
     return (
-      <MillionaireSummary subject={subject} state={state} konto={konto} saveError={saveError} onRestart={onRestart} />
+      <MillionaireSummary
+        subject={subject}
+        subjectOf={subjectOf}
+        state={state}
+        konto={konto}
+        saveError={saveError}
+        onRestart={onRestart}
+      />
     )
   }
 
@@ -206,6 +217,11 @@ export function MillionaireGame({ subject, items, chapters, onRestart }: Million
               className="flex animate-fade-up flex-col gap-3"
               aria-label={`Frage ${state.index + 1}`}
             >
+              {subject === null && (
+                <p className="text-center text-sm font-semibold tracking-wide text-show-gold uppercase">
+                  {subjectOf(q.id).name}
+                </p>
+              )}
               {q.image && <QuestionImage path={q.image} />}
               <div className="hex-frame">
                 <div className="hex-fill px-8 py-5 text-center text-xl leading-snug font-medium sm:text-2xl">

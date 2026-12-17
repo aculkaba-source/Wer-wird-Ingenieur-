@@ -284,9 +284,16 @@ export async function getKonto(db: AppDatabase = defaultDb): Promise<number> {
   return sum
 }
 
-/** When each question of a subject was last answered (ms since epoch). */
-export async function getLastAnswered(subjectId: string, db: AppDatabase = defaultDb): Promise<Map<string, number>> {
-  const rows = await db.cardProgress.where('subjectId').equals(subjectId).toArray()
+/** When each question of a subject (null: of all subjects) was last answered (ms since epoch). */
+export async function getLastAnswered(
+  subjectId: string | null,
+  db: AppDatabase = defaultDb,
+): Promise<Map<string, number>> {
+  // null: all subjects (Millionär with questions from all subjects)
+  const rows =
+    subjectId === null
+      ? await db.cardProgress.toArray()
+      : await db.cardProgress.where('subjectId').equals(subjectId).toArray()
   return new Map(rows.map((r) => [r.questionId, Date.parse(r.lastAnsweredAt)]))
 }
 

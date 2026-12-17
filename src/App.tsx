@@ -10,7 +10,7 @@ import { ExamPage } from './pages/exam/ExamPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LeaderboardPage } from './pages/LeaderboardPage.tsx'
 import { LearnPage } from './pages/learn/LearnPage.tsx'
-import { MillionairePage } from './pages/millionaire/MillionairePage.tsx'
+import { MillionairePage, MixedMillionairePage } from './pages/millionaire/MillionairePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { QuestionCheckPage } from './pages/QuestionCheckPage.tsx'
 import { SettingsPage } from './pages/SettingsPage.tsx'
@@ -47,6 +47,7 @@ function AnimatedRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/fach/:subjectId" element={<SubjectPage />} />
+        <Route path="/millionaer" element={<MixedMillionairePage />} />
         <Route path="/fach/:subjectId/millionaer" element={<MillionairePage />} />
         <Route path="/fach/:subjectId/lernen" element={<LearnPage />} />
         <Route path="/fach/:subjectId/pruefung" element={<ExamPage />} />

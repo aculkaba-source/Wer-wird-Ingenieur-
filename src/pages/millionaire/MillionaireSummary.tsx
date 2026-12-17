@@ -21,7 +21,9 @@ export interface MillionaireDetails {
 }
 
 interface SummaryProps {
-  subject: Subject
+  /** null for a round with questions from all subjects */
+  subject: Subject | null
+  subjectOf: (questionId: string) => Subject
   state: GameState
   /** new account balance once saved */
   konto: number | null
@@ -29,11 +31,13 @@ interface SummaryProps {
   onRestart: () => void
 }
 
-export function MillionaireSummary({ subject, state, konto, saveError, onRestart }: SummaryProps) {
+export function MillionaireSummary({ subject, subjectOf, state, konto, saveError, onRestart }: SummaryProps) {
   const stages = state.items.length
   const wrong = state.log.filter((l) => !l.correct)
   const quitItem = state.outcome === 'quit' ? state.items[state.index] : null
   const questionById = new Map(state.items.map((i) => [i.question.id, i.question]))
+  // in a round across all subjects every label names the subject of the question
+  const subjectLabel = (questionId: string) => (subject === null ? ` · ${subjectOf(questionId).name}` : '')
 
   const title =
     state.outcome === 'won'
@@ -80,6 +84,7 @@ export function MillionaireSummary({ subject, state, konto, saveError, onRestart
               <article key={l.questionId} className="card mb-3">
                 <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
                   Frage {l.stage} · um {formatEuro(prizeForStage(l.stage))}
+                  {subjectLabel(l.questionId)}
                 </p>
                 <QuestionReview question={q} given={l.given} correct={false} />
               </article>
@@ -94,6 +99,7 @@ export function MillionaireSummary({ subject, state, konto, saveError, onRestart
           <article className="card">
             <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
               Frage {state.index + 1} · um {formatEuro(prizeForStage(state.index + 1))}
+              {subjectLabel(quitItem.question.id)}
             </p>
             <QuestionReview question={quitItem.question} />
           </article>
@@ -111,7 +117,7 @@ export function MillionaireSummary({ subject, state, konto, saveError, onRestart
                     {
                       key: l.questionId,
                       question: q,
-                      label: `Frage ${l.stage} · ${formatEuro(prizeForStage(l.stage))} · ${q.chapter}`,
+                      label: `Frage ${l.stage} · ${formatEuro(prizeForStage(l.stage))}${subjectLabel(q.id)} · ${q.chapter}`,
                       given: l.given,
                       correct: l.correct,
                     },
@@ -126,9 +132,11 @@ export function MillionaireSummary({ subject, state, konto, saveError, onRestart
         <button type="button" className="btn-primary" onClick={onRestart} disabled={konto === null && !saveError}>
           Nochmal spielen
         </button>
-        <Link to={`/fach/${subject.id}`} className="btn-secondary">
-          Zur Fachübersicht
-        </Link>
+        {subject && (
+          <Link to={`/fach/${subject.id}`} className="btn-secondary">
+            Zur Fachübersicht
+          </Link>
+        )}
         <Link to="/" className="btn-secondary">
           Startseite
         </Link>

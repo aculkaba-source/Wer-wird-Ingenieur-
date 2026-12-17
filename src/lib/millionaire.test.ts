@@ -6,6 +6,7 @@ import {
   prizeOnQuit,
   prizeOnWrong,
   selectMillionaireQuestions,
+  selectMixedMillionaireQuestions,
   targetDifficulty,
 } from './millionaire.ts'
 import { seededRng } from './random.ts'
@@ -110,5 +111,77 @@ describe('selectMillionaireQuestions', () => {
     const a = selectMillionaireQuestions(p, new Map(), seededRng(10)).map((x) => x.id)
     const b = selectMillionaireQuestions(p, new Map(), seededRng(11)).map((x) => x.id)
     expect(a).not.toEqual(b)
+  })
+})
+
+/** a subject with `perLevel[i]` questions of difficulty i + 1, ids "<subject>-001" … */
+const subjectPool = (subject: string, perLevel: number[]): Question[] =>
+  pool(perLevel).map((x) => ({ ...x, id: x.id.replace('demo', subject) }))
+const subjectOf = (x: Question) => x.id.split('-')[0]
+const count = (items: string[]) => items.reduce<Record<string, number>>((m, k) => ({ ...m, [k]: (m[k] ?? 0) + 1 }), {})
+
+describe('selectMixedMillionaireQuestions', () => {
+  const five = ['bwl', 'chemie', 'konstruktion', 'statik', 'wt'].map((id, i) =>
+    subjectPool(id, [20 * (i + 1), 20 * (i + 1), 20 * (i + 1), 20 * (i + 1), 20 * (i + 1)]),
+  )
+
+  it('spreads 15 questions evenly over five subjects, however many questions each has', () => {
+    for (const seed of [1, 2, 3]) {
+      const picked = selectMixedMillionaireQuestions(five, new Map(), seededRng(seed))
+      expect(picked).toHaveLength(15)
+      expect(picked.map((x) => x.difficulty)).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5])
+      expect(Object.values(count(picked.map(subjectOf)))).toEqual([3, 3, 3, 3, 3])
+      expect(new Set(picked.map((x) => x.id)).size).toBe(15)
+    }
+  })
+
+  it('gives each subject questions of different difficulty', () => {
+    const picked = selectMixedMillionaireQuestions(five, new Map(), seededRng(4))
+    for (const id of ['bwl', 'chemie', 'konstruktion', 'statik', 'wt']) {
+      const levels = picked.filter((x) => subjectOf(x) === id).map((x) => x.difficulty)
+      expect(new Set(levels).size).toBe(3)
+    }
+  })
+
+  it('changes which subject starts from game to game', () => {
+    const first = new Set(
+      [1, 2, 3, 4, 5, 6, 7, 8].map((seed) =>
+        subjectOf(selectMixedMillionaireQuestions(five, new Map(), seededRng(seed))[0]),
+      ),
+    )
+    expect(first.size).toBeGreaterThan(1)
+  })
+
+  it('lets the other subjects fill in when one runs out', () => {
+    const picked = selectMixedMillionaireQuestions(
+      [subjectPool('a', [1, 1]), subjectPool('b', [10, 10, 10, 10, 10]), []],
+      new Map(),
+      seededRng(5),
+    )
+    expect(picked).toHaveLength(15)
+    expect(count(picked.map(subjectOf))).toEqual({ a: 2, b: 13 })
+  })
+
+  it('uses all questions when there are fewer than 15, and nothing without questions', () => {
+    expect(selectMixedMillionaireQuestions([subjectPool('a', [2]), subjectPool('b', [0, 3])])).toHaveLength(5)
+    expect(selectMixedMillionaireQuestions([[], []])).toEqual([])
+  })
+
+  it('prefers questions that were not answered for a long time', () => {
+    // 5 subjects with 4 easy questions each: 3 per subject are asked, the most recently answered one is left out
+    const pools = ['a', 'b', 'c', 'd', 'e'].map((id) => subjectPool(id, [4]))
+    const last = new Map(pools.flatMap((p) => [[p[0].id, 9000] as const, [p[1].id, 5000] as const]))
+    const picked = selectMixedMillionaireQuestions(pools, last, seededRng(6)).map((x) => x.id)
+    expect(picked).toHaveLength(15)
+    expect(picked.filter((id) => id.endsWith('-001'))).toEqual([])
+  })
+
+  it('does not ask the subjects in a fixed rotation', () => {
+    // a fixed rotation of 5 subjects would repeat every 5 questions
+    const rotation = (seed: number) => {
+      const subjects = selectMixedMillionaireQuestions(five, new Map(), seededRng(seed)).map(subjectOf)
+      return subjects.slice(0, 10).every((id, i) => id === subjects[i + 5])
+    }
+    expect([1, 2, 3, 4, 5, 6].filter(rotation).length).toBeLessThan(6)
   })
 })
