@@ -58,9 +58,15 @@ async function as<T>(user: string | null, anonymous: boolean, sql: string, param
 const luca = <T>(sql: string, params?: unknown[]) => as<T>(LUCA, false, sql, params)
 const friend = <T>(sql: string, params?: unknown[]) => as<T>(FRIEND, true, sql, params)
 
-const insertRound = (id: string, mode: string, score: number, createdAt = new Date().toISOString()) =>
+const insertRound = (
+  id: string,
+  mode: string,
+  score: number,
+  createdAt = new Date().toISOString(),
+  subjectId = 'demo',
+) =>
   `insert into public.game_results (id, mode, subject_id, score, created_at, updated_at)
-   values ('${id}', '${mode}', 'demo', ${score}, '${createdAt}', now())`
+   values ('${id}', '${mode}', '${subjectId}', ${score}, '${createdAt}', now())`
 
 beforeAll(async () => {
   db = new PGlite()
@@ -152,6 +158,8 @@ interface Row {
   is_me: boolean
   week_points: string | number
   total_points: string | number
+  week_by_subject: Record<string, number>
+  total_by_subject: Record<string, number>
   streak: number
   mastery: Record<string, number>
 }
@@ -179,7 +187,9 @@ describe('leaderboard', () => {
       'mastery',
       'nickname',
       'streak',
+      'total_by_subject',
       'total_points',
+      'week_by_subject',
       'week_points',
     ])
     // both joined this week: the all-time ranking has the same points (the round from 2020 does not count)
@@ -205,6 +215,35 @@ describe('leaderboard', () => {
       ['Max', 32000, 32000 + 64000 + 2500],
       ['Luca', 1500, 1500],
     ])
+  })
+
+  it('splits the points by subject and the Millionär across all subjects', async () => {
+    const weekStart = (
+      await db.query<{ e: number }>(`select extract(epoch from public.league_week_start(now()))::float8 as e`)
+    ).rows[0].e
+    const daysBefore = (days: number) => new Date((weekStart - days * 86400) * 1000).toISOString()
+    const now = new Date().toISOString()
+    await friend(insertRound('friend-statik', 'learn', 500, now, 'statik'))
+    await friend(insertRound('friend-statik-0', 'learn', 0, now, 'statik')) // no points: no entry
+    await friend(insertRound('friend-alle', 'millionaire', 300, now, 'alle'))
+    await friend(insertRound('friend-alle-old', 'millionaire', 1000000, daysBefore(3), 'alle'))
+    await friend(insertRound('friend-alle-odd', 'millionaire', 999, now, 'alle')) // not plausible
+    await friend(insertRound('friend-before-statik', 'learn', 700, daysBefore(20), 'statik')) // before joining
+    await luca(insertRound('luca-chemie', 'survival', 200, now, 'chemie'))
+    const rows = await friend<Row>(`select * from public.leaderboard() order by total_points desc`)
+    const max = rows.find((r) => r.nickname === 'Max')!
+    const lucaRow = rows.find((r) => r.nickname === 'Luca')!
+    // the rounds from before (subject "demo") are assigned to their subject as well
+    expect(max.week_by_subject).toEqual({ demo: 32000, statik: 500, alle: 300 })
+    expect(max.total_by_subject).toEqual({ demo: 32000 + 64000 + 2500, statik: 500, alle: 1000300 })
+    expect(lucaRow.week_by_subject).toEqual({ demo: 1500, chemie: 200 })
+    expect(lucaRow.total_by_subject).toEqual({ demo: 1500, chemie: 200 })
+    // together the parts make up the points of the week and the all-time points
+    const sum = (points: Record<string, number>) => Object.values(points).reduce((a, b) => a + b, 0)
+    for (const row of rows) {
+      expect(sum(row.week_by_subject)).toBe(Number(row.week_points))
+      expect(sum(row.total_by_subject)).toBe(Number(row.total_points))
+    }
   })
 
   it('shows a streak only while it is alive and cleans the published mastery', async () => {

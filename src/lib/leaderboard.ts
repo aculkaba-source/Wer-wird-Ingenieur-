@@ -28,6 +28,12 @@ export interface LeaderboardRow {
   weekPoints: number
   /** all points since the week of joining; null while the database does not have the all-time ranking yet */
   totalPoints: number | null
+  /**
+   * The points of the week and the all-time points per subject id; ALL_SUBJECTS_ID ("alle") is the
+   * Millionär across all subjects. null while the database does not have them yet.
+   */
+  weekBySubject: Record<string, number> | null
+  totalBySubject: Record<string, number> | null
   streak: number
   /** % mastered per subject id */
   mastery: Record<string, number>
@@ -59,17 +65,34 @@ export function rankBy(rows: readonly LeaderboardRow[], value: (r: LeaderboardRo
   })
 }
 
-export function viewEntries(rows: readonly LeaderboardRow[], view: LeaderboardView, subjectId?: string): RankedEntry[] {
+/**
+ * Ranking of one view. For the weekly league and the all-time ranking, `subjectId` limits the
+ * points to one subject (or "alle", the Millionär across all subjects); without it all points
+ * count. For % mastered it names the subject.
+ */
+export function viewEntries(
+  rows: readonly LeaderboardRow[],
+  view: LeaderboardView,
+  subjectId?: string | null,
+): RankedEntry[] {
   switch (view) {
     case 'week':
-      return rankBy(rows, (r) => r.weekPoints)
+      return rankBy(rows, (r) => (subjectId ? (r.weekBySubject?.[subjectId] ?? 0) : r.weekPoints))
     case 'total':
-      return rankBy(rows, (r) => r.totalPoints ?? 0)
+      return rankBy(rows, (r) => (subjectId ? (r.totalBySubject?.[subjectId] ?? 0) : (r.totalPoints ?? 0)))
     case 'streak':
       return rankBy(rows, (r) => r.streak)
     case 'mastery':
       return rankBy(rows, (r) => (subjectId ? (r.mastery[subjectId] ?? 0) : 0))
   }
+}
+
+/** A JSON object of numbers per subject id; other values are skipped. null if it is not an object. */
+function numbersById(value: unknown): Record<string, number> | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null
+  const numbers: Record<string, number> = {}
+  for (const [k, v] of Object.entries(value)) if (typeof v === 'number' && Number.isFinite(v)) numbers[k] = v
+  return numbers
 }
 
 /** Database row (snake_case, bigint as string) → LeaderboardRow; skips anything malformed. */
@@ -79,18 +102,16 @@ export function parseLeaderboardRows(data: unknown): LeaderboardRow[] {
     if (typeof raw !== 'object' || raw === null) return []
     const r = raw as Record<string, unknown>
     if (typeof r.nickname !== 'string') return []
-    const mastery: Record<string, number> = {}
-    if (typeof r.mastery === 'object' && r.mastery !== null) {
-      for (const [k, v] of Object.entries(r.mastery)) if (typeof v === 'number') mastery[k] = v
-    }
     return [
       {
         nickname: r.nickname,
         isMe: r.is_me === true,
         weekPoints: Number(r.week_points) || 0,
         totalPoints: r.total_points === undefined || r.total_points === null ? null : Number(r.total_points) || 0,
+        weekBySubject: numbersById(r.week_by_subject),
+        totalBySubject: numbersById(r.total_by_subject),
         streak: Number(r.streak) || 0,
-        mastery,
+        mastery: numbersById(r.mastery) ?? {},
       },
     ]
   })

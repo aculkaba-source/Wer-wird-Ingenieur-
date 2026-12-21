@@ -16,6 +16,8 @@ const row = (nickname: string, weekPoints: number, extra: Partial<LeaderboardRow
   isMe: false,
   weekPoints,
   totalPoints: weekPoints,
+  weekBySubject: {},
+  totalBySubject: {},
   streak: 0,
   mastery: {},
   ...extra,
@@ -79,6 +81,48 @@ describe('ranking', () => {
   it('counts a missing all-time value as 0', () => {
     expect(viewEntries([row('Ich', 500, { isMe: true, totalPoints: null })], 'total')[0].value).toBe(0)
   })
+
+  it('ranks the points of one subject or of the Millionär across all subjects', () => {
+    const rows = [
+      row('Anna', 0, {
+        totalPoints: 1016000,
+        totalBySubject: { alle: 1000000, statik: 16000 },
+      }),
+      row('Ben', 2500, {
+        totalPoints: 502500,
+        weekBySubject: { statik: 2500 },
+        totalBySubject: { statik: 502500 },
+      }),
+      row('Ich', 800, {
+        isMe: true,
+        totalPoints: 800,
+        weekBySubject: { chemie: 800 },
+        totalBySubject: { chemie: 800 },
+      }),
+    ]
+    expect(viewEntries(rows, 'total', 'statik').map((e) => [e.rank, e.nickname, e.value])).toEqual([
+      [1, 'Ben', 502500],
+      [2, 'Anna', 16000],
+      [3, 'Ich', 0],
+    ])
+    expect(viewEntries(rows, 'total', 'alle').map((e) => [e.nickname, e.value])).toEqual([
+      ['Anna', 1000000],
+      ['Ich', 0],
+    ])
+    expect(viewEntries(rows, 'week', 'statik').map((e) => [e.nickname, e.value])).toEqual([
+      ['Ben', 2500],
+      ['Ich', 0],
+    ])
+    expect(viewEntries(rows, 'week', 'chemie').map((e) => e.nickname)).toEqual(['Ich'])
+    // without a subject all points count, as before
+    expect(viewEntries(rows, 'total', null).map((e) => e.nickname)).toEqual(['Anna', 'Ben', 'Ich'])
+  })
+
+  it('counts missing subject points as 0', () => {
+    const rows = [row('Ich', 500, { isMe: true, weekBySubject: null, totalBySubject: null })]
+    expect(viewEntries(rows, 'week', 'statik')[0].value).toBe(0)
+    expect(viewEntries(rows, 'total', 'alle')[0].value).toBe(0)
+  })
 })
 
 describe('database rows', () => {
@@ -90,6 +134,8 @@ describe('database rows', () => {
           is_me: true,
           week_points: '32000',
           total_points: '1250000',
+          week_by_subject: { statik: 32000 },
+          total_by_subject: { statik: 250000, alle: 1000000, x: 'a' },
           streak: 4,
           mastery: { statik: 42, x: 'a' },
         },
@@ -97,7 +143,16 @@ describe('database rows', () => {
         null,
       ]),
     ).toEqual([
-      { nickname: 'Max', isMe: true, weekPoints: 32000, totalPoints: 1250000, streak: 4, mastery: { statik: 42 } },
+      {
+        nickname: 'Max',
+        isMe: true,
+        weekPoints: 32000,
+        totalPoints: 1250000,
+        weekBySubject: { statik: 32000 },
+        totalBySubject: { statik: 250000, alle: 1000000 },
+        streak: 4,
+        mastery: { statik: 42 },
+      },
     ])
     expect(parseLeaderboardRows(null)).toEqual([])
   })
@@ -105,6 +160,8 @@ describe('database rows', () => {
   it('marks the all-time value as missing while the database does not have it yet', () => {
     const [r] = parseLeaderboardRows([{ nickname: 'Max', is_me: true, week_points: 100, streak: 0, mastery: {} }])
     expect(r.totalPoints).toBeNull()
+    expect(r.weekBySubject).toBeNull()
+    expect(r.totalBySubject).toBeNull()
   })
 })
 
