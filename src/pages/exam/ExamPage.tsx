@@ -80,16 +80,16 @@ export function ExamPage() {
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <Exam size={26} className=" text-accent-400" /> Prüfungssimulation
         </h1>
-        <p className="mt-1 text-slate-300">
+        <p className="mt-1 text-zinc-300">
           {subject.subject.name}
           {chapters.length > 0 && ` · ${chapters.join(', ')}`}
         </p>
 
         {pool.length === 0 ? (
-          <p className="mt-4 text-slate-300">In dieser Auswahl gibt es keine Fragen.</p>
+          <p className="mt-4 text-zinc-300">In dieser Auswahl gibt es keine Fragen.</p>
         ) : (
           <>
-            <h2 className="mt-6 text-sm font-semibold text-slate-400">Wie viele Fragen?</h2>
+            <h2 className="mt-6 text-sm font-semibold text-zinc-400">Wie viele Fragen?</h2>
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Anzahl der Fragen">
               {sizes.map((s) => (
                 <button
@@ -100,7 +100,7 @@ export function ExamPage() {
                   className={`chip min-w-20 justify-center ${
                     s === chosen
                       ? ' text-white border-accent-500 bg-accent-500'
-                      : ' border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                      : ' border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800'
                   }`}
                 >
                   {s === chosen && <Check size={16} />}
@@ -110,17 +110,17 @@ export function ExamPage() {
             </div>
 
             <p className="mt-5 flex items-center gap-2 text-lg font-semibold">
-              <Clock size={20} className="text-slate-500" />
+              <Clock size={20} className="text-zinc-500" />
               {formatNumber(examDurationMs(chosen, minutes) / 60_000)} Minuten Zeit
             </p>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-zinc-400">
               {formatNumber(minutes)} {minutes === 1 ? 'Minute' : 'Minuten'} pro Frage ·{' '}
               <Link to="/einstellungen" className="font-medium underline text-accent-300">
                 in den Einstellungen änderbar
               </Link>
             </p>
 
-            <ul className="mt-5 space-y-1.5 text-slate-300">
+            <ul className="mt-5 space-y-1.5 text-zinc-300">
               <li>· Gemischte Schwierigkeit, kein Feedback während der Prüfung.</li>
               <li>· Du kannst zwischen den Fragen hin- und herspringen und Antworten ändern.</li>
               <li>· Unbeantwortete Fragen zählen als falsch.</li>

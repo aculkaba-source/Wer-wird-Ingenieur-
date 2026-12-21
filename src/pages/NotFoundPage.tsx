@@ -6,7 +6,7 @@ export function NotFoundPage() {
       <p className="text-5xl font-extrabold text-accent-600">?</p>
       <h1 className="text-xl font-bold">Diese Seite gibt es nicht.</h1>
       <Link to="/" className="btn-primary">
-        Zur Startseite
+        Zur Übersicht
       </Link>
     </main>
   )

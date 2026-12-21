@@ -16,7 +16,7 @@ export interface QuestionListEntry {
 /** All questions of a round, each opening to the answer, the solution and the explanation. */
 export function QuestionList({ entries }: { entries: readonly QuestionListEntry[] }) {
   return (
-    <ul className="card divide-y p-0 divide-slate-800">
+    <ul className="card divide-y p-0 divide-zinc-800">
       {entries.map((e) => (
         <li key={e.key}>
           <details className="group">
@@ -31,12 +31,12 @@ export function QuestionList({ entries }: { entries: readonly QuestionListEntry[
                 />
               )}
               <span className="min-w-0 flex-1">
-                <span className="block text-sm text-slate-400">{e.label}</span>
+                <span className="block text-sm text-zinc-400">{e.label}</span>
                 <span className="line-clamp-2">
                   <MathText text={e.question.question} />
                 </span>
               </span>
-              <ChevronDown size={18} className="shrink-0 text-slate-400 transition group-open:rotate-180" />
+              <ChevronDown size={18} className="shrink-0 text-zinc-400 transition group-open:rotate-180" />
             </summary>
             <div className="px-5 pb-4">
               <QuestionReview

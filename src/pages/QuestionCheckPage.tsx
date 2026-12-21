@@ -20,7 +20,7 @@ export function QuestionCheckPage() {
   return (
     <main className="safe-page mx-auto max-w-4xl">
       <Link to="/" className="link-back">
-        <ChevronLeft size={18} /> Startseite
+        <ChevronLeft size={18} /> Übersicht
       </Link>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Fragen-Check</h1>
@@ -28,7 +28,7 @@ export function QuestionCheckPage() {
           <Refresh size={18} /> Neu laden
         </button>
       </div>
-      <p className="mt-2 text-slate-300">
+      <p className="mt-2 text-zinc-300">
         Hier siehst du, ob die Fragendateien in Ordnung sind. <strong>Fehler</strong>: Die Frage wird im Spiel
         übersprungen, bis du sie korrigierst. <strong>Hinweise</strong>: Die Frage funktioniert, sollte aber verbessert
         werden. Am PC prüft <code className="font-mono text-sm">npm run validate-questions</code> dasselbe.
@@ -72,7 +72,7 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: 'ok
   return (
     <div>
       <p className={`text-3xl font-bold tabular-nums ${color}`}>{value}</p>
-      <p className="text-sm text-slate-400">{label}</p>
+      <p className="text-sm text-zinc-400">{label}</p>
     </div>
   )
 }
@@ -82,9 +82,9 @@ function SubjectReport({ data: s, extraIssues }: { data: SubjectData; extraIssue
   const errors = issues.filter((i) => i.severity === 'error').length
   const status =
     s.fileStatus === 'missing'
-      ? { text: 'Keine Datei', cls: ' bg-slate-800 text-slate-300' }
+      ? { text: 'Keine Datei', cls: ' bg-zinc-800 text-zinc-300' }
       : errors === 0 && s.questions.length === 0
-        ? { text: 'Noch leer', cls: ' bg-slate-800 text-slate-300' }
+        ? { text: 'Noch leer', cls: ' bg-zinc-800 text-zinc-300' }
         : errors > 0
           ? {
               text: pluralize(errors, 'Fehler', 'Fehler'),
@@ -97,13 +97,13 @@ function SubjectReport({ data: s, extraIssues }: { data: SubjectData; extraIssue
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-bold">{s.subject.name}</h2>
-          <p className="font-mono text-xs text-slate-400">public/data/{questionFilePath(s.subject.id)}</p>
+          <p className="font-mono text-xs text-zinc-400">public/data/{questionFilePath(s.subject.id)}</p>
         </div>
         <span className={`rounded-full px-3 py-1 text-sm font-semibold ${status.cls}`}>{status.text}</span>
       </div>
       {s.questions.length > 0 && (
         <div className="mt-4 grid items-center gap-4 sm:grid-cols-[1fr_16rem]">
-          <p className=" text-slate-300">
+          <p className=" text-zinc-300">
             {pluralize(s.questions.length, 'gültige Frage', 'gültige Fragen')} in{' '}
             {pluralize(s.chapters.length, 'Kapitel', 'Kapiteln')}: {s.questions.filter((q) => q.type === 'mc').length}{' '}
             Multiple Choice, {s.questions.filter((q) => q.type === 'numeric').length} Rechenaufgaben.

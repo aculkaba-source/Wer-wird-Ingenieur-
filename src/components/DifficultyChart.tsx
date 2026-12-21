@@ -6,10 +6,10 @@ export function DifficultyChart({ counts }: { counts: readonly number[] }) {
   const max = Math.max(1, ...counts)
   return (
     <figure className="m-0">
-      <div className="flex h-24 items-end gap-3 border-b px-1 border-slate-700" aria-hidden="true">
+      <div className="flex h-24 items-end gap-3 border-b px-1 border-zinc-700" aria-hidden="true">
         {counts.map((n, i) => (
           <div key={i} className="flex h-full flex-1 flex-col items-center justify-end">
-            <span className="mb-1 text-xs font-semibold tabular-nums text-slate-200">{n}</span>
+            <span className="mb-1 text-xs font-semibold tabular-nums text-zinc-200">{n}</span>
             <div
               className="w-5 rounded-t bg-accent-400"
               style={{ height: `${(n / max) * 64}px`, minHeight: n > 0 ? 2 : 0 }}
@@ -19,12 +19,12 @@ export function DifficultyChart({ counts }: { counts: readonly number[] }) {
       </div>
       <div className="flex gap-3 px-1 pt-1" aria-hidden="true">
         {counts.map((_, i) => (
-          <span key={i} className="flex-1 text-center text-xs text-slate-400">
+          <span key={i} className="flex-1 text-center text-xs text-zinc-400">
             {i + 1}
           </span>
         ))}
       </div>
-      <figcaption className="mt-1 text-center text-xs text-slate-400">
+      <figcaption className="mt-1 text-center text-xs text-zinc-400">
         Fragen je Schwierigkeitsgrad (1 = leicht, 5 = schwer)
       </figcaption>
       <ul className="sr-only">

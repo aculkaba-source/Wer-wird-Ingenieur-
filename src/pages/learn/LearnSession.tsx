@@ -5,7 +5,8 @@ import { MathText } from '../../components/MathText.tsx'
 import { ProgressBar } from '../../components/Progress.tsx'
 import { QuestionImage } from '../../components/QuestionImage.tsx'
 import { AnswerFeedback } from '../../components/AnswerFeedback.tsx'
-import { ChevronLeft } from '../../components/icons.tsx'
+import { Cross } from '../../components/icons.tsx'
+import { SessionShell } from '../../components/SessionShell.tsx'
 import { newId } from '../../db/db.ts'
 import { finishLearnRound, recordAnswer } from '../../db/repo.ts'
 import { playSound } from '../../lib/sound.ts'
@@ -124,30 +125,32 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
   if (state.phase === 'intermission') {
     const wrong = wrongItems(state)
     return (
-      <main className="safe-page mx-auto max-w-2xl">
-        <section className="card mt-6 animate-pop text-center">
-          <h1 className="text-2xl font-bold">Noch eine Wiederholung</h1>
-          <p className="mt-2 text-slate-300">
-            {wrong.length === 1
-              ? 'Eine Frage hattest du falsch. Sie kommt jetzt noch einmal dran.'
-              : `${wrong.length} Fragen hattest du falsch. Sie kommen jetzt noch einmal dran.`}{' '}
-            Das zählt nicht mehr für den Karteikasten – es geht nur ums Einprägen.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <button
-              type="button"
-              autoFocus
-              className="btn-primary"
-              onClick={() => dispatch({ type: 'startRepeat', items: reshuffle(wrong) })}
-            >
-              Wiederholung starten
-            </button>
-            <button type="button" className="btn-secondary" onClick={() => dispatch({ type: 'finish' })}>
-              Überspringen
-            </button>
-          </div>
-        </section>
-      </main>
+      <SessionShell subjectId={subject.id}>
+        <main className="safe-page mx-auto max-w-2xl">
+          <section className="card mt-6 animate-pop text-center">
+            <h1 className="text-2xl font-bold">Noch eine Wiederholung</h1>
+            <p className="mt-2 text-zinc-300">
+              {wrong.length === 1
+                ? 'Eine Frage hattest du falsch. Sie kommt jetzt noch einmal dran.'
+                : `${wrong.length} Fragen hattest du falsch. Sie kommen jetzt noch einmal dran.`}{' '}
+              Das zählt nicht mehr für den Karteikasten – es geht nur ums Einprägen.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <button
+                type="button"
+                autoFocus
+                className="btn-primary"
+                onClick={() => dispatch({ type: 'startRepeat', items: reshuffle(wrong) })}
+              >
+                Wiederholung starten
+              </button>
+              <button type="button" className="btn-secondary" onClick={() => dispatch({ type: 'finish' })}>
+                Überspringen
+              </button>
+            </div>
+          </section>
+        </main>
+      </SessionShell>
     )
   }
 
@@ -157,92 +160,99 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
   const isLast = state.index === total - 1
 
   return (
-    <main className="safe-page mx-auto flex max-w-3xl flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <button
-          type="button"
-          className="link-back"
-          onClick={() => (state.log.length === 0 ? navigate(`/fach/${subject.id}`) : setConfirmEnd(true))}
-        >
-          <ChevronLeft size={18} /> Beenden
-        </button>
-        <p className="text-sm font-medium text-slate-400" aria-live="polite">
-          {repeat && (
-            <span className="mr-2 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-amber-900/60 text-amber-100">
-              Wiederholung
-            </span>
-          )}
-          Frage {state.index + 1} von {total}
-        </p>
-      </div>
-      <ProgressBar value={done / total} label="Fortschritt in dieser Runde" />
-
-      <section
-        key={`question-${state.round}-${q.id}`}
-        data-question-id={q.id}
-        className="card animate-fade-up space-y-4"
-      >
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
-          <span>{q.chapter}</span>
-          <span aria-hidden="true">·</span>
-          <span>Schwierigkeit {q.difficulty}/5</span>
-          {!repeat && <BoxTag state={item.start} />}
+    <SessionShell subjectId={subject.id}>
+      <main className="safe-page mx-auto flex max-w-4xl flex-col gap-5">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            aria-label="Beenden"
+            title="Beenden"
+            className="grid size-11 shrink-0 place-items-center rounded-full glass transition hover:bg-white/25"
+            onClick={() => (state.log.length === 0 ? navigate(`/fach/${subject.id}`) : setConfirmEnd(true))}
+          >
+            <Cross size={20} />
+          </button>
+          <span className="hidden max-w-60 truncate rounded-full glass px-3.5 py-1.5 text-[13px] font-semibold sm:block">
+            {subject.name}
+          </span>
+          <ProgressBar value={done / total} label="Fortschritt in dieser Runde" className="min-w-0 flex-1" />
+          <p className="shrink-0 text-sm font-semibold text-zinc-300 tabular-nums" aria-live="polite">
+            {repeat && (
+              <span className="mr-2 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-xs font-semibold text-amber-100">
+                Wiederholung
+              </span>
+            )}
+            Frage {state.index + 1} von {total}
+          </p>
         </div>
-        <p className="text-xl leading-snug font-medium sm:text-2xl">
-          <MathText text={q.question} />
-        </p>
-        {q.image && <QuestionImage path={q.image} />}
-      </section>
 
-      {q.type === 'mc' ? (
-        <McChoices
-          key={`answers-${state.round}-${q.id}`}
-          question={q}
-          order={item.order}
-          entry={entry}
-          onAnswer={answer}
-        />
-      ) : (
-        <NumericEntry key={`answers-${state.round}-${q.id}`} question={q} entry={entry} onAnswer={answer} />
-      )}
+        <section
+          key={`question-${state.round}-${q.id}`}
+          data-question-id={q.id}
+          className="animate-fade-up space-y-4 py-2 text-center md:py-6"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-zinc-400">
+            <span>{q.chapter}</span>
+            <span aria-hidden="true">·</span>
+            <span>Schwierigkeit {q.difficulty}/5</span>
+            {!repeat && <BoxTag state={item.start} />}
+          </div>
+          <p className="mx-auto max-w-3xl text-2xl leading-snug font-bold text-balance md:text-[32px]">
+            <MathText text={q.question} />
+          </p>
+          {q.image && <QuestionImage path={q.image} />}
+        </section>
 
-      {state.phase === 'answering' && q.type === 'mc' && (
-        <p className="text-center text-sm text-slate-400">Tippe die richtige Antwort an.</p>
-      )}
+        {q.type === 'mc' ? (
+          <McChoices
+            key={`answers-${state.round}-${q.id}`}
+            question={q}
+            order={item.order}
+            entry={entry}
+            onAnswer={answer}
+          />
+        ) : (
+          <NumericEntry key={`answers-${state.round}-${q.id}`} question={q} entry={entry} onAnswer={answer} />
+        )}
 
-      {entry && (
-        <AnswerFeedback
-          ref={feedbackRef}
-          question={q}
-          correct={entry.correct}
-          points={entry.points}
-          note={
-            repeat
-              ? 'Wiederholung – zählt nicht für den Karteikasten.'
-              : describeMove(item.start, applyAnswer(item.start, entry.correct ? 'correct' : 'wrong', today), today)
-          }
-          nextLabel={
-            isLast ? (repeat || wrongItems(state).length === 0 ? 'Zur Auswertung' : 'Weiter') : 'Nächste Frage'
-          }
-          onNext={() => dispatch({ type: 'next' })}
-        />
-      )}
+        {state.phase === 'answering' && q.type === 'mc' && (
+          <p className="text-center text-sm text-zinc-400">Tippe die richtige Antwort an.</p>
+        )}
 
-      <ConfirmDialog
-        open={confirmEnd}
-        title={`${ROUND_NAMES[kind]} beenden?`}
-        confirmLabel="Beenden"
-        cancelLabel="Weiterlernen"
-        onCancel={() => setConfirmEnd(false)}
-        onConfirm={() => {
-          setConfirmEnd(false)
-          dispatch({ type: 'finish' })
-        }}
-      >
-        Deine bisherigen Antworten sind schon gespeichert.
-        {kind === 'learn' && ' Die übrigen Fragen bleiben fällig.'}
-      </ConfirmDialog>
-    </main>
+        {entry && (
+          <AnswerFeedback
+            ref={feedbackRef}
+            question={q}
+            correct={entry.correct}
+            points={entry.points}
+            note={
+              repeat
+                ? 'Wiederholung – zählt nicht für den Karteikasten.'
+                : describeMove(item.start, applyAnswer(item.start, entry.correct ? 'correct' : 'wrong', today), today)
+            }
+            nextLabel={
+              isLast ? (repeat || wrongItems(state).length === 0 ? 'Zur Auswertung' : 'Weiter') : 'Nächste Frage'
+            }
+            onNext={() => dispatch({ type: 'next' })}
+          />
+        )}
+
+        <ConfirmDialog
+          open={confirmEnd}
+          title={`${ROUND_NAMES[kind]} beenden?`}
+          confirmLabel="Beenden"
+          cancelLabel="Weiterlernen"
+          onCancel={() => setConfirmEnd(false)}
+          onConfirm={() => {
+            setConfirmEnd(false)
+            dispatch({ type: 'finish' })
+          }}
+        >
+          Deine bisherigen Antworten sind schon gespeichert.
+          {kind === 'learn' && ' Die übrigen Fragen bleiben fällig.'}
+        </ConfirmDialog>
+      </main>
+    </SessionShell>
   )
 }
 
@@ -250,7 +260,7 @@ function BoxTag({ state }: { state: LeitnerState }) {
   return (
     <span
       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-        state.box === 0 ? ' bg-accent-950 text-accent-200' : ' bg-slate-800 text-slate-200'
+        state.box === 0 ? 'bg-accent-500/25 text-accent-100' : 'bg-white/10 text-zinc-200'
       }`}
     >
       {boxLabel(state.box)}

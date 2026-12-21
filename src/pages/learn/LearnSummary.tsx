@@ -31,7 +31,7 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
       <main className="safe-page mx-auto max-w-2xl">
         <section className="card mt-6 text-center">
           <h1 className="text-2xl font-bold">Keine Frage beantwortet</h1>
-          <p className="mt-2 text-slate-300">
+          <p className="mt-2 text-zinc-300">
             {kind === 'learn'
               ? 'Deine fälligen Fragen warten weiter auf dich.'
               : 'Deine Schwächen warten weiter auf dich.'}
@@ -51,7 +51,7 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
         <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
           {ROUND_NAMES[kind]} {complete ? 'geschafft!' : 'beendet'}
         </h1>
-        <p className="mt-1 text-slate-300">
+        <p className="mt-1 text-zinc-300">
           {subject.name} · {pluralize(main.length, 'Frage', 'Fragen')} beantwortet
           {!complete && ` von ${state.items.length}`}
         </p>
@@ -62,7 +62,7 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
           <Stat label="Verdient" value={`+${formatEuro(points)}`} tone="neutral" />
         </dl>
 
-        <p className="mt-4 text-sm text-slate-300">
+        <p className="mt-4 text-sm text-zinc-300">
           Karteikasten:{' '}
           {[
             correct > 0 && `${pluralize(correct, 'Frage', 'Fragen')} ein Fach weiter`,
@@ -72,11 +72,11 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
             .join(' · ')}
         </p>
         {repeat.length > 0 && (
-          <p className="mt-1 text-sm text-slate-300">
+          <p className="mt-1 text-sm text-zinc-300">
             Wiederholung: {repeat.filter((l) => l.correct).length} von {repeat.length} richtig
           </p>
         )}
-        <p className="mt-1 text-sm text-slate-400" aria-live="polite">
+        <p className="mt-1 text-sm text-zinc-400" aria-live="polite">
           {saveError
             ? 'Achtung: Nicht alles konnte gespeichert werden.'
             : konto !== null && `Kontostand ${formatEuro(konto)}`}
@@ -92,7 +92,7 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
             const again = repeatResult.get(l.questionId)
             return (
               <article key={l.questionId} className="card mb-3">
-                <p className="mb-2 text-sm text-slate-400">
+                <p className="mb-2 text-sm text-zinc-400">
                   {q.chapter}
                   {again !== undefined && ` · in der Wiederholung ${again ? 'richtig' : 'wieder falsch'}`}
                 </p>
@@ -108,7 +108,7 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
           Zur Fachübersicht
         </Link>
         <Link to="/" className="btn-secondary">
-          Startseite
+          Übersicht
         </Link>
       </div>
     </main>
@@ -116,10 +116,10 @@ export function LearnSummary({ subject, state, saveError, kind }: LearnSummaryPr
 }
 
 function Stat({ label, value, tone }: { label: string; value: string; tone: 'good' | 'bad' | 'neutral' }) {
-  const color = tone === 'good' ? ' text-emerald-300' : tone === 'bad' ? ' text-red-300' : ' text-slate-100'
+  const color = tone === 'good' ? ' text-emerald-300' : tone === 'bad' ? ' text-red-300' : ' text-zinc-100'
   return (
-    <div className="rounded-xl px-2 py-3 bg-slate-800/60">
-      <dt className="text-xs font-medium text-slate-400">{label}</dt>
+    <div className="rounded-xl px-2 py-3 bg-zinc-800/60">
+      <dt className="text-xs font-medium text-zinc-400">{label}</dt>
       <dd className={`text-lg font-bold break-words tabular-nums sm:text-2xl ${color}`}>{value}</dd>
     </div>
   )

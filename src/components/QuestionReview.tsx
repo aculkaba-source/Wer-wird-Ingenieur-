@@ -58,12 +58,12 @@ export function QuestionReview({ question: q, given, correct, showQuestion = tru
           </div>
         </div>
       </dl>
-      <div className="rounded-xl p-3 bg-slate-800/60 text-slate-200">
-        <p className="text-xs font-semibold tracking-wide uppercase text-slate-400">Erklärung</p>
+      <div className="rounded-xl p-3 bg-zinc-800/60 text-zinc-200">
+        <p className="text-xs font-semibold tracking-wide uppercase text-zinc-400">Erklärung</p>
         <p className="mt-1 leading-relaxed">
           <MathText text={q.explanation} />
         </p>
-        {q.source && <p className="mt-2 text-xs text-slate-400">Quelle: {q.source}</p>}
+        {q.source && <p className="mt-2 text-xs text-zinc-400">Quelle: {q.source}</p>}
       </div>
     </div>
   )

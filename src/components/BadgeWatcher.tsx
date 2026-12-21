@@ -48,7 +48,7 @@ export function BadgeWatcher() {
     >
       <div
         role="status"
-        className="flex max-w-md animate-pop items-center gap-3 rounded-2xl border px-5 py-3 shadow-xl border-amber-800 bg-slate-900/95"
+        className="flex max-w-md animate-pop items-center gap-3 rounded-2xl border px-5 py-3 shadow-xl border-amber-800 bg-zinc-900/95"
       >
         <span className="text-3xl" aria-hidden="true">
           {first.icon}

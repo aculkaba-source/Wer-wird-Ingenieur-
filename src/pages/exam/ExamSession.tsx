@@ -5,6 +5,7 @@ import { MathText } from '../../components/MathText.tsx'
 import { ProgressBar } from '../../components/Progress.tsx'
 import { QuestionImage } from '../../components/QuestionImage.tsx'
 import { ChevronLeft, ChevronRight, Clock } from '../../components/icons.tsx'
+import { SessionShell } from '../../components/SessionShell.tsx'
 import { saveGame, type SaveGameResult } from '../../db/repo.ts'
 import { formatClock } from '../../lib/exam.ts'
 import { numberInputEcho } from '../../lib/numbers.ts'
@@ -144,151 +145,155 @@ export function ExamSession({ initial, subject, gradeScale, onRestart }: ExamSes
   const remaining = state.deadline - now
   const clockTone =
     remaining < 60_000
-      ? ' bg-red-950 text-red-200'
+      ? 'bg-red-500/25 text-red-100'
       : remaining < 5 * 60_000
-        ? ' bg-amber-900/60 text-amber-100'
-        : ' bg-slate-800 text-slate-100'
+        ? 'bg-amber-400/20 text-amber-100'
+        : 'glass text-white'
 
   return (
-    <main className="safe-page mx-auto flex max-w-3xl flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" className="link-back" onClick={() => setConfirm('abort')}>
-          <ChevronLeft size={18} /> Abbrechen
-        </button>
-        <div className="flex items-center gap-2">
-          <span
-            className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-lg font-bold tabular-nums ${clockTone}`}
-            role="timer"
-            aria-label={`Verbleibende Zeit ${formatClock(remaining)}`}
-          >
-            <Clock size={18} /> {formatClock(remaining)}
-          </span>
-          <button type="button" className="btn-primary min-h-10 px-4" onClick={() => setConfirm('submit')}>
-            Abgeben
+    <SessionShell subjectId={subject.id}>
+      <main className="safe-page mx-auto flex max-w-4xl flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" className="link-back" onClick={() => setConfirm('abort')}>
+            <ChevronLeft size={18} /> Abbrechen
           </button>
+          <div className="flex items-center gap-2">
+            <span
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-lg font-bold tabular-nums ${clockTone}`}
+              role="timer"
+              aria-label={`Verbleibende Zeit ${formatClock(remaining)}`}
+            >
+              <Clock size={18} /> {formatClock(remaining)}
+            </span>
+            <button type="button" className="btn-primary min-h-10 px-4" onClick={() => setConfirm('submit')}>
+              Abgeben
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div>
-        <p className="mb-1.5 flex justify-between text-sm font-medium text-slate-400">
-          <span>
-            Frage {state.index + 1} von {total}
-          </span>
-          <span>{answered} beantwortet</span>
-        </p>
-        <ProgressBar value={answered / total} label="Beantwortete Fragen" />
-      </div>
+        <div>
+          <p className="mb-1.5 flex justify-between text-sm font-medium text-zinc-400">
+            <span>
+              Frage {state.index + 1} von {total}
+            </span>
+            <span>{answered} beantwortet</span>
+          </p>
+          <ProgressBar value={answered / total} label="Beantwortete Fragen" />
+        </div>
 
-      <section key={`q-${q.id}`} data-question-id={q.id} className="card animate-fade-up space-y-4">
-        <p className="text-sm text-slate-400">{q.chapter}</p>
-        <p className="text-xl leading-snug font-medium sm:text-2xl">
-          <MathText text={q.question} />
-        </p>
-        {q.image && <QuestionImage path={q.image} />}
-      </section>
-
-      {q.type === 'mc' ? (
-        <ExamChoices
-          question={q}
-          order={item.order}
-          selected={state.given[state.index]}
-          onSelect={(answer) => dispatch({ type: 'select', answer })}
-        />
-      ) : (
-        <ExamNumber
-          key={`n-${q.id}`}
-          question={q}
-          text={state.inputs[state.index]}
-          valid={state.given[state.index] !== null}
-          onChange={(text) => dispatch({ type: 'input', text })}
-          onNext={() => dispatch({ type: 'go', index: state.index + 1 })}
-        />
-      )}
-
-      <div className="flex gap-3">
-        <button
-          type="button"
-          className="btn-secondary flex-1 sm:flex-none"
-          disabled={state.index === 0}
-          onClick={() => dispatch({ type: 'go', index: state.index - 1 })}
+        <section
+          key={`q-${q.id}`}
+          data-question-id={q.id}
+          className="animate-fade-up space-y-4 py-2 text-center md:py-4"
         >
-          <ChevronLeft size={18} /> Zurück
-        </button>
-        {state.index < total - 1 ? (
-          <button
-            type="button"
-            className="btn-primary flex-1 sm:ml-auto sm:flex-none"
-            onClick={() => dispatch({ type: 'go', index: state.index + 1 })}
-          >
-            Weiter <ChevronRight size={18} />
-          </button>
+          <p className="text-[13px] text-zinc-400">{q.chapter}</p>
+          <p className="mx-auto max-w-3xl text-2xl leading-snug font-bold text-balance md:text-[32px]">
+            <MathText text={q.question} />
+          </p>
+          {q.image && <QuestionImage path={q.image} />}
+        </section>
+
+        {q.type === 'mc' ? (
+          <ExamChoices
+            question={q}
+            order={item.order}
+            selected={state.given[state.index]}
+            onSelect={(answer) => dispatch({ type: 'select', answer })}
+          />
         ) : (
+          <ExamNumber
+            key={`n-${q.id}`}
+            question={q}
+            text={state.inputs[state.index]}
+            valid={state.given[state.index] !== null}
+            onChange={(text) => dispatch({ type: 'input', text })}
+            onNext={() => dispatch({ type: 'go', index: state.index + 1 })}
+          />
+        )}
+
+        <div className="flex gap-3">
           <button
             type="button"
-            className="btn-primary flex-1 sm:ml-auto sm:flex-none"
-            onClick={() => setConfirm('submit')}
+            className="btn-secondary flex-1 sm:flex-none"
+            disabled={state.index === 0}
+            onClick={() => dispatch({ type: 'go', index: state.index - 1 })}
           >
-            Abgeben
+            <ChevronLeft size={18} /> Zurück
           </button>
-        )}
-      </div>
+          {state.index < total - 1 ? (
+            <button
+              type="button"
+              className="btn-primary flex-1 sm:ml-auto sm:flex-none"
+              onClick={() => dispatch({ type: 'go', index: state.index + 1 })}
+            >
+              Weiter <ChevronRight size={18} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn-primary flex-1 sm:ml-auto sm:flex-none"
+              onClick={() => setConfirm('submit')}
+            >
+              Abgeben
+            </button>
+          )}
+        </div>
 
-      <nav className="card" aria-label="Alle Fragen">
-        <p className="mb-3 text-sm font-semibold text-slate-400">Übersicht</p>
-        <ol className="flex flex-wrap gap-2">
-          {state.items.map((it, i) => {
-            const done = state.given[i] !== null
-            const current = i === state.index
-            return (
-              <li key={it.question.id}>
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: 'go', index: i })}
-                  aria-current={current ? 'step' : undefined}
-                  aria-label={`Frage ${i + 1}${done ? ', beantwortet' : ', offen'}`}
-                  className={`grid size-11 place-items-center rounded-xl border-2 text-sm font-bold tabular-nums transition ${
-                    done
-                      ? ' text-white border-accent-500 bg-accent-500'
-                      : ' border-slate-700 bg-slate-900 text-slate-200'
-                  } ${current ? 'ring-2 ring-accent-400 ring-offset-2 ring-offset-slate-900' : ''}`}
-                >
-                  {i + 1}
-                </button>
-              </li>
-            )
-          })}
-        </ol>
-      </nav>
+        <nav className="card" aria-label="Alle Fragen">
+          <p className="mb-3 text-sm font-semibold text-zinc-400">Übersicht</p>
+          <ol className="flex flex-wrap gap-2">
+            {state.items.map((it, i) => {
+              const done = state.given[i] !== null
+              const current = i === state.index
+              return (
+                <li key={it.question.id}>
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: 'go', index: i })}
+                    aria-current={current ? 'step' : undefined}
+                    aria-label={`Frage ${i + 1}${done ? ', beantwortet' : ', offen'}`}
+                    className={`grid size-11 place-items-center rounded-full text-sm font-bold tabular-nums transition ${
+                      done ? 'bg-accent-500 text-white' : 'bg-white/[0.08] text-zinc-200 hover:bg-white/15'
+                    } ${current ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}
+                  >
+                    {i + 1}
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </nav>
 
-      <ConfirmDialog
-        open={confirm === 'submit'}
-        title="Prüfung abgeben?"
-        confirmLabel="Abgeben"
-        cancelLabel="Weiter bearbeiten"
-        onCancel={() => setConfirm(null)}
-        onConfirm={() => {
-          setConfirm(null)
-          dispatch({ type: 'finish', at: Date.now(), timedOut: false })
-        }}
-      >
-        {open > 0
-          ? `${pluralize(open, 'Frage ist', 'Fragen sind')} noch nicht beantwortet und ${open === 1 ? 'zählt' : 'zählen'} als falsch.`
-          : 'Du hast alle Fragen beantwortet.'}
-      </ConfirmDialog>
-      <ConfirmDialog
-        open={confirm === 'abort'}
-        title="Prüfung abbrechen?"
-        confirmLabel="Abbrechen"
-        cancelLabel="Weiter bearbeiten"
-        onCancel={() => setConfirm(null)}
-        onConfirm={() => {
-          store(key, null)
-          navigate(`/fach/${subject.id}`)
-        }}
-      >
-        Die Prüfung wird nicht gewertet und der Karteikasten bleibt, wie er ist.
-      </ConfirmDialog>
-    </main>
+        <ConfirmDialog
+          open={confirm === 'submit'}
+          title="Prüfung abgeben?"
+          confirmLabel="Abgeben"
+          cancelLabel="Weiter bearbeiten"
+          onCancel={() => setConfirm(null)}
+          onConfirm={() => {
+            setConfirm(null)
+            dispatch({ type: 'finish', at: Date.now(), timedOut: false })
+          }}
+        >
+          {open > 0
+            ? `${pluralize(open, 'Frage ist', 'Fragen sind')} noch nicht beantwortet und ${open === 1 ? 'zählt' : 'zählen'} als falsch.`
+            : 'Du hast alle Fragen beantwortet.'}
+        </ConfirmDialog>
+        <ConfirmDialog
+          open={confirm === 'abort'}
+          title="Prüfung abbrechen?"
+          confirmLabel="Abbrechen"
+          cancelLabel="Weiter bearbeiten"
+          onCancel={() => setConfirm(null)}
+          onConfirm={() => {
+            store(key, null)
+            navigate(`/fach/${subject.id}`)
+          }}
+        >
+          Die Prüfung wird nicht gewertet und der Karteikasten bleibt, wie er ist.
+        </ConfirmDialog>
+      </main>
+    </SessionShell>
   )
 }
 
@@ -314,15 +319,13 @@ function ExamChoices({
             aria-pressed={active}
             data-answer-index={answerIndex}
             onClick={() => onSelect(answerIndex)}
-            className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-lg leading-snug transition select-none active:scale-[0.99] ${
-              active
-                ? ' border-accent-400 bg-accent-950 text-accent-50'
-                : ' border-slate-700 bg-slate-900 hover:border-accent-500'
+            className={`flex min-h-16 w-full items-center gap-3 rounded-[20px] px-4 py-3 text-left text-lg leading-snug font-medium transition select-none active:scale-[0.98] md:px-5 ${
+              active ? 'border border-white bg-white text-black' : 'glass hover:bg-white/20'
             }`}
           >
             <span
               className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
-                active ? 'bg-accent-600 text-white' : ' bg-slate-800 text-slate-200'
+                active ? 'bg-black text-white' : 'bg-white/15 text-white'
               }`}
             >
               {LETTERS[pos]}
@@ -355,7 +358,7 @@ function ExamNumber({
   }
   return (
     <form onSubmit={submit} className="flex flex-col gap-2">
-      <label htmlFor="exam-input" className="text-sm font-medium text-slate-300">
+      <label htmlFor="exam-input" className="text-sm font-medium text-zinc-300">
         Deine Lösung
       </label>
       <div className="flex items-stretch gap-2">
@@ -369,8 +372,8 @@ function ExamNumber({
           ±
         </button>
         <div
-          className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl border-2 px-4 transition focus-within:border-accent-500 bg-slate-900 ${
-            invalid ? ' border-red-400' : ' border-slate-700'
+          className={`flex min-h-14 flex-1 items-center gap-3 rounded-[20px] px-4 transition ${
+            invalid ? 'border border-red-400 bg-red-500/15' : 'glass focus-within:border-white/70'
           }`}
         >
           <input
@@ -386,10 +389,10 @@ function ExamNumber({
             placeholder="z. B. 12,5"
             aria-invalid={invalid}
             aria-describedby={invalid ? 'exam-error' : undefined}
-            className="w-full min-w-0 bg-transparent text-2xl font-semibold tabular-nums outline-none placeholder:text-slate-400"
+            className="w-full min-w-0 bg-transparent text-2xl font-semibold tabular-nums outline-none placeholder:text-zinc-400"
           />
           {q.unit && (
-            <span className="shrink-0 text-xl font-semibold text-slate-300">
+            <span className="shrink-0 text-xl font-semibold text-zinc-300">
               <MathText text={q.unit} />
             </span>
           )}
@@ -400,7 +403,7 @@ function ExamNumber({
           Das ist keine gültige Zahl und würde nicht gewertet. Bitte nur die Zahl eingeben, z. B. 12,5.
         </p>
       ) : (
-        <p className="text-sm text-slate-400" aria-live="polite">
+        <p className="text-sm text-zinc-400" aria-live="polite">
           {numberInputEcho(text) ? (
             <>
               Erkannt als <strong>{numberInputEcho(text)}</strong>. Wird beim Abgeben gewertet.

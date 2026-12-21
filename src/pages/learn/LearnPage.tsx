@@ -63,7 +63,7 @@ export function LearnPage() {
 
   if (!session) {
     return (
-      <div className="grid min-h-dvh place-items-center text-slate-500" role="status">
+      <div className="grid min-h-dvh place-items-center text-zinc-500" role="status">
         Die Karteikarten werden gemischt …
       </div>
     )
@@ -78,16 +78,16 @@ export function LearnPage() {
         <section className="card mt-4 text-center">
           <Check size={40} className="mx-auto text-emerald-400" />
           <h1 className="mt-3 text-2xl font-bold">Für heute bist du durch</h1>
-          <p className="mt-2 text-slate-300">
+          <p className="mt-2 text-zinc-300">
             In dieser Auswahl ist gerade keine Frage fällig.
             {session.nextDue && ` Die nächsten sind ${describeDue(session.nextDue, session.today)} dran.`}
           </p>
           {session.limitReached && (
-            <p className="mt-2 text-slate-300">
+            <p className="mt-2 text-zinc-300">
               Das Tageslimit von {session.newLimit} neuen Fragen ist erreicht. Morgen kommen weitere dazu.
             </p>
           )}
-          <p className="mt-4 text-sm text-slate-400">Im Millionär-Modus kannst du trotzdem weiterspielen.</p>
+          <p className="mt-4 text-sm text-zinc-400">Im Millionär-Modus kannst du trotzdem weiterspielen.</p>
           <Link to={`/fach/${subject.subject.id}`} className="btn-primary mt-6">
             Zur Fachübersicht
           </Link>

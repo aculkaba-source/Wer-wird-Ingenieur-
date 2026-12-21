@@ -6,7 +6,8 @@ import { MathText } from '../../components/MathText.tsx'
 import { QuestionImage } from '../../components/QuestionImage.tsx'
 import { QuestionList } from '../../components/QuestionList.tsx'
 import { QuestionReview } from '../../components/QuestionReview.tsx'
-import { ChevronLeft, Shield } from '../../components/icons.tsx'
+import { Cross, Shield } from '../../components/icons.tsx'
+import { SessionShell } from '../../components/SessionShell.tsx'
 import { newId } from '../../db/db.ts'
 import { getKonto, recordRoundAnswer, updateRoundDetails, type SurvivalDetails } from '../../db/repo.ts'
 import { celebrate } from '../../lib/confetti.ts'
@@ -137,91 +138,99 @@ export function SurvivalSession({ subject, pool, chapters, bestBefore, onRestart
   const record = Math.max(bestBefore, run)
 
   return (
-    <main className="safe-page mx-auto flex max-w-3xl flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <button
-          type="button"
-          className="link-back"
-          onClick={() => (state.log.length === 0 ? navigate(`/fach/${subject.id}`) : setConfirmQuit(true))}
+    <SessionShell subjectId={subject.id}>
+      <main className="safe-page mx-auto flex max-w-4xl flex-col gap-5">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            aria-label="Beenden"
+            title="Beenden"
+            className="grid size-11 shrink-0 place-items-center rounded-full glass transition hover:bg-white/25"
+            onClick={() => (state.log.length === 0 ? navigate(`/fach/${subject.id}`) : setConfirmQuit(true))}
+          >
+            <Cross size={20} />
+          </button>
+          <p className="rounded-full glass px-3.5 py-1.5 text-[13px] font-semibold">Rekord: {record}</p>
+        </div>
+
+        <section className="card flex items-center justify-between gap-4" aria-label="Deine Serie">
+          <div>
+            <p className="flex items-center gap-2 text-sm font-medium text-zinc-400">
+              <Shield size={18} /> Survival
+            </p>
+            <p>
+              <span className="text-3xl font-extrabold tabular-nums" data-testid="survival-run">
+                {run}
+              </span>{' '}
+              <span className=" text-zinc-300">richtig in Folge</span>
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-sm font-medium text-zinc-400">Stufe</p>
+            <p className="flex gap-1" aria-label={`Schwierigkeitsstufe ${currentLevel(state)} von 5`}>
+              {[1, 2, 3, 4, 5].map((l) => (
+                <span
+                  key={l}
+                  className={`h-3 w-5 rounded-full ${l <= currentLevel(state) ? ' bg-accent-400' : ' bg-zinc-700'}`}
+                />
+              ))}
+            </p>
+          </div>
+        </section>
+
+        <section
+          key={`q-${q.id}`}
+          data-question-id={q.id}
+          className="animate-fade-up space-y-4 py-2 text-center md:py-4"
         >
-          <ChevronLeft size={18} /> Beenden
-        </button>
-        <p className="text-sm font-medium text-slate-400">Rekord: {record}</p>
-      </div>
-
-      <section className="card flex items-center justify-between gap-4" aria-label="Deine Serie">
-        <div>
-          <p className="flex items-center gap-2 text-sm font-medium text-slate-400">
-            <Shield size={18} /> Survival
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-zinc-400">
+            <span>{q.chapter}</span>
+            <span aria-hidden="true">·</span>
+            <span>Schwierigkeit {q.difficulty}/5</span>
+          </div>
+          <p className="mx-auto max-w-3xl text-2xl leading-snug font-bold text-balance md:text-[32px]">
+            <MathText text={q.question} />
           </p>
-          <p>
-            <span className="text-3xl font-extrabold tabular-nums" data-testid="survival-run">
-              {run}
-            </span>{' '}
-            <span className=" text-slate-300">richtig in Folge</span>
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="text-sm font-medium text-slate-400">Stufe</p>
-          <p className="flex gap-1" aria-label={`Schwierigkeitsstufe ${currentLevel(state)} von 5`}>
-            {[1, 2, 3, 4, 5].map((l) => (
-              <span
-                key={l}
-                className={`h-3 w-5 rounded-full ${l <= currentLevel(state) ? ' bg-accent-400' : ' bg-slate-700'}`}
-              />
-            ))}
-          </p>
-        </div>
-      </section>
+          {q.image && <QuestionImage path={q.image} />}
+        </section>
 
-      <section key={`q-${q.id}`} data-question-id={q.id} className="card animate-fade-up space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
-          <span>{q.chapter}</span>
-          <span aria-hidden="true">·</span>
-          <span>Schwierigkeit {q.difficulty}/5</span>
-        </div>
-        <p className="text-xl leading-snug font-medium sm:text-2xl">
-          <MathText text={q.question} />
-        </p>
-        {q.image && <QuestionImage path={q.image} />}
-      </section>
+        {q.type === 'mc' ? (
+          <McChoices key={`a-${q.id}`} question={q} order={item.order} entry={entry} onAnswer={answer} />
+        ) : (
+          <NumericEntry key={`a-${q.id}`} question={q} entry={entry} onAnswer={answer} />
+        )}
 
-      {q.type === 'mc' ? (
-        <McChoices key={`a-${q.id}`} question={q} order={item.order} entry={entry} onAnswer={answer} />
-      ) : (
-        <NumericEntry key={`a-${q.id}`} question={q} entry={entry} onAnswer={answer} />
-      )}
+        {entry && (
+          <AnswerFeedback
+            ref={feedbackRef}
+            question={q}
+            correct={entry.correct}
+            points={entry.points}
+            note={
+              entry.correct
+                ? `Serie: ${pluralize(run, 'richtige Antwort', 'richtige Antworten')}${run > bestBefore && bestBefore > 0 ? ' – neuer Rekord!' : ''}`
+                : `Die Serie endet bei ${pluralize(run, 'richtigen Antwort', 'richtigen Antworten')}.`
+            }
+            nextLabel={entry.correct ? 'Nächste Frage' : 'Zur Auswertung'}
+            onNext={next}
+          />
+        )}
 
-      {entry && (
-        <AnswerFeedback
-          ref={feedbackRef}
-          question={q}
-          correct={entry.correct}
-          points={entry.points}
-          note={
-            entry.correct
-              ? `Serie: ${pluralize(run, 'richtige Antwort', 'richtige Antworten')}${run > bestBefore && bestBefore > 0 ? ' – neuer Rekord!' : ''}`
-              : `Die Serie endet bei ${pluralize(run, 'richtigen Antwort', 'richtigen Antworten')}.`
-          }
-          nextLabel={entry.correct ? 'Nächste Frage' : 'Zur Auswertung'}
-          onNext={next}
-        />
-      )}
-
-      <ConfirmDialog
-        open={confirmQuit}
-        title="Survival beenden?"
-        confirmLabel="Beenden"
-        cancelLabel="Weiterspielen"
-        onCancel={() => setConfirmQuit(false)}
-        onConfirm={() => {
-          setConfirmQuit(false)
-          dispatch({ type: 'quit' })
-        }}
-      >
-        Deine Serie von {pluralize(run, 'richtigen Antwort', 'richtigen Antworten')} wird gewertet.
-      </ConfirmDialog>
-    </main>
+        <ConfirmDialog
+          open={confirmQuit}
+          title="Survival beenden?"
+          confirmLabel="Beenden"
+          cancelLabel="Weiterspielen"
+          onCancel={() => setConfirmQuit(false)}
+          onConfirm={() => {
+            setConfirmQuit(false)
+            dispatch({ type: 'quit' })
+          }}
+        >
+          Deine Serie von {pluralize(run, 'richtigen Antwort', 'richtigen Antworten')} wird gewertet.
+        </ConfirmDialog>
+      </main>
+    </SessionShell>
   )
 }
 
@@ -267,19 +276,19 @@ function SurvivalSummary({
       <section className="card animate-pop text-center">
         <Shield size={40} className="mx-auto text-accent-400" />
         <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{title}</h1>
-        <p className="mt-1 text-slate-300">{subject.name}</p>
-        <p className="mt-5 text-sm font-medium text-slate-400">Deine Serie</p>
+        <p className="mt-1 text-zinc-300">{subject.name}</p>
+        <p className="mt-5 text-sm font-medium text-zinc-400">Deine Serie</p>
         <p className="text-5xl font-extrabold tabular-nums" data-testid="survival-result">
           {run}
         </p>
-        <p className="mt-1 text-slate-300">
+        <p className="mt-1 text-zinc-300">
           {newRecord ? (
             <strong className=" text-emerald-300">Neuer Rekord! 🎉</strong>
           ) : (
             `Rekord in diesem Fach: ${Math.max(bestBefore, run)}`
           )}
         </p>
-        <p className="mt-3 text-sm text-slate-300" aria-live="polite">
+        <p className="mt-3 text-sm text-zinc-300" aria-live="polite">
           {saveError
             ? 'Achtung: Nicht alles konnte gespeichert werden.'
             : konto !== null && state.log.length > 0
@@ -329,7 +338,7 @@ function SurvivalSummary({
           Zur Fachübersicht
         </Link>
         <Link to="/" className="btn-secondary">
-          Startseite
+          Übersicht
         </Link>
       </div>
     </main>

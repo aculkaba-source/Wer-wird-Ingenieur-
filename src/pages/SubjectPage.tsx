@@ -2,8 +2,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import type { ReactNode } from 'react'
-import { Alert, Cards, Check, ChevronLeft, Exam, Shield, Target, Trophy } from '../components/icons.tsx'
+import { Alert, Check, ChevronLeft, Exam, Play, Shield, Target, Trophy } from '../components/icons.tsx'
 import { BoxCounts, ProgressBar } from '../components/Progress.tsx'
+import { SubjectArt } from '../components/SubjectArt.tsx'
 import { useSubject } from '../data/useAppData.ts'
 import { useLeitnerStates, useNewAllowance, useToday } from '../data/useProgress.ts'
 import { useSettings } from '../data/useSettings.ts'
@@ -11,13 +12,14 @@ import { getBestScore, getProgress, getSurvivalBest } from '../db/repo.ts'
 import { chaptersFromSearch, chaptersToSearch, filterByChapters } from '../lib/chapters.ts'
 import { examDurationMs, examSizeOptions } from '../lib/exam.ts'
 import { percentOf, pluralize } from '../lib/format.ts'
-import { planLearnSession } from '../lib/learn.ts'
-import { describeDue, summarizeProgress } from '../lib/leitner.ts'
+import { planLearnSession, type LearnPlan } from '../lib/learn.ts'
+import { describeDue, summarizeProgress, type LeitnerState } from '../lib/leitner.ts'
 import { MAX_STAGES, prizeForStage } from '../lib/millionaire.ts'
 import { examCountdown, examDateOf } from '../lib/motivation.ts'
 import { formatEuro, formatNumber } from '../lib/numbers.ts'
+import type { Question } from '../lib/schema.ts'
+import { subjectColor } from '../lib/subjectTheme.ts'
 import { selectWeakQuestions, WEAKNESS_MAX } from '../lib/weakness.ts'
-import { CountdownTag, DueBadge, ExamTag } from './HomePage.tsx'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
 export function SubjectPage() {
@@ -39,6 +41,8 @@ export function SubjectPage() {
   if (!subject) return <NotFoundPage />
 
   const { chapters, questions } = subject
+  const id = subject.subject.id
+  const color = subjectColor(id)
   const pool = filterByChapters(questions, selected)
   const stages = Math.min(MAX_STAGES, pool.length)
   const errors = subject.issues.filter((i) => i.severity === 'error').length
@@ -50,13 +54,16 @@ export function SubjectPage() {
       )
     : null
   const plan = states && newAllowance ? planLearnSession(pool, states, today, newAllowance.allowance) : null
+  const learnCount = plan ? plan.due.length + plan.fresh.length : 0
   const weakCount = progressRows
     ? selectWeakQuestions(pool, new Map(progressRows.map((r) => [r.questionId, r])), WEAKNESS_MAX, () => 0).length
     : null
   const countdown = examCountdown(examDateOf(subject.subject, settings?.examDates ?? {}), today)
+  const exam = countdown ? countdown.text : subject.subject.examThisTerm ? 'Prüfung dieses Semester' : 'Prüfung später'
   const examSizes = examSizeOptions(pool.length)
   const minutes = settings?.examMinutesPerQuestion ?? 2
   const search = chaptersToSearch(selected)
+  const go = (mode: string) => navigate(`/fach/${id}/${mode}${search}`)
 
   const toggle = (chapter: string) => {
     setSelected((prev) => {
@@ -64,129 +71,185 @@ export function SubjectPage() {
       return next.length === chapters.length ? [] : next
     })
   }
-  const countIn = (chapter: string) => questions.filter((q) => q.chapter === chapter).length
 
   return (
-    <main className="safe-page mx-auto max-w-4xl">
-      <Link to="/" className="link-back">
-        <ChevronLeft size={18} /> Alle Fächer
-      </Link>
-      <header className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{subject.subject.name}</h1>
-        {countdown ? (
-          <CountdownTag text={countdown.text} days={countdown.days} />
-        ) : (
-          <ExamTag examThisTerm={subject.subject.examThisTerm} />
-        )}
+    <main className="pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+      <header
+        className="relative overflow-hidden"
+        style={{ background: `linear-gradient(180deg, ${color} 0%, ${color} 40%, #0a0a0c 100%)` }}
+      >
+        <SubjectArt
+          subjectId={id}
+          strokeWidth={2.5}
+          className="pointer-events-none absolute top-[calc(env(safe-area-inset-top)+3.75rem)] left-1/2 w-[min(88%,24rem)] -translate-x-1/2 md:w-[min(70%,30rem)] lg:top-[calc(env(safe-area-inset-top)+2rem)] lg:right-[var(--page-pad)] lg:left-auto lg:w-[46%] lg:max-w-[36rem] lg:translate-x-0"
+        />
+        <div className="page-x relative pt-[max(1rem,env(safe-area-inset-top))]">
+          <Link
+            to="/"
+            aria-label="Zurück zur Übersicht"
+            title="Zurück zur Übersicht"
+            className="grid size-11 place-items-center rounded-full glass transition hover:bg-white/25"
+          >
+            <ChevronLeft size={22} />
+          </Link>
+          <div className="flex max-w-lg flex-col gap-2.5 pt-[12.25rem] pb-8 md:pt-[17.5rem] lg:pt-24 lg:pb-12">
+            <p
+              className={`text-[13px] font-bold tracking-[0.12em] uppercase ${
+                countdown && countdown.days <= 7 ? 'text-red-200' : 'text-white/80'
+              }`}
+              data-testid={countdown ? 'countdown' : undefined}
+            >
+              Fach · {exam}
+            </p>
+            <h1 className="text-[44px] leading-none font-extrabold tracking-tight md:text-6xl">
+              {subject.subject.name}
+            </h1>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15px] text-white/85 md:text-base">
+              {questions.length > 0
+                ? `${pluralize(questions.length, 'Frage', 'Fragen')} · ${pluralize(chapters.length, 'Kapitel', 'Kapitel')}`
+                : 'Noch keine Fragen'}
+              {progress && questions.length > 0 && (
+                <span className="rounded-full glass px-2.5 py-0.5 text-[13px] font-semibold text-white">
+                  {progress.mastered} von {progress.total} gemeistert
+                </span>
+              )}
+            </p>
+            {plan && (
+              <p className="text-[15px] leading-relaxed text-zinc-200 md:text-base" aria-live="polite">
+                <LearnStatus
+                  plan={plan}
+                  limit={newAllowance?.limit ?? null}
+                  nextDue={progress?.nextDue ?? null}
+                  today={today}
+                />
+              </p>
+            )}
+            {questions.length > 0 && (
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+                <button type="button" className="btn-primary" disabled={learnCount === 0} onClick={() => go('lernen')}>
+                  <Play size={16} />
+                  {plan && plan.due.length > 0 ? `${plan.due.length} fällige lernen` : 'Lernen'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  disabled={pool.length === 0}
+                  onClick={() => go('millionaer')}
+                >
+                  <Trophy size={18} className="text-gold" /> Millionär
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </header>
-      <p className="mt-1 text-slate-400">
-        {questions.length > 0
-          ? `${pluralize(questions.length, 'Frage', 'Fragen')} in ${pluralize(chapters.length, 'Kapitel', 'Kapiteln')}`
-          : 'Für dieses Fach gibt es noch keine Fragen.'}
-      </p>
+
       {errors > 0 && (
-        <Link
-          to="/fragen-check"
-          className="mt-3 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium bg-red-950 text-red-200"
-        >
-          <Alert size={18} /> {pluralize(errors, 'Problem', 'Probleme')} in der Fragendatei – fehlerhafte Fragen werden
-          übersprungen. Zum Fragen-Check
-        </Link>
+        <div className="page-x mt-2">
+          <Link
+            to="/fragen-check"
+            className="flex items-center gap-2 rounded-2xl bg-red-950 px-4 py-3 text-sm font-medium text-red-200"
+          >
+            <Alert size={18} className="shrink-0" /> {pluralize(errors, 'Problem', 'Probleme')} in der Fragendatei –
+            fehlerhafte Fragen werden übersprungen. Zum Fragen-Check
+          </Link>
+        </div>
       )}
 
       {questions.length === 0 ? (
-        <section className="card mt-6 text-slate-300">
-          <p>
-            Lege die Fragen in{' '}
-            <code className="font-mono text-sm">public/data/questions/{subject.subject.id}.json</code> ab. Wie das geht,
-            steht in der README.
+        <section className="page-x mt-6">
+          <p className="card text-zinc-300">
+            Lege die Fragen in <code className="font-mono text-sm">public/data/questions/{id}.json</code> ab. Wie das
+            geht, steht in der README.
           </p>
         </section>
       ) : (
         <>
-          {progress && (
-            <section className="card mt-6" aria-labelledby="progress-title">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="progress-title" className="text-lg font-bold">
-                  Dein Fortschritt
-                </h2>
-                <span className="text-2xl font-bold tabular-nums">{percentOf(progress.weighted)}</span>
-              </div>
-              <ProgressBar value={progress.weighted} label="Fortschritt im Fach" className="mt-2" />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className=" text-slate-300">
-                  {progress.mastered} von {progress.total} gemeistert
-                </span>
-                <DueBadge due={progress.due} />
-              </div>
-              <div className="mt-4">
-                <BoxCounts summary={progress} />
-              </div>
-            </section>
-          )}
-
           {chapters.length > 1 && (
-            <section className="card mt-6" aria-labelledby="chapters-title">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="chapters-title" className="text-lg font-bold">
+            <section aria-labelledby="chapters-title" className="mt-6">
+              <div className="page-x flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 id="chapters-title" className="text-[22px] font-bold tracking-tight md:text-2xl">
                   Kapitel
                 </h2>
-                <p className="text-sm text-slate-400">{pluralize(pool.length, 'Frage', 'Fragen')} ausgewählt</p>
+                <p className="text-sm text-zinc-400" aria-live="polite">
+                  {selected.length === 0
+                    ? `Alle Kapitel · ${pluralize(pool.length, 'Frage', 'Fragen')}`
+                    : `${selected.length} von ${chapters.length} Kapiteln · ${pluralize(pool.length, 'Frage', 'Fragen')}`}
+                  {selected.length > 0 && (
+                    <button
+                      type="button"
+                      className="ml-3 min-h-11 font-semibold text-accent-300"
+                      onClick={() => setSelected([])}
+                    >
+                      Alle wählen
+                    </button>
+                  )}
+                </p>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <ChapterChip label="Alle Kapitel" active={selected.length === 0} onClick={() => setSelected([])} />
-                {chapters.map((c) => (
-                  <ChapterChip
-                    key={c}
-                    label={c}
-                    count={countIn(c)}
-                    active={selected.includes(c)}
-                    onClick={() => toggle(c)}
-                  />
+              <p className="page-x mt-1 text-sm text-zinc-400">
+                Tippe Kapitel an, um nur sie zu üben – das gilt für alle Spielarten.
+              </p>
+              <ul className="shelf">
+                {chapters.map((chapter, i) => (
+                  <li key={chapter} className="snap-start">
+                    <ChapterTile
+                      number={i + 1}
+                      name={chapter}
+                      questions={questions.filter((q) => q.chapter === chapter)}
+                      states={states}
+                      today={today}
+                      color={color}
+                      active={selected.includes(chapter)}
+                      dimmed={selected.length > 0 && !selected.includes(chapter)}
+                      onClick={() => toggle(chapter)}
+                    />
+                  </li>
                 ))}
+              </ul>
+            </section>
+          )}
+
+          {progress && (
+            <section aria-labelledby="box-title" className="page-x mt-6">
+              <div className="card">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 id="box-title" className="text-lg font-bold">
+                    Dein Karteikasten
+                  </h2>
+                  <span className="text-sm text-zinc-400">
+                    Fortschritt{' '}
+                    <strong className="text-xl text-white tabular-nums">{percentOf(progress.weighted)}</strong>
+                  </span>
+                </div>
+                <div className="mt-4">
+                  <BoxCounts summary={progress} />
+                </div>
               </div>
             </section>
           )}
 
-          <section className="mt-6" aria-labelledby="modes-title">
-            <h2 id="modes-title" className="mb-3 text-lg font-bold">
-              Modus wählen
+          <section aria-labelledby="modes-title" className="page-x mt-8">
+            <h2 id="modes-title" className="mb-3 text-[22px] font-bold tracking-tight md:mb-4 md:text-2xl">
+              Spielarten
             </h2>
-            <div className="grid gap-3 md:grid-cols-2">
-              <button
-                type="button"
-                disabled={pool.length === 0}
-                onClick={() => navigate(`/fach/${subject.subject.id}/millionaer${search}`)}
-                className="group relative overflow-hidden rounded-2xl p-5 text-left text-white shadow-md transition show-bg active:scale-[0.99] disabled:opacity-50 md:col-span-2"
-              >
-                <span className="flex items-center gap-2 text-xl font-bold">
-                  <Trophy size={22} className="text-show-gold" /> Millionär
-                </span>
-                <span className="mt-1 block text-indigo-100">
-                  {stages === MAX_STAGES
+            <div className="grid gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
+              <ModeCard
+                icon={<Trophy size={22} />}
+                tint="bg-amber-400/15 text-gold"
+                title="Millionär"
+                text={
+                  stages === MAX_STAGES
                     ? '15 Fragen mit steigender Schwierigkeit, drei Joker und zwei Sicherheitsstufen.'
-                    : `Kurzes Spiel: ${pluralize(stages, 'Frage', 'Fragen')} in der Auswahl – höchstens ${formatEuro(prizeForStage(stages))}.`}
-                </span>
-                {best !== null && (
-                  <span className="mt-2 block text-sm text-indigo-200">
-                    Bester Gewinn in diesem Fach: {formatEuro(best)}
-                  </span>
-                )}
-                <span className="mt-4 inline-flex min-h-12 items-center rounded-full bg-show-gold px-6 font-bold text-slate-950 transition group-hover:brightness-110">
-                  Spiel starten
-                </span>
-              </button>
-              <LearnCard
-                plan={plan}
-                newLimit={newAllowance?.limit ?? null}
-                nextDue={progress?.nextDue ?? null}
-                today={today}
-                onStart={() => navigate(`/fach/${subject.subject.id}/lernen${search}`)}
+                    : `Kurzes Spiel: ${pluralize(stages, 'Frage', 'Fragen')} in der Auswahl – höchstens ${formatEuro(prizeForStage(stages))}.`
+                }
+                info={best !== null ? `Rekord in diesem Fach: ${formatEuro(best)}` : 'Noch kein Rekord'}
+                action="Spiel starten"
+                disabled={pool.length === 0}
+                onStart={() => go('millionaer')}
               />
-            </div>
-            <div className="mt-3 grid gap-3 md:grid-cols-3">
               <ModeCard
                 icon={<Exam size={22} />}
+                tint="bg-accent-500/20 text-accent-300"
                 title="Prüfungssimulation"
                 text="10, 20 oder 30 Fragen mit Zeitlimit. Kein Feedback bis zum Schluss, dann Note und Lösungen."
                 info={
@@ -196,19 +259,21 @@ export function SubjectPage() {
                 }
                 action="Prüfung vorbereiten"
                 disabled={pool.length === 0}
-                onStart={() => navigate(`/fach/${subject.subject.id}/pruefung${search}`)}
+                onStart={() => go('pruefung')}
               />
               <ModeCard
                 icon={<Shield size={22} />}
+                tint="bg-emerald-400/15 text-emerald-300"
                 title="Survival"
                 text="Zufällige Fragen, langsam schwerer – bis zum ersten Fehler."
                 info={survivalBest > 0 ? `Dein Rekord: ${survivalBest} in Folge` : 'Noch kein Rekord'}
                 action="Survival starten"
                 disabled={pool.length === 0}
-                onStart={() => navigate(`/fach/${subject.subject.id}/survival${search}`)}
+                onStart={() => go('survival')}
               />
               <ModeCard
                 icon={<Target size={22} />}
+                tint="bg-rose-400/15 text-rose-300"
                 title="Schwächen-Training"
                 text="Bis zu 20 Fragen aus Fach 1–2 und mit der höchsten Fehlerquote."
                 info={
@@ -222,7 +287,7 @@ export function SubjectPage() {
                 }
                 action="Training starten"
                 disabled={!weakCount}
-                onStart={() => navigate(`/fach/${subject.subject.id}/schwaechen${search}`)}
+                onStart={() => go('schwaechen')}
               />
             </div>
           </section>
@@ -232,8 +297,115 @@ export function SubjectPage() {
   )
 }
 
+/** What the Lernmodus has for today in the current chapter selection. */
+function LearnStatus({
+  plan,
+  limit,
+  nextDue,
+  today,
+}: {
+  plan: LearnPlan
+  limit: number | null
+  nextDue: string | null
+  today: string
+}) {
+  const due = plan.due.length
+  const fresh = plan.fresh.length
+  const limitReached = fresh === 0 && plan.freshAvailable > 0
+  if (due + fresh === 0) {
+    return (
+      <>
+        Für heute ist in dieser Auswahl alles erledigt.
+        {nextDue && ` Die nächsten Fragen sind ${describeDue(nextDue, today)} dran.`}
+        {limitReached && limit !== null && ` Das Tageslimit von ${limit} neuen Fragen ist erreicht.`}
+      </>
+    )
+  }
+  const parts = [
+    due > 0 && `${due} ${due === 1 ? 'Frage ist' : 'Fragen sind'} fällig`,
+    fresh > 0 && `${fresh} ${fresh === 1 ? 'neue Frage kommt' : 'neue Fragen kommen'} dazu`,
+  ].filter(Boolean)
+  return (
+    <>
+      Heute im Lernmodus: {parts.join(', ')}.
+      {limitReached && limit !== null && ` Tageslimit von ${limit} neuen Fragen erreicht.`}
+    </>
+  )
+}
+
+/** A chapter like an episode of a series: number, progress, and tapping selects it for practice. */
+function ChapterTile({
+  number,
+  name,
+  questions,
+  states,
+  today,
+  color,
+  active,
+  dimmed,
+  onClick,
+}: {
+  number: number
+  name: string
+  questions: Question[]
+  states: Map<string, LeitnerState> | undefined
+  today: string
+  color: string
+  active: boolean
+  dimmed: boolean
+  onClick: () => void
+}) {
+  const progress = states
+    ? summarizeProgress(
+        questions.map((q) => q.id),
+        states,
+        today,
+      )
+    : null
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`group flex w-44 flex-col gap-2 text-left outline-none md:w-52 ${dimmed ? 'opacity-55' : ''} transition-opacity`}
+    >
+      <span
+        className={`relative block aspect-[16/10] overflow-hidden rounded-[18px] transition duration-300 group-hover:scale-[1.04] group-focus-visible:scale-[1.04] group-focus-visible:ring-4 group-focus-visible:ring-white/70 group-active:scale-[0.98] ${
+          active ? 'ring-4 ring-white' : ''
+        }`}
+        style={{ background: color }}
+      >
+        <span className="absolute bottom-6 left-3.5 text-5xl leading-none font-extrabold tabular-nums">{number}</span>
+        {active && (
+          <span className="absolute top-2.5 left-2.5 grid size-7 place-items-center rounded-full bg-white text-black">
+            <Check size={16} strokeWidth={3} />
+          </span>
+        )}
+        {progress && (
+          <>
+            <span className="absolute top-2.5 right-2.5 rounded-full bg-black/40 px-2 py-0.5 text-xs font-semibold backdrop-blur-md">
+              {percentOf(progress.weighted)}
+            </span>
+            <span className="absolute inset-x-3 bottom-3">
+              <ProgressBar value={progress.weighted} label={`Fortschritt ${name}`} tone="light" />
+            </span>
+          </>
+        )}
+      </span>
+      <span className="px-1">
+        <span className="line-clamp-2 text-[15px] leading-snug font-semibold">{name}</span>
+        <span className="text-[13px] text-zinc-400">
+          {pluralize(questions.length, 'Frage', 'Fragen')}
+          {progress && progress.mastered > 0 && ` · ${progress.mastered} gemeistert`}
+        </span>
+      </span>
+    </button>
+  )
+}
+
 function ModeCard({
   icon,
+  tint,
   title,
   text,
   info,
@@ -242,6 +414,8 @@ function ModeCard({
   onStart,
 }: {
   icon: ReactNode
+  /** background and text colour of the icon circle */
+  tint: string
   title: string
   text: string
   info: string | null
@@ -251,91 +425,13 @@ function ModeCard({
 }) {
   return (
     <div className="card flex flex-col">
-      <p className="flex items-center gap-2 text-lg font-bold">
-        <span className=" text-accent-400">{icon}</span> {title}
-      </p>
-      <p className="mt-1 flex-1 text-sm text-slate-300">{text}</p>
-      {info && <p className="mt-3 text-sm font-medium text-slate-200">{info}</p>}
+      <span className={`grid size-11 place-items-center rounded-full ${tint}`}>{icon}</span>
+      <p className="mt-3 text-lg font-bold">{title}</p>
+      <p className="mt-1 flex-1 text-sm leading-relaxed text-zinc-400">{text}</p>
+      {info && <p className="mt-3 text-sm font-medium text-zinc-200">{info}</p>}
       <button type="button" className="btn-secondary mt-4" disabled={disabled} onClick={onStart}>
         {action}
       </button>
     </div>
-  )
-}
-
-function LearnCard({
-  plan,
-  newLimit,
-  nextDue,
-  today,
-  onStart,
-}: {
-  plan: ReturnType<typeof planLearnSession> | null
-  newLimit: number | null
-  nextDue: string | null
-  today: string
-  onStart: () => void
-}) {
-  const due = plan?.due.length ?? 0
-  const fresh = plan?.fresh.length ?? 0
-  const total = due + fresh
-  const limitReached = plan !== null && fresh === 0 && plan.freshAvailable > 0
-  return (
-    <div className="card flex flex-col md:col-span-2">
-      <p className="flex items-center gap-2 text-xl font-bold">
-        <Cards size={22} className=" text-accent-400" /> Lernmodus
-      </p>
-      <p className="mt-1 text-slate-300">
-        Karteikarten nach dem Leitner-System: fällige Fragen und neue Fragen, ohne Zeitdruck und mit Erklärung nach
-        jeder Antwort.
-      </p>
-      {plan && (
-        <p className="mt-3 text-sm font-medium text-slate-200" aria-live="polite">
-          {total > 0
-            ? [due > 0 && `${due} fällig`, fresh > 0 && `${fresh} ${fresh === 1 ? 'neue Frage' : 'neue Fragen'}`]
-                .filter(Boolean)
-                .join(' · ')
-            : 'Für heute ist in dieser Auswahl alles erledigt.'}
-          {total === 0 && nextDue && ` Die nächsten Fragen sind ${describeDue(nextDue, today)} dran.`}
-          {limitReached && newLimit !== null && (
-            <span className="block font-normal text-slate-400">
-              Tageslimit von {newLimit} neuen Fragen erreicht – morgen kommen weitere dazu.
-            </span>
-          )}
-        </p>
-      )}
-      <button type="button" className="btn-primary mt-4 self-start" disabled={total === 0} onClick={onStart}>
-        Lernen starten
-      </button>
-    </div>
-  )
-}
-
-function ChapterChip({
-  label,
-  count,
-  active,
-  onClick,
-}: {
-  label: string
-  count?: number
-  active: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`chip ${
-        active
-          ? ' text-white border-accent-500 bg-accent-500'
-          : ' border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
-      }`}
-    >
-      {active && <Check size={16} />}
-      {label}
-      {count !== undefined && <span className={active ? 'text-white/80' : 'text-slate-400'}>{count}</span>}
-    </button>
   )
 }
