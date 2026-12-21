@@ -14,6 +14,7 @@ import {
   type LeaderboardView,
   type RankedEntry,
 } from '../lib/leaderboard.ts'
+import { ALL_SUBJECTS_ID } from '../lib/millionaire.ts'
 import { formatEuro } from '../lib/numbers.ts'
 import { syncConfigured } from '../sync/client.ts'
 import { fetchLeaderboard, leaveLeaderboard, setNickname } from '../sync/leaderboard.ts'
@@ -239,26 +240,103 @@ const VIEWS: { id: LeaderboardView; label: string }[] = [
 
 const MEDALS = ['🥇', '🥈', '🥉']
 
+/** A row of chips to pick one option, e.g. the subject. */
+function ChipGroup({
+  label,
+  options,
+  selected,
+  onSelect,
+}: {
+  label: string
+  options: readonly { id: string; name: string }[]
+  selected: string | undefined
+  onSelect: (id: string) => void
+}) {
+  return (
+    <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          aria-pressed={selected === o.id}
+          onClick={() => onSelect(o.id)}
+          className={`chip ${
+            selected === o.id
+              ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
+              : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
+          }`}
+        >
+          {o.name}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// the points of the weekly league and the all-time ranking: all, the mixed Millionär or one subject
+const ALL_POINTS = 'gesamt'
+
 function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () => void }) {
   const { data } = useAppData()
   const subjects = data.subjects.filter((s) => s.questions.length > 0).map((s) => s.subject)
   const [view, setView] = useState<LeaderboardView>('week')
   const [subjectId, setSubjectId] = useState<string | undefined>(subjects[0]?.id)
-  const entries = viewEntries(rows, view, subjectId)
-  // the all-time ranking needs the SQL file 20261216200000_leaderboard_total.sql in Supabase
-  const totalMissing = view === 'total' && rows.every((r) => r.totalPoints === null)
+  // shared by the weekly league and the all-time ranking
+  const [scope, setScope] = useState<string>(ALL_POINTS)
+  const points = view === 'week' || view === 'total'
+  const scopeSubject = scope === ALL_POINTS ? null : scope
+  const subjectName = subjects.find((s) => s.id === scope)?.name ?? ''
+  const mixed = scope === ALL_SUBJECTS_ID
+  const scopes = [
+    { id: ALL_POINTS, name: 'Alle Punkte' },
+    { id: ALL_SUBJECTS_ID, name: 'Alle Fächer gemischt' },
+    ...subjects,
+  ]
+  const entries = viewEntries(rows, view, points ? scopeSubject : subjectId)
+  // the all-time ranking needs 20261216200000_leaderboard_total.sql in Supabase, the points per
+  // subject 20261221120000_leaderboard_by_subject.sql
+  const missing = !points
+    ? null
+    : scopeSubject !== null && rows.every((r) => (view === 'week' ? r.weekBySubject : r.totalBySubject) === null)
+      ? 'Die Wertung nach Fächern wird gerade eingerichtet und erscheint hier bald.'
+      : view === 'total' && rows.every((r) => r.totalPoints === null)
+        ? 'Die Gesamtwertung wird gerade eingerichtet und erscheint hier bald.'
+        : null
 
-  const format = (v: number) =>
-    view === 'week' || view === 'total' ? formatEuro(v) : view === 'streak' ? pluralize(v, 'Tag', 'Tage') : `${v} %`
+  const format = (v: number) => (points ? formatEuro(v) : view === 'streak' ? pluralize(v, 'Tag', 'Tage') : `${v} %`)
   const empty = {
-    week: 'Diese Woche hat noch niemand Punkte. Spiel eine Runde!',
-    total: 'Noch hat niemand Punkte. Spiel eine Runde!',
+    week: mixed
+      ? 'Diese Woche hat noch niemand im Millionär mit allen Fächern gewonnen.'
+      : scopeSubject
+        ? `Diese Woche hat in ${subjectName} noch niemand Punkte. Spiel eine Runde!`
+        : 'Diese Woche hat noch niemand Punkte. Spiel eine Runde!',
+    total: mixed
+      ? 'Im Millionär mit allen Fächern hat noch niemand gewonnen.'
+      : scopeSubject
+        ? `In ${subjectName} hat noch niemand Punkte. Spiel eine Runde!`
+        : 'Noch hat niemand Punkte. Spiel eine Runde!',
     streak: 'Gerade hat niemand einen Streak.',
     mastery: 'In diesem Fach hat noch niemand Fragen gemeistert.',
   }[view]
+  const since = {
+    week: 'seit Montag, 4:00 Uhr',
+    total: 'seit der Woche des Beitritts',
+  }
+  const restart = {
+    week: 'Jeden Montag um 4:00 Uhr beginnt eine neue Woche.',
+    total: 'Diese Wertung beginnt nie neu.',
+  }
+  const pointsExplanation = (v: 'week' | 'total') =>
+    mixed
+      ? `Gewinne aus dem Millionär mit Fragen aus allen Fächern ${since[v]}. ${restart[v]}`
+      : scopeSubject
+        ? `Punkte aus allen Modi in ${subjectName} ${since[v]}. Der Millionär mit allen Fächern zählt extra. ${restart[v]}`
+        : v === 'week'
+          ? `Punkte ${since.week} – gezählt wie beim Konto. ${restart.week}`
+          : `Alle Punkte ${since.total} – gezählt wie beim Konto. ${restart.total}`
   const explanation = {
-    week: 'Punkte seit Montag, 4:00 Uhr – gezählt wie beim Konto. Jeden Montag um 4:00 Uhr beginnt eine neue Woche.',
-    total: 'Alle Punkte seit der Woche des Beitritts – gezählt wie beim Konto. Diese Wertung beginnt nie neu.',
+    week: pointsExplanation('week'),
+    total: pointsExplanation('total'),
     streak: 'Lerntage am Stück mit mindestens 10 beantworteten Fragen.',
     mastery: 'Anteil der Fragen eines Fachs, die im Karteikasten in Fach 5 liegen.',
   }[view]
@@ -288,6 +366,9 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
         ))}
       </div>
 
+      {points && <ChipGroup label="Bereich" options={scopes} selected={scope} onSelect={setScope} />}
+      {view === 'mastery' && <ChipGroup label="Fach" options={subjects} selected={subjectId} onSelect={setSubjectId} />}
+
       <div className="flex items-start gap-2">
         <p className="flex-1 text-sm text-slate-500 dark:text-slate-400">{explanation}</p>
         <button
@@ -301,29 +382,9 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
         </button>
       </div>
 
-      {view === 'mastery' && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Fach">
-          {subjects.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={subjectId === s.id}
-              onClick={() => setSubjectId(s.id)}
-              className={`chip ${
-                subjectId === s.id
-                  ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-                  : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
-              }`}
-            >
-              {s.name}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {totalMissing ? (
+      {missing ? (
         <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-          Die Gesamtwertung wird gerade eingerichtet und erscheint hier bald.
+          {missing}
         </p>
       ) : entries.length === 0 || (entries.length === 1 && entries[0].isMe && entries[0].value === 0) ? (
         <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">

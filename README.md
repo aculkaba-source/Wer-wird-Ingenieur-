@@ -36,6 +36,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 8. [Bestenliste mit Freunden](#bestenliste-mit-freunden)
    - [Bestenliste einrichten](#bestenliste-einrichten)
    - [Gesamtwertung einrichten](#gesamtwertung-einrichten)
+   - [Wertung nach Fächern einrichten](#wertung-nach-fächern-einrichten)
    - [Freunde einladen](#freunde-einladen)
    - [Verwalten und aufräumen](#verwalten-und-aufräumen)
 9. [Wo der Lernstand gespeichert wird](#wo-der-lernstand-gespeichert-wird)
@@ -110,7 +111,8 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 - **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit E-Mail-Adresse und Passwort, danach ist der
   Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
   Einrichtung: siehe [Login und Sync einrichten](#login-und-sync-einrichten).
-- **Bestenliste** (Kachel auf der Startseite): Wochenliga, Gesamtwertung, Streak und „% gemeistert“ pro Fach. Sichtbar sind nur
+- **Bestenliste** (Kachel auf der Startseite): Wochenliga und Gesamtwertung – jeweils für alle Punkte, für den
+  Millionär mit allen Fächern und für jedes einzelne Fach –, dazu Streak und „% gemeistert“ pro Fach. Sichtbar sind nur
   Spitznamen und Punkte. Freunde machen ohne E-Mail-Adresse und Passwort mit, nur mit Spitznamen und Beitrittscode.
   Einrichtung: siehe [Bestenliste mit Freunden](#bestenliste-mit-freunden).
 - **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
@@ -624,6 +626,16 @@ verschickt.
   einen Gesamtsieger. Gezählt wird ab Montag, 4:00 Uhr der Woche, in der jemand beigetreten ist; dadurch sind alle
   Punkte aus der Wochenliga immer auch in der Gesamtwertung enthalten. Wer einmal Punkte hat, bleibt in der Liste.
   Einrichtung: siehe [Gesamtwertung einrichten](#gesamtwertung-einrichten).
+- **Bereich** (Auswahl unter den Reitern Wochenliga und Gesamt):
+  - **Alle Punkte:** alles zusammen – wer insgesamt am besten ist.
+  - **Alle Fächer gemischt:** nur die Gewinne aus „Millionär – alle Fächer“.
+  - **Ein Fach** (z. B. Statik): die Punkte aus allen Modi in diesem Fach, also Millionär, Lernmodus,
+    Prüfungssimulation, Survival und Schwächen-Training. Runden aus „Millionär – alle Fächer“ zählen hier nicht,
+    sondern bei „Alle Fächer gemischt“.
+
+  Jede gespeicherte Runde kennt ihr Fach. Deshalb sind auch alle Punkte von vor dieser Erweiterung richtig zugeordnet,
+  und die Bereiche zusammen ergeben genau „Alle Punkte“. Runden aus dem früheren Fach „Demo“ zählen nur bei „Alle
+  Punkte“. Einrichtung: siehe [Wertung nach Fächern einrichten](#wertung-nach-fächern-einrichten).
 - **Streak:** Lerntage am Stück. Er zählt nur, solange er noch läuft (heute oder gestern gelernt).
 - **Gemeistert:** wie viel Prozent der Fragen eines Fachs im Karteikasten in Fach 5 liegen, pro Fach wählbar.
 - **Dein Eintrag** ist farbig umrandet und mit „(du)“ markiert. Bei Gleichstand teilen sich mehrere einen Platz.
@@ -740,6 +752,24 @@ Merge des Pull Requests – die bisherige App funktioniert mit der erweiterten D
 
 Solange dieser Schritt fehlt, steht im Reiter **Gesamt** „Die Gesamtwertung wird gerade eingerichtet und erscheint hier
 bald.“ Alles andere funktioniert trotzdem.
+
+### Wertung nach Fächern einrichten
+
+Die Auswahl **Alle Fächer gemischt** und die einzelnen Fächer in der Wochenliga und der Gesamtwertung brauchen noch
+eine Erweiterung der Datenbank. Genauso wie eben: **einmal**, etwa 2 Minuten, am besten **vor** dem Merge.
+Voraussetzung: Die Gesamtwertung ist eingerichtet (siehe oben).
+
+1. Die Datei
+   [`supabase/migrations/20261221120000_leaderboard_by_subject.sql`](supabase/migrations/20261221120000_leaderboard_by_subject.sql)
+   auf GitHub öffnen und oben rechts über dem Code auf **Copy raw file** tippen.
+2. In Supabase links **SQL Editor** → **New query** → den Text einfügen → **Run**.
+3. Die Warnung vor einer „destructive operation“ mit **Run this query** bestätigen. Auch diese Datei ersetzt nur die
+   Funktion, die die Bestenliste ausliest; Daten werden weder gelöscht noch geändert.
+4. Unten erscheint „Success. No rows returned“. Fertig – auch diese Datei darf ein zweites Mal ausgeführt werden.
+
+Die Datenbank ordnet dabei alle bisherigen Runden aller Mitspieler ihrem Fach zu (oder „Alle Fächer gemischt“); niemand
+verliert Punkte. Solange dieser Schritt fehlt, steht bei einem Fach „Die Wertung nach Fächern wird gerade eingerichtet
+und erscheint hier bald.“ „Alle Punkte“ funktioniert trotzdem.
 
 ### Freunde einladen
 
