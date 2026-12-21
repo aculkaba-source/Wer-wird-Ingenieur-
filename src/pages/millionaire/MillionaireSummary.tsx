@@ -82,7 +82,7 @@ export function MillionaireSummary({ subject, subjectOf, state, konto, saveError
             const q = questionById.get(l.questionId)
             return q ? (
               <article key={l.questionId} className="card mb-3">
-                <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mb-2 text-sm text-slate-400">
                   Frage {l.stage} · um {formatEuro(prizeForStage(l.stage))}
                   {subjectLabel(l.questionId)}
                 </p>
@@ -97,7 +97,7 @@ export function MillionaireSummary({ subject, subjectOf, state, konto, saveError
         <section className="mt-6">
           <h2 className="mb-3 text-lg font-bold">Hier bist du ausgestiegen</h2>
           <article className="card">
-            <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mb-2 text-sm text-slate-400">
               Frage {state.index + 1} · um {formatEuro(prizeForStage(state.index + 1))}
               {subjectLabel(quitItem.question.id)}
             </p>

@@ -28,7 +28,7 @@ export function QuestionReview({ question: q, given, correct, showQuestion = tru
       )}
       <dl className="space-y-1.5">
         {unanswered && given === undefined && (
-          <div className="flex items-start gap-2 text-red-700 dark:text-red-300">
+          <div className="flex items-start gap-2 text-red-300">
             <Cross size={18} className="mt-0.5 shrink-0" />
             <div>
               <dt className="sr-only">Deine Antwort</dt>
@@ -37,7 +37,7 @@ export function QuestionReview({ question: q, given, correct, showQuestion = tru
           </div>
         )}
         {given !== undefined && correct === false && (
-          <div className="flex items-start gap-2 text-red-700 dark:text-red-300">
+          <div className="flex items-start gap-2 text-red-300">
             <Cross size={18} className="mt-0.5 shrink-0" />
             <div>
               <dt className="sr-only">Deine Antwort</dt>
@@ -47,7 +47,7 @@ export function QuestionReview({ question: q, given, correct, showQuestion = tru
             </div>
           </div>
         )}
-        <div className="flex items-start gap-2 text-emerald-700 dark:text-emerald-300">
+        <div className="flex items-start gap-2 text-emerald-300">
           <Check size={18} className="mt-0.5 shrink-0" />
           <div>
             <dt className="sr-only">Richtige Lösung</dt>
@@ -58,12 +58,12 @@ export function QuestionReview({ question: q, given, correct, showQuestion = tru
           </div>
         </div>
       </dl>
-      <div className="rounded-xl bg-slate-50 p-3 text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
-        <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Erklärung</p>
+      <div className="rounded-xl p-3 bg-slate-800/60 text-slate-200">
+        <p className="text-xs font-semibold tracking-wide uppercase text-slate-400">Erklärung</p>
         <p className="mt-1 leading-relaxed">
           <MathText text={q.explanation} />
         </p>
-        {q.source && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Quelle: {q.source}</p>}
+        {q.source && <p className="mt-2 text-xs text-slate-400">Quelle: {q.source}</p>}
       </div>
     </div>
   )

@@ -26,16 +26,16 @@ export function SyncBadge() {
   })()
 
   const colors = {
-    muted: 'text-slate-600 dark:text-slate-300',
-    good: 'text-emerald-700 dark:text-emerald-300',
-    bad: 'text-red-700 dark:text-red-300',
-    accent: 'text-accent-700 dark:text-accent-300',
+    muted: ' text-slate-300',
+    good: ' text-emerald-300',
+    bad: ' text-red-300',
+    accent: ' text-accent-300',
   }[tone]
 
   return (
     <Link
       to="/sync"
-      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 ${colors}`}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium shadow-sm transition border-slate-800 bg-slate-900 hover:bg-slate-800 ${colors}`}
     >
       {icon}
       <span>{text}</span>

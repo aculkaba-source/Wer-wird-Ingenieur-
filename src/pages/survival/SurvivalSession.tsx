@@ -146,30 +146,28 @@ export function SurvivalSession({ subject, pool, chapters, bestBefore, onRestart
         >
           <ChevronLeft size={18} /> Beenden
         </button>
-        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Rekord: {record}</p>
+        <p className="text-sm font-medium text-slate-400">Rekord: {record}</p>
       </div>
 
       <section className="card flex items-center justify-between gap-4" aria-label="Deine Serie">
         <div>
-          <p className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <p className="flex items-center gap-2 text-sm font-medium text-slate-400">
             <Shield size={18} /> Survival
           </p>
           <p>
             <span className="text-3xl font-extrabold tabular-nums" data-testid="survival-run">
               {run}
             </span>{' '}
-            <span className="text-slate-600 dark:text-slate-300">richtig in Folge</span>
+            <span className=" text-slate-300">richtig in Folge</span>
           </p>
         </div>
         <div className="text-right">
-          <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Stufe</p>
+          <p className="text-sm font-medium text-slate-400">Stufe</p>
           <p className="flex gap-1" aria-label={`Schwierigkeitsstufe ${currentLevel(state)} von 5`}>
             {[1, 2, 3, 4, 5].map((l) => (
               <span
                 key={l}
-                className={`h-3 w-5 rounded-full ${
-                  l <= currentLevel(state) ? 'bg-accent-600 dark:bg-accent-400' : 'bg-slate-200 dark:bg-slate-700'
-                }`}
+                className={`h-3 w-5 rounded-full ${l <= currentLevel(state) ? ' bg-accent-400' : ' bg-slate-700'}`}
               />
             ))}
           </p>
@@ -177,7 +175,7 @@ export function SurvivalSession({ subject, pool, chapters, bestBefore, onRestart
       </section>
 
       <section key={`q-${q.id}`} data-question-id={q.id} className="card animate-fade-up space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
           <span>{q.chapter}</span>
           <span aria-hidden="true">·</span>
           <span>Schwierigkeit {q.difficulty}/5</span>
@@ -267,21 +265,21 @@ function SurvivalSummary({
   return (
     <main className="safe-page mx-auto max-w-3xl">
       <section className="card animate-pop text-center">
-        <Shield size={40} className="mx-auto text-accent-600 dark:text-accent-400" />
+        <Shield size={40} className="mx-auto text-accent-400" />
         <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{title}</h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">{subject.name}</p>
-        <p className="mt-5 text-sm font-medium text-slate-500 dark:text-slate-400">Deine Serie</p>
+        <p className="mt-1 text-slate-300">{subject.name}</p>
+        <p className="mt-5 text-sm font-medium text-slate-400">Deine Serie</p>
         <p className="text-5xl font-extrabold tabular-nums" data-testid="survival-result">
           {run}
         </p>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-slate-300">
           {newRecord ? (
-            <strong className="text-emerald-700 dark:text-emerald-300">Neuer Rekord! 🎉</strong>
+            <strong className=" text-emerald-300">Neuer Rekord! 🎉</strong>
           ) : (
             `Rekord in diesem Fach: ${Math.max(bestBefore, run)}`
           )}
         </p>
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
+        <p className="mt-3 text-sm text-slate-300" aria-live="polite">
           {saveError
             ? 'Achtung: Nicht alles konnte gespeichert werden.'
             : konto !== null && state.log.length > 0

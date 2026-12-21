@@ -10,10 +10,10 @@ export function ProgressBar({ value, label, className = '' }: { value: number; l
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
-      className={`h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800 ${className}`}
+      className={`h-2 overflow-hidden rounded-full bg-slate-800 ${className}`}
     >
       <div
-        className="h-full origin-left animate-bar-in rounded-full bg-accent-600 transition-[width] duration-500 dark:bg-accent-400"
+        className="h-full origin-left animate-bar-in rounded-full transition-[width] duration-500 bg-accent-400"
         style={{ width: `${percent}%` }}
       />
     </div>
@@ -28,9 +28,7 @@ export function BoxCounts({ summary }: { summary: ProgressSummary }) {
         <li
           key={box}
           className={`rounded-xl px-3 py-2 text-center ${
-            box === 5
-              ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
-              : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+            box === 5 ? ' bg-emerald-950 text-emerald-200' : ' bg-slate-800 text-slate-200'
           }`}
         >
           <span className="block text-xs font-medium opacity-75">{boxLabel(box)}</span>

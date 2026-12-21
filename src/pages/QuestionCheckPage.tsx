@@ -28,7 +28,7 @@ export function QuestionCheckPage() {
           <Refresh size={18} /> Neu laden
         </button>
       </div>
-      <p className="mt-2 text-slate-600 dark:text-slate-300">
+      <p className="mt-2 text-slate-300">
         Hier siehst du, ob die Fragendateien in Ordnung sind. <strong>Fehler</strong>: Die Frage wird im Spiel
         übersprungen, bis du sie korrigierst. <strong>Hinweise</strong>: Die Frage funktioniert, sollte aber verbessert
         werden. Am PC prüft <code className="font-mono text-sm">npm run validate-questions</code> dasselbe.
@@ -63,16 +63,16 @@ export function QuestionCheckPage() {
 function Stat({ label, value, tone }: { label: string; value: number; tone?: 'ok' | 'warning' | 'error' }) {
   const color =
     tone === 'error'
-      ? 'text-red-600 dark:text-red-400'
+      ? ' text-red-400'
       : tone === 'warning'
-        ? 'text-amber-600 dark:text-amber-400'
+        ? ' text-amber-400'
         : tone === 'ok'
-          ? 'text-emerald-600 dark:text-emerald-400'
+          ? ' text-emerald-400'
           : ''
   return (
     <div>
       <p className={`text-3xl font-bold tabular-nums ${color}`}>{value}</p>
-      <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
+      <p className="text-sm text-slate-400">{label}</p>
     </div>
   )
 }
@@ -82,30 +82,28 @@ function SubjectReport({ data: s, extraIssues }: { data: SubjectData; extraIssue
   const errors = issues.filter((i) => i.severity === 'error').length
   const status =
     s.fileStatus === 'missing'
-      ? { text: 'Keine Datei', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }
+      ? { text: 'Keine Datei', cls: ' bg-slate-800 text-slate-300' }
       : errors === 0 && s.questions.length === 0
-        ? { text: 'Noch leer', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }
+        ? { text: 'Noch leer', cls: ' bg-slate-800 text-slate-300' }
         : errors > 0
           ? {
               text: pluralize(errors, 'Fehler', 'Fehler'),
-              cls: 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-200',
+              cls: ' bg-red-950 text-red-200',
             }
-          : { text: 'In Ordnung', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200' }
+          : { text: 'In Ordnung', cls: ' bg-emerald-950 text-emerald-200' }
 
   return (
     <section className="card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-bold">{s.subject.name}</h2>
-          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-            public/data/{questionFilePath(s.subject.id)}
-          </p>
+          <p className="font-mono text-xs text-slate-400">public/data/{questionFilePath(s.subject.id)}</p>
         </div>
         <span className={`rounded-full px-3 py-1 text-sm font-semibold ${status.cls}`}>{status.text}</span>
       </div>
       {s.questions.length > 0 && (
         <div className="mt-4 grid items-center gap-4 sm:grid-cols-[1fr_16rem]">
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className=" text-slate-300">
             {pluralize(s.questions.length, 'gültige Frage', 'gültige Fragen')} in{' '}
             {pluralize(s.chapters.length, 'Kapitel', 'Kapiteln')}: {s.questions.filter((q) => q.type === 'mc').length}{' '}
             Multiple Choice, {s.questions.filter((q) => q.type === 'numeric').length} Rechenaufgaben.
@@ -121,7 +119,7 @@ function SubjectReport({ data: s, extraIssues }: { data: SubjectData; extraIssue
 function IssueList({ issues }: { issues: Issue[] }) {
   if (issues.length === 0) {
     return (
-      <p className="mt-3 flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-300">
+      <p className="mt-3 flex items-center gap-2 text-sm text-emerald-300">
         <Check size={16} /> Keine Probleme gefunden.
       </p>
     )
@@ -133,9 +131,7 @@ function IssueList({ issues }: { issues: Issue[] }) {
         <li
           key={i}
           className={`flex gap-2 rounded-xl px-3 py-2 text-sm ${
-            issue.severity === 'error'
-              ? 'bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-200'
-              : 'bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-100'
+            issue.severity === 'error' ? ' bg-red-950/60 text-red-200' : ' bg-amber-950/50 text-amber-100'
           }`}
         >
           <Alert size={16} className="mt-0.5 shrink-0" />

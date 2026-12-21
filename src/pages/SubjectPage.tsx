@@ -79,7 +79,7 @@ export function SubjectPage() {
           <ExamTag examThisTerm={subject.subject.examThisTerm} />
         )}
       </header>
-      <p className="mt-1 text-slate-500 dark:text-slate-400">
+      <p className="mt-1 text-slate-400">
         {questions.length > 0
           ? `${pluralize(questions.length, 'Frage', 'Fragen')} in ${pluralize(chapters.length, 'Kapitel', 'Kapiteln')}`
           : 'Für dieses Fach gibt es noch keine Fragen.'}
@@ -87,7 +87,7 @@ export function SubjectPage() {
       {errors > 0 && (
         <Link
           to="/fragen-check"
-          className="mt-3 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
+          className="mt-3 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium bg-red-950 text-red-200"
         >
           <Alert size={18} /> {pluralize(errors, 'Problem', 'Probleme')} in der Fragendatei – fehlerhafte Fragen werden
           übersprungen. Zum Fragen-Check
@@ -95,7 +95,7 @@ export function SubjectPage() {
       )}
 
       {questions.length === 0 ? (
-        <section className="card mt-6 text-slate-600 dark:text-slate-300">
+        <section className="card mt-6 text-slate-300">
           <p>
             Lege die Fragen in{' '}
             <code className="font-mono text-sm">public/data/questions/{subject.subject.id}.json</code> ab. Wie das geht,
@@ -114,7 +114,7 @@ export function SubjectPage() {
               </div>
               <ProgressBar value={progress.weighted} label="Fortschritt im Fach" className="mt-2" />
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="text-slate-600 dark:text-slate-300">
+                <span className=" text-slate-300">
                   {progress.mastered} von {progress.total} gemeistert
                 </span>
                 <DueBadge due={progress.due} />
@@ -131,9 +131,7 @@ export function SubjectPage() {
                 <h2 id="chapters-title" className="text-lg font-bold">
                   Kapitel
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  {pluralize(pool.length, 'Frage', 'Fragen')} ausgewählt
-                </p>
+                <p className="text-sm text-slate-400">{pluralize(pool.length, 'Frage', 'Fragen')} ausgewählt</p>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <ChapterChip label="Alle Kapitel" active={selected.length === 0} onClick={() => setSelected([])} />
@@ -254,10 +252,10 @@ function ModeCard({
   return (
     <div className="card flex flex-col">
       <p className="flex items-center gap-2 text-lg font-bold">
-        <span className="text-accent-600 dark:text-accent-400">{icon}</span> {title}
+        <span className=" text-accent-400">{icon}</span> {title}
       </p>
-      <p className="mt-1 flex-1 text-sm text-slate-600 dark:text-slate-300">{text}</p>
-      {info && <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">{info}</p>}
+      <p className="mt-1 flex-1 text-sm text-slate-300">{text}</p>
+      {info && <p className="mt-3 text-sm font-medium text-slate-200">{info}</p>}
       <button type="button" className="btn-secondary mt-4" disabled={disabled} onClick={onStart}>
         {action}
       </button>
@@ -285,14 +283,14 @@ function LearnCard({
   return (
     <div className="card flex flex-col md:col-span-2">
       <p className="flex items-center gap-2 text-xl font-bold">
-        <Cards size={22} className="text-accent-600 dark:text-accent-400" /> Lernmodus
+        <Cards size={22} className=" text-accent-400" /> Lernmodus
       </p>
-      <p className="mt-1 text-slate-600 dark:text-slate-300">
+      <p className="mt-1 text-slate-300">
         Karteikarten nach dem Leitner-System: fällige Fragen und neue Fragen, ohne Zeitdruck und mit Erklärung nach
         jeder Antwort.
       </p>
       {plan && (
-        <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200" aria-live="polite">
+        <p className="mt-3 text-sm font-medium text-slate-200" aria-live="polite">
           {total > 0
             ? [due > 0 && `${due} fällig`, fresh > 0 && `${fresh} ${fresh === 1 ? 'neue Frage' : 'neue Fragen'}`]
                 .filter(Boolean)
@@ -300,7 +298,7 @@ function LearnCard({
             : 'Für heute ist in dieser Auswahl alles erledigt.'}
           {total === 0 && nextDue && ` Die nächsten Fragen sind ${describeDue(nextDue, today)} dran.`}
           {limitReached && newLimit !== null && (
-            <span className="block font-normal text-slate-500 dark:text-slate-400">
+            <span className="block font-normal text-slate-400">
               Tageslimit von {newLimit} neuen Fragen erreicht – morgen kommen weitere dazu.
             </span>
           )}
@@ -331,8 +329,8 @@ function ChapterChip({
       onClick={onClick}
       className={`chip ${
         active
-          ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+          ? ' text-white border-accent-500 bg-accent-500'
+          : ' border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
       }`}
     >
       {active && <Check size={16} />}

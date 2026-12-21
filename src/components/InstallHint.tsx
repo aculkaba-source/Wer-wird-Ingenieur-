@@ -32,13 +32,13 @@ export function InstallHint() {
 
   return (
     <section className="card relative mt-4 flex animate-fade-up gap-4 pr-14" aria-label="App installieren">
-      <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300">
+      <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-950 text-accent-300">
         {mode === 'ios' ? <Share size={22} /> : <Download size={22} />}
       </div>
       <div className="min-w-0 space-y-1 text-sm">
         <h2 className="text-base font-semibold">Als App auf den Home-Bildschirm</h2>
         {mode === 'ios' ? (
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className=" text-slate-300">
             Tippe in Safari auf <strong>Teilen</strong> <Share size={14} className="inline align-[-2px]" /> und dann auf{' '}
             <strong>„Zum Home-Bildschirm“</strong>. Die App startet dann im Vollbild und funktioniert auch offline.{' '}
             {guest
@@ -47,7 +47,7 @@ export function InstallHint() {
           </p>
         ) : (
           <>
-            <p className="text-slate-600 dark:text-slate-300">
+            <p className=" text-slate-300">
               Installiert startet die App in einem eigenen Fenster und funktioniert auch offline.
             </p>
             <button
@@ -63,7 +63,7 @@ export function InstallHint() {
       </div>
       <button
         type="button"
-        className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+        className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-slate-400 hover:bg-slate-800"
         aria-label="Hinweis ausblenden"
         title="Ausblenden"
         onClick={hide}

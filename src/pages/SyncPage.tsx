@@ -17,14 +17,14 @@ export function SyncPage() {
         <ChevronLeft size={18} /> Startseite
       </Link>
       <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Geräte synchronisieren</h1>
-      <p className="mt-2 text-slate-600 dark:text-slate-300">
+      <p className="mt-2 text-slate-300">
         Mit einer Anmeldung ist dein Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert die App
         genauso, der Lernstand bleibt dann nur auf diesem Gerät.
       </p>
 
       {sync.status === 'disabled' && (
-        <section className="card mt-6 text-slate-600 dark:text-slate-300">
-          <p className="font-semibold text-slate-900 dark:text-slate-100">Der Sync ist noch nicht eingerichtet.</p>
+        <section className="card mt-6 text-slate-300">
+          <p className="font-semibold text-slate-100">Der Sync ist noch nicht eingerichtet.</p>
           <p className="mt-2 text-sm">
             Dafür fehlen die Werte <code>VITE_SUPABASE_URL</code> und <code>VITE_SUPABASE_ANON_KEY</code> (siehe README,
             Abschnitt „Login und Sync einrichten“).
@@ -37,8 +37,8 @@ export function SyncPage() {
         </p>
       )}
       {active && !signedIn && (
-        <section className="card mt-6 text-slate-600 dark:text-slate-300" role="alert">
-          <p className="font-semibold text-slate-900 dark:text-slate-100">Der Sync ist gerade nicht erreichbar.</p>
+        <section className="card mt-6 text-slate-300" role="alert">
+          <p className="font-semibold text-slate-100">Der Sync ist gerade nicht erreichbar.</p>
           <p className="mt-2 text-sm">
             {sync.error ?? 'Du bist offline.'} Die App funktioniert trotzdem, dein Lernstand bleibt auf diesem Gerät.
           </p>
@@ -83,7 +83,7 @@ function SignInForm() {
   }
 
   const inputClass =
-    'min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
+    'min-h-12 w-full rounded-xl border-2 px-4 text-lg outline-none focus:border-accent-500 border-slate-700 bg-slate-900'
 
   return (
     <section className="card mt-6" aria-labelledby="signin-title">
@@ -92,7 +92,7 @@ function SignInForm() {
       </h2>
       <form onSubmit={submit} className="mt-3 space-y-3" noValidate>
         <div className="space-y-1">
-          <label htmlFor="email" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+          <label htmlFor="email" className="block text-sm font-medium text-slate-300">
             E-Mail-Adresse
           </label>
           <input
@@ -111,7 +111,7 @@ function SignInForm() {
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="password" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+          <label htmlFor="password" className="block text-sm font-medium text-slate-300">
             Passwort
           </label>
           <div className="flex gap-2">
@@ -137,13 +137,13 @@ function SignInForm() {
             </button>
           </div>
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-slate-400">
           Dein Konto legst du einmal in Supabase an (README, „Login und Sync einrichten“). Beim ersten Anmelden auf
           einem Gerät wird der bisherige Lernstand dieses Geräts in dein Konto übernommen.
         </p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-slate-400">
           Kein Konto? In der{' '}
-          <Link to="/bestenliste" className="font-medium text-accent-700 underline dark:text-accent-300">
+          <Link to="/bestenliste" className="font-medium underline text-accent-300">
             Bestenliste
           </Link>{' '}
           kannst du auch ohne Anmeldung mitmachen.
@@ -153,10 +153,7 @@ function SignInForm() {
         </button>
       </form>
       {error && (
-        <p
-          role="alert"
-          className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
-        >
+        <p role="alert" className="mt-3 rounded-xl px-4 py-3 text-sm font-medium bg-red-950 text-red-200">
           {error}
         </p>
       )}
@@ -206,11 +203,11 @@ function SignedIn() {
         {status === 'syncing' ? (
           <Refresh size={28} className="mt-0.5 shrink-0 animate-spin text-slate-500" />
         ) : status === 'synced' ? (
-          <CloudCheck size={28} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <CloudCheck size={28} className="mt-0.5 shrink-0 text-emerald-400" />
         ) : (
           <CloudOff
             size={28}
-            className={`mt-0.5 shrink-0 ${status === 'error' ? 'text-red-600 dark:text-red-400' : 'text-slate-500'}`}
+            className={`mt-0.5 shrink-0 ${status === 'error' ? ' text-red-400' : 'text-slate-500'}`}
           />
         )}
         <div className="min-w-0">
@@ -218,22 +215,18 @@ function SignedIn() {
             {guest ? 'Gastkonto' : 'Angemeldet'}
           </h2>
           {guest ? (
-            <p className="text-slate-600 dark:text-slate-300">
+            <p className=" text-slate-300">
               Du spielst als Gast in der Bestenliste mit. Dein Lernstand wird in deinem Gastkonto gesichert – es gilt
               nur für diese App auf diesem Gerät.
             </p>
           ) : (
-            <p className="break-all text-slate-600 dark:text-slate-300">{email}</p>
+            <p className="break-all text-slate-300">{email}</p>
           )}
         </div>
       </div>
-      <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60" aria-live="polite">
-        <p className={status === 'error' ? 'font-medium text-red-700 dark:text-red-300' : ''}>{statusText}</p>
-        {lastSyncAt && (
-          <p className="mt-1 text-slate-500 dark:text-slate-400">
-            Zuletzt synchronisiert: {formatDateTime(lastSyncAt)}
-          </p>
-        )}
+      <div className="rounded-xl p-3 text-sm bg-slate-800/60" aria-live="polite">
+        <p className={status === 'error' ? 'font-medium text-red-300' : ''}>{statusText}</p>
+        {lastSyncAt && <p className="mt-1 text-slate-400">Zuletzt synchronisiert: {formatDateTime(lastSyncAt)}</p>}
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <button type="button" className="btn-primary" disabled={status === 'syncing'} onClick={() => void syncNow()}>
@@ -252,17 +245,17 @@ function SignedIn() {
       </div>
 
       {!guest && (
-        <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
+        <div className="border-t pt-3 border-slate-800">
           <button
             type="button"
-            className="-ml-2 min-h-11 rounded-lg px-2 text-sm font-medium text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40"
+            className="-ml-2 min-h-11 rounded-lg px-2 text-sm font-medium text-red-300 hover:bg-red-950/40"
             disabled={busy}
             onClick={() => setConfirm('delete')}
           >
             Konto löschen …
           </button>
           {deleteError && (
-            <p role="alert" className="mt-1 text-sm text-red-700 dark:text-red-300">
+            <p role="alert" className="mt-1 text-sm text-red-300">
               {deleteError}
             </p>
           )}

@@ -78,18 +78,18 @@ export function ExamPage() {
       </Link>
       <section className="card mt-4">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Exam size={26} className="text-accent-600 dark:text-accent-400" /> Prüfungssimulation
+          <Exam size={26} className=" text-accent-400" /> Prüfungssimulation
         </h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-slate-300">
           {subject.subject.name}
           {chapters.length > 0 && ` · ${chapters.join(', ')}`}
         </p>
 
         {pool.length === 0 ? (
-          <p className="mt-4 text-slate-600 dark:text-slate-300">In dieser Auswahl gibt es keine Fragen.</p>
+          <p className="mt-4 text-slate-300">In dieser Auswahl gibt es keine Fragen.</p>
         ) : (
           <>
-            <h2 className="mt-6 text-sm font-semibold text-slate-500 dark:text-slate-400">Wie viele Fragen?</h2>
+            <h2 className="mt-6 text-sm font-semibold text-slate-400">Wie viele Fragen?</h2>
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Anzahl der Fragen">
               {sizes.map((s) => (
                 <button
@@ -99,8 +99,8 @@ export function ExamPage() {
                   onClick={() => setCount(s)}
                   className={`chip min-w-20 justify-center ${
                     s === chosen
-                      ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                      ? ' text-white border-accent-500 bg-accent-500'
+                      : ' border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
                   }`}
                 >
                   {s === chosen && <Check size={16} />}
@@ -113,14 +113,14 @@ export function ExamPage() {
               <Clock size={20} className="text-slate-500" />
               {formatNumber(examDurationMs(chosen, minutes) / 60_000)} Minuten Zeit
             </p>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-slate-400">
               {formatNumber(minutes)} {minutes === 1 ? 'Minute' : 'Minuten'} pro Frage ·{' '}
-              <Link to="/einstellungen" className="font-medium text-accent-700 underline dark:text-accent-300">
+              <Link to="/einstellungen" className="font-medium underline text-accent-300">
                 in den Einstellungen änderbar
               </Link>
             </p>
 
-            <ul className="mt-5 space-y-1.5 text-slate-600 dark:text-slate-300">
+            <ul className="mt-5 space-y-1.5 text-slate-300">
               <li>· Gemischte Schwierigkeit, kein Feedback während der Prüfung.</li>
               <li>· Du kannst zwischen den Fragen hin- und herspringen und Antworten ändern.</li>
               <li>· Unbeantwortete Fragen zählen als falsch.</li>

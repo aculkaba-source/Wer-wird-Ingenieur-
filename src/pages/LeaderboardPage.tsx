@@ -27,7 +27,7 @@ type Board =
   | { state: 'ready'; rows: LeaderboardRow[] }
 
 const inputClass =
-  'min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
+  'min-h-12 w-full rounded-xl border-2 px-4 text-lg outline-none focus:border-accent-500 border-slate-700 bg-slate-900'
 
 export function LeaderboardPage() {
   const sync = useSync()
@@ -63,14 +63,12 @@ export function LeaderboardPage() {
       <h1 className="mt-2 flex items-center gap-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
         <Trophy size={28} className="text-amber-500" /> Bestenliste
       </h1>
-      <p className="mt-1 text-slate-500 dark:text-slate-400">
+      <p className="mt-1 text-slate-400">
         Lernt gemeinsam und spornt euch an – sichtbar sind nur Spitznamen und Punkte.
       </p>
 
       {!syncConfigured ? (
-        <p className="card mt-6 text-slate-600 dark:text-slate-300">
-          Die Bestenliste ist in dieser Version der App nicht verfügbar.
-        </p>
+        <p className="card mt-6 text-slate-300">Die Bestenliste ist in dieser Version der App nicht verfügbar.</p>
       ) : !ready || shown.state === 'loading' ? (
         <p className="card mt-6 text-slate-500" role="status">
           Wird geladen …
@@ -80,7 +78,7 @@ export function LeaderboardPage() {
       ) : shown.state === 'error' ? (
         <section className="card mt-6" role="alert">
           <p className="font-semibold">Die Bestenliste konnte nicht geladen werden.</p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{shown.message}</p>
+          <p className="mt-1 text-sm text-slate-300">{shown.message}</p>
           <button type="button" className="btn-secondary mt-4" onClick={() => setReload((n) => n + 1)}>
             <Refresh size={18} /> Erneut versuchen
           </button>
@@ -137,7 +135,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
         <h2 id="join-title" className="text-lg font-bold">
           Mitmachen
         </h2>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-slate-300">
           {signedIn
             ? 'Wähle einen Spitznamen und gib den Beitrittscode ein.'
             : 'Du brauchst kein Konto, keine E-Mail-Adresse und kein Passwort – nur einen Spitznamen und den Beitrittscode.'}
@@ -145,7 +143,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
       </div>
 
       {installFirst && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <div className="rounded-xl border p-4 text-sm border-amber-800 bg-amber-950 text-amber-100">
           <p className="font-semibold">Tipp: Erst die App installieren, dann mitmachen</p>
           <p className="mt-1">
             Safari und die App auf dem Home-Bildschirm speichern getrennt. Lege die App zuerst über{' '}
@@ -163,7 +161,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
 
       <form onSubmit={submit} className="space-y-3" noValidate>
         <div className="space-y-1">
-          <label htmlFor="nickname" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+          <label htmlFor="nickname" className="block text-sm font-medium text-slate-300">
             Spitzname
           </label>
           <input
@@ -178,12 +176,10 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
             className={inputClass}
             placeholder="z. B. Statik-Profi"
           />
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            2–{NICKNAME_MAX} Zeichen. Bitte nicht dein voller Name.
-          </p>
+          <p className="text-xs text-slate-400">2–{NICKNAME_MAX} Zeichen. Bitte nicht dein voller Name.</p>
         </div>
         <div className="space-y-1">
-          <label htmlFor="join-code" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+          <label htmlFor="join-code" className="block text-sm font-medium text-slate-300">
             Beitrittscode
           </label>
           <input
@@ -203,23 +199,20 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
         </button>
       </form>
       {error && (
-        <p
-          role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
-        >
+        <p role="alert" className="rounded-xl px-4 py-3 text-sm font-medium bg-red-950 text-red-200">
           {error}
         </p>
       )}
 
       {!signedIn && (
-        <div className="space-y-1 border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div className="space-y-1 border-t pt-4 text-sm border-slate-800 text-slate-400">
           <p>
-            <strong className="text-slate-700 dark:text-slate-200">Gut zu wissen:</strong> Dein Spielstand gilt nur in
-            dieser App auf diesem Gerät. Löschst du die App oder die Website-Daten, fängst du neu an.
+            <strong className=" text-slate-200">Gut zu wissen:</strong> Dein Spielstand gilt nur in dieser App auf
+            diesem Gerät. Löschst du die App oder die Website-Daten, fängst du neu an.
           </p>
           <p>
             Du hast ein Konto mit E-Mail und Passwort?{' '}
-            <Link to="/sync" className="font-medium text-accent-700 underline dark:text-accent-300">
+            <Link to="/sync" className="font-medium underline text-accent-300">
               Dann melde dich zuerst an.
             </Link>
           </p>
@@ -261,9 +254,7 @@ function ChipGroup({
           aria-pressed={selected === o.id}
           onClick={() => onSelect(o.id)}
           className={`chip ${
-            selected === o.id
-              ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-              : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
+            selected === o.id ? ' text-white border-accent-500 bg-accent-500' : ' border-slate-700 hover:bg-slate-800'
           }`}
         >
           {o.name}
@@ -343,11 +334,7 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
 
   return (
     <section className="card mt-6 space-y-4" aria-label="Rangliste">
-      <div
-        role="tablist"
-        aria-label="Wertung"
-        className="flex rounded-xl bg-slate-100 p-1 sm:inline-flex dark:bg-slate-800"
-      >
+      <div role="tablist" aria-label="Wertung" className="flex rounded-xl p-1 sm:inline-flex bg-slate-800">
         {VIEWS.map((v) => (
           <button
             key={v.id}
@@ -356,9 +343,7 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
             aria-selected={view === v.id}
             onClick={() => setView(v.id)}
             className={`min-h-11 flex-1 rounded-lg px-1 text-sm font-semibold transition sm:flex-none sm:px-4 ${
-              view === v.id
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+              view === v.id ? ' shadow-sm bg-slate-950 text-white' : ' text-slate-400 hover:text-slate-200'
             }`}
           >
             {v.label}
@@ -370,10 +355,10 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
       {view === 'mastery' && <ChipGroup label="Fach" options={subjects} selected={subjectId} onSelect={setSubjectId} />}
 
       <div className="flex items-start gap-2">
-        <p className="flex-1 text-sm text-slate-500 dark:text-slate-400">{explanation}</p>
+        <p className="flex-1 text-sm text-slate-400">{explanation}</p>
         <button
           type="button"
-          className="-mt-2.5 grid size-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="-mt-2.5 grid size-11 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-slate-800"
           onClick={onRefresh}
           aria-label="Aktualisieren"
           title="Aktualisieren"
@@ -383,13 +368,9 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
       </div>
 
       {missing ? (
-        <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-          {missing}
-        </p>
+        <p className="rounded-xl px-4 py-6 text-center bg-slate-800/60 text-slate-400">{missing}</p>
       ) : entries.length === 0 || (entries.length === 1 && entries[0].isMe && entries[0].value === 0) ? (
-        <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-          {empty}
-        </p>
+        <p className="rounded-xl px-4 py-6 text-center bg-slate-800/60 text-slate-400">{empty}</p>
       ) : (
         <ol className="space-y-1.5" data-testid="leaderboard-list">
           {entries.map((e) => (
@@ -406,9 +387,7 @@ function Entry({ entry: e, value }: { entry: RankedEntry; value: string }) {
     <li
       aria-current={e.isMe ? 'true' : undefined}
       className={`flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ${
-        e.isMe
-          ? 'bg-accent-50 ring-2 ring-accent-500 dark:bg-accent-950 dark:ring-accent-400'
-          : 'bg-slate-50 dark:bg-slate-800/60'
+        e.isMe ? ' ring-2 bg-accent-950 ring-accent-400' : ' bg-slate-800/60'
       }`}
     >
       <span className="w-8 shrink-0 text-center text-lg font-bold tabular-nums" aria-label={`Platz ${e.rank}`}>
@@ -416,7 +395,7 @@ function Entry({ entry: e, value }: { entry: RankedEntry; value: string }) {
       </span>
       <span className="min-w-0 flex-1 truncate font-semibold">
         {e.nickname}
-        {e.isMe && <span className="ml-2 text-sm font-medium text-accent-700 dark:text-accent-300">(du)</span>}
+        {e.isMe && <span className="ml-2 text-sm font-medium text-accent-300">(du)</span>}
       </span>
       <span className="shrink-0 font-semibold tabular-nums">{value}</span>
     </li>
@@ -534,15 +513,12 @@ function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: 
         </div>
       )}
       {error && (
-        <p
-          role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
-        >
+        <p role="alert" className="rounded-xl px-4 py-3 text-sm font-medium bg-red-950 text-red-200">
           {error}
         </p>
       )}
 
-      <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+      <div className="flex flex-wrap gap-2 border-t pt-4 border-slate-800">
         <button type="button" className="btn-secondary min-h-11 px-4 text-sm" onClick={() => void invite()}>
           <Share size={18} /> {shared ? 'Link kopiert' : 'Freunde einladen'}
         </button>
@@ -551,13 +527,13 @@ function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: 
         </button>
         <button
           type="button"
-          className="btn min-h-11 border border-red-300 px-4 text-sm text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950"
+          className="btn min-h-11 border px-4 text-sm border-red-800 text-red-300 hover:bg-red-950"
           onClick={() => setConfirm('delete')}
         >
           Konto löschen
         </button>
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-slate-400">
         Zum Einladen brauchen deine Freunde zusätzlich den Beitrittscode – den gibst du ihnen selbst.
       </p>
 
@@ -592,10 +568,8 @@ function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: 
 
 function PrivacyNote() {
   return (
-    <details className="mt-6 px-1 text-sm text-slate-500 dark:text-slate-400">
-      <summary className="min-h-11 cursor-pointer py-2 font-medium text-slate-600 dark:text-slate-300">
-        Datenschutz
-      </summary>
+    <details className="mt-6 px-1 text-sm text-slate-400">
+      <summary className="min-h-11 cursor-pointer py-2 font-medium text-slate-300">Datenschutz</summary>
       <div className="space-y-2 pb-2">
         <p>
           Für die Bestenliste speichert die App deinen Spitznamen und deinen Lernstand (Spielergebnisse und

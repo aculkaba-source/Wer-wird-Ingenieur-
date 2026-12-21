@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Light and dark mode follow the system setting (Tailwind's default `dark:` variant). */
+/* The app is always dark (decision by Luca, December 2026): there is no light mode. */
 
 /* iPad in landscape and desktop: room for the prize ladder next to the game */
 @custom-variant wide (@media (min-width: 1024px) and (orientation: landscape));
@@ -148,12 +148,12 @@
 
 @layer base {
   html {
-    color-scheme: light dark;
+    color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-slate-950 font-sans text-slate-100 antialiased;
     overscroll-behavior-y: none;
   }
   button:not(:disabled),
@@ -175,14 +175,14 @@
   }
 
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900;
+    @apply rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-sm;
   }
 
   .btn-primary {
-    @apply btn bg-accent-600 text-white hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400;
+    @apply btn bg-accent-500 text-white hover:bg-accent-400;
   }
   .btn-secondary {
-    @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+    @apply btn border border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800;
   }
 
   .chip {
@@ -190,7 +190,7 @@
   }
 
   .link-back {
-    @apply -ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-accent-700 hover:bg-accent-50 dark:text-accent-300 dark:hover:bg-slate-800;
+    @apply -ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-accent-300 hover:bg-slate-800;
   }
 
   /* ---------- Millionär show look ---------- */

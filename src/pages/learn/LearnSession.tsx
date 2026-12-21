@@ -127,7 +127,7 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
       <main className="safe-page mx-auto max-w-2xl">
         <section className="card mt-6 animate-pop text-center">
           <h1 className="text-2xl font-bold">Noch eine Wiederholung</h1>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">
+          <p className="mt-2 text-slate-300">
             {wrong.length === 1
               ? 'Eine Frage hattest du falsch. Sie kommt jetzt noch einmal dran.'
               : `${wrong.length} Fragen hattest du falsch. Sie kommen jetzt noch einmal dran.`}{' '}
@@ -166,9 +166,9 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
         >
           <ChevronLeft size={18} /> Beenden
         </button>
-        <p className="text-sm font-medium text-slate-500 dark:text-slate-400" aria-live="polite">
+        <p className="text-sm font-medium text-slate-400" aria-live="polite">
           {repeat && (
-            <span className="mr-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">
+            <span className="mr-2 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-amber-900/60 text-amber-100">
               Wiederholung
             </span>
           )}
@@ -182,7 +182,7 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
         data-question-id={q.id}
         className="card animate-fade-up space-y-4"
       >
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
           <span>{q.chapter}</span>
           <span aria-hidden="true">·</span>
           <span>Schwierigkeit {q.difficulty}/5</span>
@@ -207,7 +207,7 @@ export function LearnSession({ subject, items, chapters, today, kind = 'learn' }
       )}
 
       {state.phase === 'answering' && q.type === 'mc' && (
-        <p className="text-center text-sm text-slate-500 dark:text-slate-400">Tippe die richtige Antwort an.</p>
+        <p className="text-center text-sm text-slate-400">Tippe die richtige Antwort an.</p>
       )}
 
       {entry && (
@@ -250,9 +250,7 @@ function BoxTag({ state }: { state: LeitnerState }) {
   return (
     <span
       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-        state.box === 0
-          ? 'bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-200'
-          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+        state.box === 0 ? ' bg-accent-950 text-accent-200' : ' bg-slate-800 text-slate-200'
       }`}
     >
       {boxLabel(state.box)}

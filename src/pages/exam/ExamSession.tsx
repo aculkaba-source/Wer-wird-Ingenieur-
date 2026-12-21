@@ -144,10 +144,10 @@ export function ExamSession({ initial, subject, gradeScale, onRestart }: ExamSes
   const remaining = state.deadline - now
   const clockTone =
     remaining < 60_000
-      ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200'
+      ? ' bg-red-950 text-red-200'
       : remaining < 5 * 60_000
-        ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-100'
-        : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100'
+        ? ' bg-amber-900/60 text-amber-100'
+        : ' bg-slate-800 text-slate-100'
 
   return (
     <main className="safe-page mx-auto flex max-w-3xl flex-col gap-4">
@@ -170,7 +170,7 @@ export function ExamSession({ initial, subject, gradeScale, onRestart }: ExamSes
       </div>
 
       <div>
-        <p className="mb-1.5 flex justify-between text-sm font-medium text-slate-500 dark:text-slate-400">
+        <p className="mb-1.5 flex justify-between text-sm font-medium text-slate-400">
           <span>
             Frage {state.index + 1} von {total}
           </span>
@@ -180,7 +180,7 @@ export function ExamSession({ initial, subject, gradeScale, onRestart }: ExamSes
       </div>
 
       <section key={`q-${q.id}`} data-question-id={q.id} className="card animate-fade-up space-y-4">
-        <p className="text-sm text-slate-500 dark:text-slate-400">{q.chapter}</p>
+        <p className="text-sm text-slate-400">{q.chapter}</p>
         <p className="text-xl leading-snug font-medium sm:text-2xl">
           <MathText text={q.question} />
         </p>
@@ -234,7 +234,7 @@ export function ExamSession({ initial, subject, gradeScale, onRestart }: ExamSes
       </div>
 
       <nav className="card" aria-label="Alle Fragen">
-        <p className="mb-3 text-sm font-semibold text-slate-500 dark:text-slate-400">Übersicht</p>
+        <p className="mb-3 text-sm font-semibold text-slate-400">Übersicht</p>
         <ol className="flex flex-wrap gap-2">
           {state.items.map((it, i) => {
             const done = state.given[i] !== null
@@ -248,9 +248,9 @@ export function ExamSession({ initial, subject, gradeScale, onRestart }: ExamSes
                   aria-label={`Frage ${i + 1}${done ? ', beantwortet' : ', offen'}`}
                   className={`grid size-11 place-items-center rounded-xl border-2 text-sm font-bold tabular-nums transition ${
                     done
-                      ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-                      : 'border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-                  } ${current ? 'ring-2 ring-accent-400 ring-offset-2 dark:ring-offset-slate-900' : ''}`}
+                      ? ' text-white border-accent-500 bg-accent-500'
+                      : ' border-slate-700 bg-slate-900 text-slate-200'
+                  } ${current ? 'ring-2 ring-accent-400 ring-offset-2 ring-offset-slate-900' : ''}`}
                 >
                   {i + 1}
                 </button>
@@ -316,15 +316,13 @@ function ExamChoices({
             onClick={() => onSelect(answerIndex)}
             className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-lg leading-snug transition select-none active:scale-[0.99] ${
               active
-                ? 'border-accent-600 bg-accent-50 text-accent-950 dark:border-accent-400 dark:bg-accent-950 dark:text-accent-50'
-                : 'border-slate-200 bg-white hover:border-accent-400 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-accent-500'
+                ? ' border-accent-400 bg-accent-950 text-accent-50'
+                : ' border-slate-700 bg-slate-900 hover:border-accent-500'
             }`}
           >
             <span
               className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
-                active
-                  ? 'bg-accent-600 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                active ? 'bg-accent-600 text-white' : ' bg-slate-800 text-slate-200'
               }`}
             >
               {LETTERS[pos]}
@@ -357,7 +355,7 @@ function ExamNumber({
   }
   return (
     <form onSubmit={submit} className="flex flex-col gap-2">
-      <label htmlFor="exam-input" className="text-sm font-medium text-slate-600 dark:text-slate-300">
+      <label htmlFor="exam-input" className="text-sm font-medium text-slate-300">
         Deine Lösung
       </label>
       <div className="flex items-stretch gap-2">
@@ -371,8 +369,8 @@ function ExamNumber({
           ±
         </button>
         <div
-          className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl border-2 bg-white px-4 transition focus-within:border-accent-500 dark:bg-slate-900 ${
-            invalid ? 'border-red-500 dark:border-red-400' : 'border-slate-300 dark:border-slate-700'
+          className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl border-2 px-4 transition focus-within:border-accent-500 bg-slate-900 ${
+            invalid ? ' border-red-400' : ' border-slate-700'
           }`}
         >
           <input
@@ -391,18 +389,18 @@ function ExamNumber({
             className="w-full min-w-0 bg-transparent text-2xl font-semibold tabular-nums outline-none placeholder:text-slate-400"
           />
           {q.unit && (
-            <span className="shrink-0 text-xl font-semibold text-slate-600 dark:text-slate-300">
+            <span className="shrink-0 text-xl font-semibold text-slate-300">
               <MathText text={q.unit} />
             </span>
           )}
         </div>
       </div>
       {invalid ? (
-        <p id="exam-error" role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
+        <p id="exam-error" role="alert" className="text-sm font-medium text-red-400">
           Das ist keine gültige Zahl und würde nicht gewertet. Bitte nur die Zahl eingeben, z. B. 12,5.
         </p>
       ) : (
-        <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+        <p className="text-sm text-slate-400" aria-live="polite">
           {numberInputEcho(text) ? (
             <>
               Erkannt als <strong>{numberInputEcho(text)}</strong>. Wird beim Abgeben gewertet.

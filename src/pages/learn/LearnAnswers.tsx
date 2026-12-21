@@ -13,18 +13,17 @@ export interface GivenAnswer {
 type ChoiceState = 'idle' | 'right' | 'wrong' | 'dimmed'
 
 const CHOICE_STYLES: Record<ChoiceState, string> = {
-  idle: 'border-slate-200 bg-white hover:border-accent-400 hover:bg-accent-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-accent-500 dark:hover:bg-slate-800',
-  right:
-    'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950 dark:text-emerald-50',
-  wrong: 'border-red-500 bg-red-50 text-red-950 dark:border-red-400 dark:bg-red-950 dark:text-red-50',
-  dimmed: 'border-slate-200 bg-white opacity-55 dark:border-slate-700 dark:bg-slate-900',
+  idle: ' border-slate-700 bg-slate-900 hover:border-accent-500 hover:bg-slate-800',
+  right: ' border-emerald-400 bg-emerald-950 text-emerald-50',
+  wrong: ' border-red-400 bg-red-950 text-red-50',
+  dimmed: ' opacity-55 border-slate-700 bg-slate-900',
 }
 
 const LETTER_STYLES: Record<ChoiceState, string> = {
-  idle: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+  idle: ' bg-slate-800 text-slate-200',
   right: 'bg-emerald-600 text-white',
   wrong: 'bg-red-600 text-white',
-  dimmed: 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400',
+  dimmed: ' bg-slate-800 text-slate-400',
 }
 
 interface McChoicesProps {
@@ -97,14 +96,14 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
   }
 
   const frame = !answered
-    ? 'border-slate-300 bg-white focus-within:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
+    ? ' focus-within:border-accent-500 border-slate-700 bg-slate-900'
     : entry.correct
-      ? 'border-emerald-500 bg-emerald-50 dark:border-emerald-400 dark:bg-emerald-950'
-      : 'border-red-500 bg-red-50 dark:border-red-400 dark:bg-red-950'
+      ? ' border-emerald-400 bg-emerald-950'
+      : ' border-red-400 bg-red-950'
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
-      <label htmlFor="learn-input" className="text-sm font-medium text-slate-600 dark:text-slate-300">
+      <label htmlFor="learn-input" className="text-sm font-medium text-slate-300">
         Deine Lösung
       </label>
       <div className="flex items-stretch gap-2">
@@ -143,19 +142,19 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
             className="w-full min-w-0 bg-transparent text-2xl font-semibold tabular-nums outline-none placeholder:text-slate-400"
           />
           {q.unit && (
-            <span className="shrink-0 text-xl font-semibold text-slate-600 dark:text-slate-300">
+            <span className="shrink-0 text-xl font-semibold text-slate-300">
               <MathText text={q.unit} />
             </span>
           )}
         </div>
       </div>
       {!answered && !error && numberInputEcho(input) && (
-        <p className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
+        <p className="text-sm text-slate-300" aria-live="polite">
           Erkannt als <strong>{numberInputEcho(input)}</strong>
         </p>
       )}
       {error && (
-        <p id="learn-error" role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
+        <p id="learn-error" role="alert" className="text-sm font-medium text-red-400">
           {error}
         </p>
       )}
@@ -164,7 +163,7 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
           Prüfen
         </button>
       ) : (
-        <p className="text-slate-600 dark:text-slate-300">
+        <p className=" text-slate-300">
           Deine Antwort: <strong>{formatNumber(entry.given)}</strong>
           {q.unit ? ' ' : ''}
           {q.unit && <MathText text={q.unit} />}
