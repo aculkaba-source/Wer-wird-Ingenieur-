@@ -34,7 +34,7 @@ export function SurvivalPage() {
   if (!subject) return <NotFoundPage />
   if (!best || best.run !== run) {
     return (
-      <div className="grid min-h-dvh place-items-center text-slate-500" role="status">
+      <div className="grid min-h-dvh place-items-center text-zinc-500" role="status">
         Survival wird vorbereitet …
       </div>
     )

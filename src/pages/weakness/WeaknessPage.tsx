@@ -40,7 +40,7 @@ export function WeaknessPage() {
   if (!subject) return <NotFoundPage />
   if (!session) {
     return (
-      <div className="grid min-h-dvh place-items-center text-slate-500" role="status">
+      <div className="grid min-h-dvh place-items-center text-zinc-500" role="status">
         Deine Schwächen werden gesucht …
       </div>
     )
@@ -53,9 +53,9 @@ export function WeaknessPage() {
           <ChevronLeft size={18} /> {subject.subject.name}
         </Link>
         <section className="card mt-4 text-center">
-          <Check size={40} className="mx-auto text-emerald-600 dark:text-emerald-400" />
+          <Check size={40} className="mx-auto text-emerald-400" />
           <h1 className="mt-3 text-2xl font-bold">Keine Schwächen gefunden</h1>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">
+          <p className="mt-2 text-zinc-300">
             Hier landen Fragen aus Fach 1 und 2 des Karteikastens und Fragen, die du schon einmal falsch beantwortet
             hast. In dieser Auswahl gibt es gerade keine.
           </p>

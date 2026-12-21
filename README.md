@@ -46,10 +46,17 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 
 ## Was die App kann
 
-- **Startseite (Dashboard)**: Kontostand mit dem „Weg zur Million“, Streak, Abzeichen und die letzten Runden.
-  Pro Fach: Fortschrittsbalken, „X von Y gemeistert“, wie viele Fragen heute fällig sind und der Countdown bis zur
-  Prüfung (sobald ein Termin eingetragen ist; in der letzten Woche rot).
-- **Fachseite** mit Fortschritt (Fragen pro Fach im Karteikasten), Kapitelfilter (mehrere Kapitel wählbar) und Modusauswahl.
+- **Design im Stil des Apple TV**, immer dunkel: große Titelbilder, Reihen aus farbigen Kacheln zum Wischen und eine
+  Leiste aus Glas mit **Übersicht**, **Bestenliste**, **Abzeichen** und **Einstellungen** (auf iPad und PC oben, auf
+  dem iPhone unten). Jedes Fach hat eine eigene Farbe und eine eigene Strichzeichnung. Die Show-Optik mit Rauten und
+  Gewinnleiter gibt es nur im Millionär-Spiel; sie ist unverändert geblieben.
+- **Übersicht (Startseite)**: oben das große Titelbild „Millionär – Alle Fächer“, darunter **Deine Fächer** als Reihe
+  von Kacheln (auf dem iPhone seitlich wischen). Pro Fach: Fortschrittsbalken, „X von Y gemeistert“, wie viele Fragen
+  heute fällig sind („… fällig“ oben rechts auf der Kachel) und der Countdown bis zur Prüfung (sobald ein Termin eingetragen
+  ist; in der letzten Woche rot). Unter **Dein Stand** stehen Konto mit dem „Weg zur Million“, Streak, Abzeichen und
+  Bestenliste, darunter die letzten Runden.
+- **Fachseite** mit großem Titelbild in der Farbe des Fachs, „Lernen“ und „Millionär“ direkt darunter, den Kapiteln
+  als Kachelreihe (antippen filtert, mehrere Kapitel wählbar), dem Karteikasten und allen Spielarten.
 - **Millionär-Modus**
   - 15 Fragen mit steigender Schwierigkeit (Stufe 1–3: Schwierigkeit 1, … Stufe 13–15: Schwierigkeit 5).
     Fehlt ein Schwierigkeitsgrad, nimmt die App den nächstgelegenen. Fragen, die du länger nicht hattest, kommen bevorzugt.
@@ -61,7 +68,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   - Hat die Auswahl weniger als 15 Fragen (z. B. nur ein Kapitel), wird das Spiel entsprechend kürzer.
   - Am Ende eine Auswertung mit der falsch beantworteten Frage, der Frage beim Aussteigen und allen Fragen der Runde.
   - Jede beantwortete Frage zählt auch für den Karteikasten (siehe unten).
-  - **Millionär – alle Fächer** (große Kachel auf der Startseite): 15 Fragen quer durch alle Fächer mit Fragen,
+  - **Millionär – alle Fächer** (großes Titelbild oben in der Übersicht): 15 Fragen quer durch alle Fächer mit Fragen,
     gleichmäßig gemischt – bei 5 Fächern 3 Fragen pro Fach, jeweils in verschiedenen Schwierigkeitsgraden. So drängt
     ein Fach mit vielen Fragen (z. B. BWL) die anderen nicht weg. Über jeder Frage steht, aus welchem Fach sie kommt.
     Jede Antwort zählt für den Karteikasten ihres Fachs; der Gewinn geht wie immer aufs Konto und in die Bestenliste.
@@ -97,7 +104,7 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
   - Bis zu 20 Fragen: zuerst alle aus Fach 1 und 2 des Karteikastens, dann andere Fragen, die du schon einmal falsch
     hattest – jeweils mit der höchsten Fehlerquote zuerst. Abläufe wie im Lernmodus (sofortiges Feedback,
     Wiederholung der falschen Fragen am Ende).
-- **Einstellungen** (Zahnrad oben rechts): neue Fragen pro Tag, Prüfungstermine pro Fach, Zeit pro Frage und
+- **Einstellungen** (in der Leiste): neue Fragen pro Tag, Prüfungstermine pro Fach, Zeit pro Frage und
   Notenschlüssel der Prüfungssimulation. Mit Anmeldung werden sie mit deinen anderen Geräten synchronisiert.
 - **Alle Modi** zählen für den Karteikasten und geben pro richtiger Antwort Schwierigkeit × 100 € aufs Konto
   (im Millionär zählt stattdessen der Gewinn).
@@ -108,15 +115,15 @@ Die vollständige Planung steht in [`CLAUDE.md`](CLAUDE.md).
 - **Bilder zum Vergrößern**: Ein Bild in der Frage (z. B. eine Bilanz) antippen → Vollbild mit Zoom (+/−) und Wischen.
   „Schließen“ oder die Escape-Taste führt zurück zur Frage.
 - **Formeln** in Fragen, Antworten, Tipps und Erklärungen (KaTeX), auch chemische Formeln mit `\ce{…}`.
-- **Login und Sync** (Knopf oben rechts auf der Startseite): Anmeldung mit E-Mail-Adresse und Passwort, danach ist der
-  Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
+- **Login und Sync** (Wolke oben rechts in der Übersicht oder Einstellungen → „Konto und Synchronisierung“):
+  Anmeldung mit E-Mail-Adresse und Passwort, danach ist der Lernstand auf iPad, iPhone und PC gleich. Ohne Anmeldung funktioniert alles wie bisher, nur eben pro Gerät.
   Einrichtung: siehe [Login und Sync einrichten](#login-und-sync-einrichten).
-- **Bestenliste** (Kachel auf der Startseite): Wochenliga und Gesamtwertung – jeweils für alle Punkte, für den
-  Millionär mit allen Fächern und für jedes einzelne Fach –, dazu Streak und „% gemeistert“ pro Fach. Sichtbar sind nur
-  Spitznamen und Punkte. Freunde machen ohne E-Mail-Adresse und Passwort mit, nur mit Spitznamen und Beitrittscode.
+- **Bestenliste** (in der Leiste, sobald der Sync eingerichtet ist): Wochenliga und Gesamtwertung – jeweils für alle
+  Punkte, für den Millionär mit allen Fächern und für jedes einzelne Fach (Auswahl über das Feld neben den Wertungen) –,
+  dazu Streak und „% gemeistert“ pro Fach. Die ersten drei stehen auf dem Treppchen. Sichtbar sind nur Spitznamen und
+  Punkte. Freunde machen ohne E-Mail-Adresse und Passwort mit, nur mit Spitznamen und Beitrittscode.
   Einrichtung: siehe [Bestenliste mit Freunden](#bestenliste-mit-freunden).
-- **Fragen-Check** (Link unten auf der Startseite): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
-- **Hell- und Dunkelmodus** folgen der Systemeinstellung; die Show-Optik gibt es nur im Millionär-Modus.
+- **Fragen-Check** (Knopf ganz unten in der Übersicht): zeigt fehlerhafte Fragen, statt die App abstürzen zu lassen.
 - **Installierbar und offline nutzbar** (siehe [Als App installieren](#als-app-installieren-und-offline-lernen)).
 - **Animationen:** Seiten blenden weich ein, Balken wachsen, das Konto zählt nach einer Runde hoch, falsche Antworten
   wackeln kurz, auf der Gewinnleiter leuchtet die erreichte Stufe auf. Konfetti gibt es für die Million, neue
@@ -191,10 +198,10 @@ Der Karteikasten hat 5 Fächer. Je weiter hinten eine Frage liegt, desto seltene
 ### Konto, Streak und Abzeichen
 
 - **Konto:** alle Millionär-Gewinne plus Schwierigkeit × 100 € pro richtiger Antwort in den anderen Modi. Die
-  Startseite zeigt den **Weg zur Million**; danach geht es weiter mit 2 Mio., 5 Mio., 10 Mio. € …
+  Übersicht zeigt den **Weg zur Million**; danach geht es weiter mit 2 Mio., 5 Mio., 10 Mio. € …
 - **Streak:** Lerntage am Stück mit mindestens **10 beantworteten Fragen** (alle Modi zählen, Wiederholungen auch).
   Der heutige Tag hält die Serie auch dann, wenn du die 10 Fragen erst später am Tag schaffst. Ein Lerntag endet um 4:00 Uhr.
-- **Abzeichen** (Seite „Abzeichen“, erreichbar über die Kachel auf der Startseite): erste Runde, 100 und 1.000
+- **Abzeichen** (Seite „Abzeichen“ in der Leiste): erste Runde, 100 und 1.000
   beantwortete Fragen, 3-, 7- und 30-Tage-Streak, erste Million auf dem Konto, die Million in einer Millionär-Runde,
   fehlerfreie Prüfungssimulation (mindestens 10 Fragen), 10 richtige am Stück im Survival und pro Fach „Halbzeit“
   (50 % gemeistert) und „gemeistert“ (100 %). Ein neues Abzeichen wird unten kurz eingeblendet. Einmal erreicht,
@@ -326,7 +333,7 @@ Für alle sechs Fächer liegen schon leere Dateien bereit (`"questions": []`). D
 ### Bilder
 
 Bild (PNG, JPG oder SVG) nach `public/data/images/<fach-id>/` legen und in der Frage z. B.
-`"image": "statik/balken1.png"` eintragen. Skizzen mit weißem Hintergrund sehen auch im Dunkelmodus gut aus.
+`"image": "statik/balken1.png"` eintragen. Bilder stehen auf einer weißen Fläche, Skizzen mit weißem Hintergrund passen also gut.
 Alle Bilder werden für den Offline-Modus auf dem Gerät gespeichert. Halte sie deshalb klein (unter 2 MB pro Bild;
 größere Bilder funktionieren nur online).
 
@@ -334,7 +341,7 @@ größere Bilder funktionieren nur online).
 
 - **Am PC:** `npm run validate-questions` prüft alle Dateien (Aufbau, doppelte IDs, Bildpfade, Formeln, Verteilung der
   Schwierigkeitsgrade) und erklärt jeden Fehler mit Fragenummer.
-- **In der App:** Seite **Fragen-Check** (Link unten auf der Startseite). Fehlerhafte Fragen werden im Spiel übersprungen
+- **In der App:** Seite **Fragen-Check** (Knopf ganz unten in der Übersicht). Fehlerhafte Fragen werden im Spiel übersprungen
   und dort aufgelistet. Die App stürzt also nicht ab, wenn eine Frage kaputt ist.
 
 Für ein volles Millionär-Spiel braucht ein Fach mindestens 15 Fragen, ideal sind mindestens 3 pro Schwierigkeitsgrad.
@@ -348,7 +355,9 @@ Für ein volles Millionär-Spiel braucht ein Fach mindestens 15 Fragen, ideal si
    `id`: nur Kleinbuchstaben, Ziffern und Bindestriche. `examDate` ist optional, z. B. `"2027-02-10"`.
 2. Die Datei `public/data/questions/thermodynamik.json` anlegen (Aufbau wie oben, `"subject": "thermodynamik"`).
 
-Mehr ist nicht nötig – der Code muss nicht geändert werden.
+Mehr ist nicht nötig – der Code muss nicht geändert werden. Das neue Fach bekommt automatisch eine Farbe und eine
+Zeichnung (Karteikarten). Wer eine eigene Farbe oder Zeichnung möchte, trägt sie in `src/lib/subjectTheme.ts` bzw.
+`src/components/SubjectArt.tsx` ein – das ist freiwillig.
 
 ### Vorlage für den Claude-Chat
 
@@ -438,14 +447,14 @@ dann wird die Hauptadresse automatisch aktualisiert.
 2. Auf **Teilen** tippen (Quadrat mit Pfeil nach oben) und **„Zum Home-Bildschirm“** wählen. Den Namen
    („Ingenieur“) kannst du dabei ändern. Dann **Hinzufügen**.
 3. Die App über das neue Symbol starten. Sie läuft im Vollbild ohne Safari-Leiste.
-4. **Einmal anmelden** (Startseite → oben „Anmelden“): Die installierte App hat ihren eigenen Speicher, getrennt
+4. **Einmal anmelden** (Übersicht → oben rechts „Anmelden“): Die installierte App hat ihren eigenen Speicher, getrennt
    von Safari. Nach der Anmeldung ist dein Lernstand sofort wieder da.
 
 Hattest du schon ein altes Symbol auf dem Home-Bildschirm, lösche es (lange drücken → entfernen) und lege es wie oben
 neu an. Erst dann bekommt es das neue Icon und den Vollbild-Modus.
 
 **PC (Chrome oder Edge):** In der Adressleiste erscheint ein Installieren-Symbol, oder du nutzt den Knopf
-„App installieren“ auf der Startseite.
+„App installieren“ in der Übersicht.
 
 **Offline:** Nach dem ersten Start speichert die App sich selbst, alle Fragen und Bilder auf dem Gerät. Ohne Internet
 funktioniert dann alles – nur der Sync wartet, bis du wieder online bist. Die Meldung „Die App funktioniert jetzt auch
@@ -546,7 +555,7 @@ Der Publishable key darf in der App stehen: Er ist öffentlich, die Daten schüt
 ### Schritt 5: Anmelden
 
 1. Die App auf dem iPad öffnen (am besten über das Symbol auf dem Homescreen) → oben rechts **Anmelden**.
-2. E-Mail-Adresse und Passwort eingeben → **Anmelden**. Oben rechts steht jetzt **Synchronisiert**.
+2. E-Mail-Adresse und Passwort eingeben → **Anmelden**. Oben rechts steht jetzt eine Wolke mit Haken (synchronisiert).
    Fragt das iPad, ob es das Passwort sichern soll: **Ja**.
 3. Auf iPhone und PC genauso anmelden.
 
@@ -573,8 +582,8 @@ werden, kannst du es im Supabase-Dashboard wieder starten (**Restore project**).
 ### So funktioniert der Sync
 
 - **Wann:** beim Start der App, ein paar Sekunden nach jeder Antwort bzw. Runde, sobald das Gerät wieder online ist, und
-  wenn du die App nach mehr als einer Minute wieder öffnest. Auf der Seite **Geräte synchronisieren** (Knopf oben rechts
-  auf der Startseite) gibt es zusätzlich **Jetzt synchronisieren**.
+  wenn du die App nach mehr als einer Minute wieder öffnest. Auf der Seite **Geräte synchronisieren** (Wolke oben rechts
+  in der Übersicht oder Einstellungen → „Konto und Synchronisierung“) gibt es zusätzlich **Jetzt synchronisieren**.
 - **Offline** wird alles wie gewohnt auf dem Gerät gespeichert und später hochgeladen.
 - **Erste Anmeldung auf einem Gerät:** Der bisherige Lernstand dieses Geräts wird in dein Konto übernommen. Hast du
   auf mehreren Geräten ohne Anmeldung gelernt, werden die Stände zusammengeführt.
@@ -727,13 +736,13 @@ select id from auth.users where email = 'neue@adresse.de';
 **Schritt 4: Selbst mitmachen**
 
 1. Die App auf dem iPad öffnen (angemeldet, über das Symbol auf dem Home-Bildschirm).
-2. Startseite → Kachel **Bestenliste** → Spitzname und Beitrittscode eingeben → **Mitmachen**.
+2. In der Leiste **Bestenliste** antippen → Spitzname und Beitrittscode eingeben → **Mitmachen**.
 3. Du stehst jetzt in der Liste. Spielst du eine Runde, steigen deine Punkte der Woche.
 
-Fehlt die Kachel **Bestenliste**, fehlen der App die Supabase-Werte (siehe
+Fehlt **Bestenliste** in der Leiste, fehlen der App die Supabase-Werte (siehe
 [Schritt 4 von „Login und Sync einrichten“](#schritt-4-die-beiden-werte-in-vercel-eintragen)). Für die Vorschau eines
 Pull Requests müssen die Werte bei Vercel für **alle** Preview-Branches gelten (bei **Environments** → **Preview**
-kein einzelner Branch ausgewählt), sonst fehlt die Kachel nur in der Vorschau.
+kein einzelner Branch ausgewählt), sonst fehlt die Bestenliste nur in der Vorschau.
 
 ### Gesamtwertung einrichten
 
@@ -877,10 +886,11 @@ src/
     confetti.ts                Konfetti für große Momente
     install.ts                 Installiert? Wie installieren (iPad/iPhone, PC)?
     leaderboard.ts             Bestenliste: Spitzname, Ranglisten, Streak und „% gemeistert“ zum Veröffentlichen
+    subjectTheme.ts            Farbe pro Fach (mit Ersatzfarbe für neue Fächer)
   db/                        Lokaler Speicher (Dexie/IndexedDB)
   sync/                      Login und Sync mit Supabase (Abgleich mit Tests, Anmeldung, Status), Bestenliste
   data/                      Laden der Fragendateien, Hooks für den Lernstand
-  components/                Wiederverwendbare Bausteine (Formeltext, Bild, Dialog, Update-Hinweis …)
+  components/                Wiederverwendbare Bausteine (Leiste, Zeichnungen der Fächer, Formeltext, Bild, Dialog …)
   pages/                     Seiten: Start, Fach, Fragen-Check, Millionär, Lernmodus, Prüfung, Survival,
                              Schwächen-Training, Einstellungen, Abzeichen, Sync, Bestenliste
 supabase/migrations/         Datenbank-Tabellen und Sicherheitsregeln (SQL, siehe „Login und Sync einrichten“

@@ -12,19 +12,19 @@ export interface GivenAnswer {
 
 type ChoiceState = 'idle' | 'right' | 'wrong' | 'dimmed'
 
+/** glass tiles; the tile under the pointer turns white like the focus on the Apple TV */
 const CHOICE_STYLES: Record<ChoiceState, string> = {
-  idle: 'border-slate-200 bg-white hover:border-accent-400 hover:bg-accent-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-accent-500 dark:hover:bg-slate-800',
-  right:
-    'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950 dark:text-emerald-50',
-  wrong: 'border-red-500 bg-red-50 text-red-950 dark:border-red-400 dark:bg-red-950 dark:text-red-50',
-  dimmed: 'border-slate-200 bg-white opacity-55 dark:border-slate-700 dark:bg-slate-900',
+  idle: 'glass hover:border-white hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black',
+  right: 'border border-emerald-400/80 bg-emerald-500/20 text-white',
+  wrong: 'border border-red-400/80 bg-red-500/20 text-white',
+  dimmed: 'glass opacity-55',
 }
 
 const LETTER_STYLES: Record<ChoiceState, string> = {
-  idle: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
-  right: 'bg-emerald-600 text-white',
-  wrong: 'bg-red-600 text-white',
-  dimmed: 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400',
+  idle: 'bg-white/15 text-white group-hover:bg-black group-hover:text-white group-focus-visible:bg-black',
+  right: 'bg-emerald-500 text-white',
+  wrong: 'bg-red-500 text-white',
+  dimmed: 'bg-white/10 text-zinc-300',
 }
 
 interface McChoicesProps {
@@ -56,7 +56,7 @@ export function McChoices({ question: q, order, entry, onAnswer }: McChoicesProp
             onClick={() => onAnswer(answerIndex)}
             data-state={st}
             data-answer-index={answerIndex}
-            className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-lg leading-snug transition select-none active:scale-[0.99] disabled:cursor-default disabled:active:scale-100 ${CHOICE_STYLES[st]} ${
+            className={`group flex min-h-16 w-full items-center gap-3 rounded-[20px] px-4 py-3 text-left text-lg leading-snug font-medium transition duration-200 outline-none select-none active:scale-[0.98] disabled:cursor-default disabled:active:scale-100 md:px-5 ${CHOICE_STYLES[st]} ${
               st === 'wrong' ? 'animate-shake' : st === 'right' && entry?.correct ? 'animate-right-glow' : ''
             }`}
           >
@@ -97,14 +97,14 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
   }
 
   const frame = !answered
-    ? 'border-slate-300 bg-white focus-within:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
+    ? 'glass focus-within:border-white/70'
     : entry.correct
-      ? 'border-emerald-500 bg-emerald-50 dark:border-emerald-400 dark:bg-emerald-950'
-      : 'border-red-500 bg-red-50 dark:border-red-400 dark:bg-red-950'
+      ? 'border border-emerald-400/80 bg-emerald-500/20'
+      : 'border border-red-400/80 bg-red-500/20'
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
-      <label htmlFor="learn-input" className="text-sm font-medium text-slate-600 dark:text-slate-300">
+      <label htmlFor="learn-input" className="text-sm font-medium text-zinc-300">
         Deine Lösung
       </label>
       <div className="flex items-stretch gap-2">
@@ -119,7 +119,7 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
           ±
         </button>
         <div
-          className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl border-2 px-4 transition ${frame} ${
+          className={`flex min-h-14 flex-1 items-center gap-3 rounded-[20px] px-4 transition ${frame} ${
             !answered ? '' : entry.correct ? 'animate-right-glow' : 'animate-shake'
           }`}
         >
@@ -140,22 +140,22 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
             placeholder="z. B. 12,5"
             aria-invalid={error !== null}
             aria-describedby={error ? 'learn-error' : undefined}
-            className="w-full min-w-0 bg-transparent text-2xl font-semibold tabular-nums outline-none placeholder:text-slate-400"
+            className="w-full min-w-0 bg-transparent text-2xl font-semibold tabular-nums outline-none placeholder:text-zinc-400"
           />
           {q.unit && (
-            <span className="shrink-0 text-xl font-semibold text-slate-600 dark:text-slate-300">
+            <span className="shrink-0 text-xl font-semibold text-zinc-300">
               <MathText text={q.unit} />
             </span>
           )}
         </div>
       </div>
       {!answered && !error && numberInputEcho(input) && (
-        <p className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
+        <p className="text-sm text-zinc-300" aria-live="polite">
           Erkannt als <strong>{numberInputEcho(input)}</strong>
         </p>
       )}
       {error && (
-        <p id="learn-error" role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
+        <p id="learn-error" role="alert" className="text-sm font-medium text-red-400">
           {error}
         </p>
       )}
@@ -164,7 +164,7 @@ export function NumericEntry({ question: q, entry, onAnswer }: NumericEntryProps
           Prüfen
         </button>
       ) : (
-        <p className="text-slate-600 dark:text-slate-300">
+        <p className=" text-zinc-300">
           Deine Antwort: <strong>{formatNumber(entry.given)}</strong>
           {q.unit ? ' ' : ''}
           {q.unit && <MathText text={q.unit} />}

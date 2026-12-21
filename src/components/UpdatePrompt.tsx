@@ -50,19 +50,17 @@ export function UpdatePrompt() {
       <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div
           role="alert"
-          className="pointer-events-auto flex w-full max-w-md animate-pop flex-wrap items-center gap-3 rounded-2xl border border-accent-200 bg-white/95 px-4 py-3 shadow-xl backdrop-blur dark:border-accent-800 dark:bg-slate-900/95"
+          className="pointer-events-auto flex w-full max-w-md animate-pop flex-wrap items-center gap-3 rounded-2xl border px-4 py-3 shadow-xl backdrop-blur border-accent-800 bg-zinc-900/95"
         >
-          <Refresh size={22} className="shrink-0 text-accent-600 dark:text-accent-300" />
+          <Refresh size={22} className="shrink-0 text-accent-300" />
           <p className="min-w-0 flex-1 text-sm">
             <span className="block font-semibold">Neue Version verfügbar</span>
-            <span className="text-slate-500 dark:text-slate-400">
-              Laufende Runden gehen beim Aktualisieren verloren.
-            </span>
+            <span className=" text-zinc-400">Laufende Runden gehen beim Aktualisieren verloren.</span>
           </p>
           <div className="flex gap-2">
             <button
               type="button"
-              className="btn min-h-11 px-3 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="btn min-h-11 rounded-full px-3 text-sm text-zinc-300 hover:bg-white/10"
               onClick={() => setNeedRefresh(false)}
             >
               Später
@@ -85,7 +83,7 @@ export function UpdatePrompt() {
       <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <p
           role="status"
-          className="animate-pop rounded-full border border-emerald-200 bg-white/95 px-4 py-2 text-sm font-medium text-emerald-800 shadow-lg dark:border-emerald-800 dark:bg-slate-900/95 dark:text-emerald-200"
+          className="animate-pop rounded-full border px-4 py-2 text-sm font-medium shadow-lg border-emerald-800 bg-zinc-900/95 text-emerald-200"
         >
           Die App funktioniert jetzt auch offline.
         </p>

@@ -40,17 +40,15 @@ export function ConfirmDialog({
         onCancel()
       }}
       onClick={(e) => e.target === ref.current && onCancel()}
-      className={`m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl p-0 shadow-2xl backdrop:bg-black/60 ${
+      className={`m-auto w-[min(26rem,calc(100vw-2rem))] p-0 shadow-2xl backdrop:bg-black/60 ${
         show
-          ? 'border border-show-line/60 bg-show-navy text-white'
-          : 'bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100'
+          ? 'rounded-2xl border border-show-line/60 bg-show-navy text-white'
+          : 'rounded-[22px] border border-white/10 bg-zinc-900 text-white'
       }`}
     >
       <div className="p-6">
         <h2 className="text-lg font-bold">{title}</h2>
-        {children && (
-          <div className={`mt-2 ${show ? 'text-indigo-100' : 'text-slate-600 dark:text-slate-300'}`}>{children}</div>
-        )}
+        {children && <div className={`mt-2 ${show ? 'text-indigo-100' : 'text-zinc-300'}`}>{children}</div>}
         <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button
             type="button"
@@ -65,7 +63,7 @@ export function ConfirmDialog({
               show
                 ? 'btn bg-show-gold text-slate-950 hover:brightness-110'
                 : variant === 'danger'
-                  ? 'btn bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-400'
+                  ? 'btn rounded-full bg-red-500 px-6 text-white hover:bg-red-400'
                   : 'btn-primary'
             }
             onClick={onConfirm}

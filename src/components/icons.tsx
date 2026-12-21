@@ -149,6 +149,25 @@ export const Clock = (p: IconProps) => (
   </svg>
 )
 
+export const Home = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 11 12 4l8 7M6 9.5V20h12V9.5" />
+  </svg>
+)
+
+/** podium (Bestenliste) */
+export const Podium = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M3 20v-6h6v6M9 20V8h6v12M15 20v-9h6v9" />
+  </svg>
+)
+
+export const Play = (p: IconProps) => (
+  <svg {...base(p)} fill="currentColor" stroke="none">
+    <path d="M7 4.5v15a1 1 0 0 0 1.5.9l12.2-7.5a1 1 0 0 0 0-1.8L8.5 3.6A1 1 0 0 0 7 4.5Z" />
+  </svg>
+)
+
 export const Settings = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2Z" />

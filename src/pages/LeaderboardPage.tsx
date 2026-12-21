@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
-import { ChevronLeft, Refresh, Share, Trophy } from '../components/icons.tsx'
+import { AppNav } from '../components/AppNav.tsx'
+import { ChevronDown, Refresh, Share } from '../components/icons.tsx'
 import { useAppData } from '../data/useAppData.ts'
 import { pluralize } from '../lib/format.ts'
 import { isIosBrowser } from '../lib/install.ts'
@@ -26,8 +27,7 @@ type Board =
   | { state: 'error'; message: string }
   | { state: 'ready'; rows: LeaderboardRow[] }
 
-const inputClass =
-  'min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent-500 dark:border-slate-700 dark:bg-slate-900'
+const inputClass = 'min-h-12 w-full rounded-2xl glass px-4 text-lg outline-none focus:border-white/70'
 
 export function LeaderboardPage() {
   const sync = useSync()
@@ -56,43 +56,41 @@ export function LeaderboardPage() {
   const shown: Board = signedIn ? board : { state: 'join' }
 
   return (
-    <main className="safe-page mx-auto max-w-2xl">
-      <Link to="/" className="link-back">
-        <ChevronLeft size={18} /> Startseite
-      </Link>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-        <Trophy size={28} className="text-amber-500" /> Bestenliste
-      </h1>
-      <p className="mt-1 text-slate-500 dark:text-slate-400">
-        Lernt gemeinsam und spornt euch an – sichtbar sind nur Spitznamen und Punkte.
-      </p>
+    <>
+      <AppNav current="leaderboard" />
+      <main className="tab-page">
+        <div className="mx-auto max-w-2xl">
+          <h1 className="text-[34px] leading-tight font-extrabold tracking-tight md:text-4xl">Bestenliste</h1>
+          <p className="mt-1 text-zinc-400">
+            Lernt gemeinsam und spornt euch an – sichtbar sind nur Spitznamen und Punkte.
+          </p>
 
-      {!syncConfigured ? (
-        <p className="card mt-6 text-slate-600 dark:text-slate-300">
-          Die Bestenliste ist in dieser Version der App nicht verfügbar.
-        </p>
-      ) : !ready || shown.state === 'loading' ? (
-        <p className="card mt-6 text-slate-500" role="status">
-          Wird geladen …
-        </p>
-      ) : shown.state === 'join' ? (
-        <JoinForm signedIn={signedIn} onJoined={() => setReload((n) => n + 1)} />
-      ) : shown.state === 'error' ? (
-        <section className="card mt-6" role="alert">
-          <p className="font-semibold">Die Bestenliste konnte nicht geladen werden.</p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{shown.message}</p>
-          <button type="button" className="btn-secondary mt-4" onClick={() => setReload((n) => n + 1)}>
-            <Refresh size={18} /> Erneut versuchen
-          </button>
-        </section>
-      ) : (
-        <>
-          <Standings rows={shown.rows} onRefresh={() => setReload((n) => n + 1)} />
-          <MyMembership rows={shown.rows} onChanged={() => setReload((n) => n + 1)} />
-        </>
-      )}
-      <PrivacyNote />
-    </main>
+          {!syncConfigured ? (
+            <p className="card mt-6 text-zinc-300">Die Bestenliste ist in dieser Version der App nicht verfügbar.</p>
+          ) : !ready || shown.state === 'loading' ? (
+            <p className="card mt-6 text-zinc-500" role="status">
+              Wird geladen …
+            </p>
+          ) : shown.state === 'join' ? (
+            <JoinForm signedIn={signedIn} onJoined={() => setReload((n) => n + 1)} />
+          ) : shown.state === 'error' ? (
+            <section className="card mt-6" role="alert">
+              <p className="font-semibold">Die Bestenliste konnte nicht geladen werden.</p>
+              <p className="mt-1 text-sm text-zinc-300">{shown.message}</p>
+              <button type="button" className="btn-secondary mt-4" onClick={() => setReload((n) => n + 1)}>
+                <Refresh size={18} /> Erneut versuchen
+              </button>
+            </section>
+          ) : (
+            <>
+              <Standings rows={shown.rows} onRefresh={() => setReload((n) => n + 1)} />
+              <MyMembership rows={shown.rows} onChanged={() => setReload((n) => n + 1)} />
+            </>
+          )}
+          <PrivacyNote />
+        </div>
+      </main>
+    </>
   )
 }
 
@@ -137,7 +135,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
         <h2 id="join-title" className="text-lg font-bold">
           Mitmachen
         </h2>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-zinc-300">
           {signedIn
             ? 'Wähle einen Spitznamen und gib den Beitrittscode ein.'
             : 'Du brauchst kein Konto, keine E-Mail-Adresse und kein Passwort – nur einen Spitznamen und den Beitrittscode.'}
@@ -145,7 +143,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
       </div>
 
       {installFirst && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <div className="rounded-xl border p-4 text-sm border-amber-800 bg-amber-950 text-amber-100">
           <p className="font-semibold">Tipp: Erst die App installieren, dann mitmachen</p>
           <p className="mt-1">
             Safari und die App auf dem Home-Bildschirm speichern getrennt. Lege die App zuerst über{' '}
@@ -163,7 +161,7 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
 
       <form onSubmit={submit} className="space-y-3" noValidate>
         <div className="space-y-1">
-          <label htmlFor="nickname" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+          <label htmlFor="nickname" className="block text-sm font-medium text-zinc-300">
             Spitzname
           </label>
           <input
@@ -178,12 +176,10 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
             className={inputClass}
             placeholder="z. B. Statik-Profi"
           />
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            2–{NICKNAME_MAX} Zeichen. Bitte nicht dein voller Name.
-          </p>
+          <p className="text-xs text-zinc-400">2–{NICKNAME_MAX} Zeichen. Bitte nicht dein voller Name.</p>
         </div>
         <div className="space-y-1">
-          <label htmlFor="join-code" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+          <label htmlFor="join-code" className="block text-sm font-medium text-zinc-300">
             Beitrittscode
           </label>
           <input
@@ -205,21 +201,21 @@ function JoinForm({ signedIn, onJoined }: { signedIn: boolean; onJoined: () => v
       {error && (
         <p
           role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
+          className="rounded-2xl border border-red-500/30 bg-red-500/15 px-4 py-3 text-sm font-medium text-red-200"
         >
           {error}
         </p>
       )}
 
       {!signedIn && (
-        <div className="space-y-1 border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div className="space-y-1 border-t pt-4 text-sm border-zinc-800 text-zinc-400">
           <p>
-            <strong className="text-slate-700 dark:text-slate-200">Gut zu wissen:</strong> Dein Spielstand gilt nur in
-            dieser App auf diesem Gerät. Löschst du die App oder die Website-Daten, fängst du neu an.
+            <strong className=" text-zinc-200">Gut zu wissen:</strong> Dein Spielstand gilt nur in dieser App auf diesem
+            Gerät. Löschst du die App oder die Website-Daten, fängst du neu an.
           </p>
           <p>
             Du hast ein Konto mit E-Mail und Passwort?{' '}
-            <Link to="/sync" className="font-medium text-accent-700 underline dark:text-accent-300">
+            <Link to="/sync" className="font-medium underline text-accent-300">
               Dann melde dich zuerst an.
             </Link>
           </p>
@@ -238,10 +234,8 @@ const VIEWS: { id: LeaderboardView; label: string }[] = [
   { id: 'mastery', label: 'Gemeistert' },
 ]
 
-const MEDALS = ['🥇', '🥈', '🥉']
-
-/** A row of chips to pick one option, e.g. the subject. */
-function ChipGroup({
+/** One option from a list (e.g. the subject) as a glass capsule; opens the native picker of iPad and iPhone. */
+function ScopeSelect({
   label,
   options,
   selected,
@@ -253,23 +247,21 @@ function ChipGroup({
   onSelect: (id: string) => void
 }) {
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
-      {options.map((o) => (
-        <button
-          key={o.id}
-          type="button"
-          aria-pressed={selected === o.id}
-          onClick={() => onSelect(o.id)}
-          className={`chip ${
-            selected === o.id
-              ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-              : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
-          }`}
-        >
-          {o.name}
-        </button>
-      ))}
-    </div>
+    <label className="relative inline-flex">
+      <span className="sr-only">{label}</span>
+      <select
+        value={selected}
+        onChange={(e) => onSelect(e.target.value)}
+        className="min-h-11 cursor-pointer appearance-none rounded-full glass py-0 pr-10 pl-4 text-[15px] font-semibold text-white outline-none focus-visible:border-white/70"
+      >
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.name}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={16} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" />
+    </label>
   )
 }
 
@@ -342,38 +334,35 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
   }[view]
 
   return (
-    <section className="card mt-6 space-y-4" aria-label="Rangliste">
-      <div
-        role="tablist"
-        aria-label="Wertung"
-        className="flex rounded-xl bg-slate-100 p-1 sm:inline-flex dark:bg-slate-800"
-      >
-        {VIEWS.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            role="tab"
-            aria-selected={view === v.id}
-            onClick={() => setView(v.id)}
-            className={`min-h-11 flex-1 rounded-lg px-1 text-sm font-semibold transition sm:flex-none sm:px-4 ${
-              view === v.id
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
-            }`}
-          >
-            {v.label}
-          </button>
-        ))}
+    <section className="mt-6 space-y-4" aria-label="Rangliste">
+      <div className="flex flex-wrap items-center gap-3">
+        <div role="tablist" aria-label="Wertung" className="flex w-full gap-1 rounded-full glass p-1 sm:w-auto">
+          {VIEWS.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              role="tab"
+              aria-selected={view === v.id}
+              onClick={() => setView(v.id)}
+              className={`min-h-10 flex-1 rounded-full px-1 text-sm font-semibold transition sm:flex-none sm:px-5 ${
+                view === v.id ? 'bg-white text-black' : 'text-zinc-200 hover:bg-white/10'
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        {points && <ScopeSelect label="Bereich" options={scopes} selected={scope} onSelect={setScope} />}
+        {view === 'mastery' && (
+          <ScopeSelect label="Fach" options={subjects} selected={subjectId} onSelect={setSubjectId} />
+        )}
       </div>
 
-      {points && <ChipGroup label="Bereich" options={scopes} selected={scope} onSelect={setScope} />}
-      {view === 'mastery' && <ChipGroup label="Fach" options={subjects} selected={subjectId} onSelect={setSubjectId} />}
-
       <div className="flex items-start gap-2">
-        <p className="flex-1 text-sm text-slate-500 dark:text-slate-400">{explanation}</p>
+        <p className="flex-1 text-sm text-zinc-400">{explanation}</p>
         <button
           type="button"
-          className="-mt-2.5 grid size-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="-mt-2.5 grid size-11 shrink-0 place-items-center rounded-full text-zinc-300 hover:bg-white/10"
           onClick={onRefresh}
           aria-label="Aktualisieren"
           title="Aktualisieren"
@@ -383,43 +372,102 @@ function Standings({ rows, onRefresh }: { rows: LeaderboardRow[]; onRefresh: () 
       </div>
 
       {missing ? (
-        <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-          {missing}
-        </p>
+        <p className="rounded-[22px] bg-zinc-900 px-4 py-6 text-center text-zinc-400">{missing}</p>
       ) : entries.length === 0 || (entries.length === 1 && entries[0].isMe && entries[0].value === 0) ? (
-        <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-          {empty}
-        </p>
+        <p className="rounded-[22px] bg-zinc-900 px-4 py-6 text-center text-zinc-400">{empty}</p>
       ) : (
-        <ol className="space-y-1.5" data-testid="leaderboard-list">
-          {entries.map((e) => (
-            <Entry key={`${e.nickname}-${e.isMe}`} entry={e} value={format(e.value)} />
-          ))}
-        </ol>
+        <Ranking entries={entries} format={format} />
       )}
     </section>
   )
 }
 
-function Entry({ entry: e, value }: { entry: RankedEntry; value: string }) {
+/** avatar colours; white initials stay readable on all of them */
+const AVATAR_COLORS = ['#b8325f', '#0a6cd6', '#1d7f91', '#a35f00', '#8236b5', '#34703d', '#c2410c', '#4f46e5']
+const MEDAL_COLORS = ['#f5c542', '#d9d9de', '#e2a36b']
+
+function avatarColor(nickname: string): string {
+  let hash = 0
+  for (const char of nickname) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length]
+}
+
+/** The first three on a podium with big profile circles, everyone else in a list below. */
+function Ranking({ entries, format }: { entries: RankedEntry[]; format: (value: number) => string }) {
+  const podium = entries.slice(0, 3).filter((e) => e.value > 0 && e.rank <= 3)
+  const rest = entries.slice(podium.length)
   return (
-    <li
-      aria-current={e.isMe ? 'true' : undefined}
-      className={`flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ${
-        e.isMe
-          ? 'bg-accent-50 ring-2 ring-accent-500 dark:bg-accent-950 dark:ring-accent-400'
-          : 'bg-slate-50 dark:bg-slate-800/60'
-      }`}
-    >
-      <span className="w-8 shrink-0 text-center text-lg font-bold tabular-nums" aria-label={`Platz ${e.rank}`}>
-        {e.value > 0 && e.rank <= 3 ? MEDALS[e.rank - 1] : e.rank}
-      </span>
-      <span className="min-w-0 flex-1 truncate font-semibold">
-        {e.nickname}
-        {e.isMe && <span className="ml-2 text-sm font-medium text-accent-700 dark:text-accent-300">(du)</span>}
-      </span>
-      <span className="shrink-0 font-semibold tabular-nums">{value}</span>
-    </li>
+    <div data-testid="leaderboard-list">
+      {podium.length > 0 && (
+        <ol className="flex items-end justify-center gap-4 pt-4 pb-2 sm:gap-8" aria-label="Die ersten drei">
+          {podium.map((e, i) => {
+            const first = i === 0
+            return (
+              <li
+                key={`${e.nickname}-${e.isMe}`}
+                aria-current={e.isMe ? 'true' : undefined}
+                className={`flex w-24 flex-col items-center gap-1.5 text-center sm:w-28 ${
+                  i === 0 ? 'order-2' : i === 1 ? 'order-1' : 'order-3'
+                }`}
+              >
+                <span className={`relative ${first ? 'size-24' : 'size-[4.5rem]'}`}>
+                  <span
+                    className={`grid size-full place-items-center rounded-full font-bold ${first ? 'text-4xl' : 'text-[28px]'} ${
+                      e.isMe ? 'ring-[3px] ring-white' : 'ring-2 ring-white/25'
+                    } ${first ? 'shadow-[0_0_0_7px_rgb(245_197_66_/_0.2)]' : ''}`}
+                    style={{ background: avatarColor(e.nickname) }}
+                    aria-hidden="true"
+                  >
+                    {e.nickname.slice(0, 1).toUpperCase()}
+                  </span>
+                  <span
+                    className="absolute -right-1 -bottom-1 grid size-7 place-items-center rounded-full border-2 border-zinc-950 text-[13px] font-extrabold text-black"
+                    style={{ background: MEDAL_COLORS[e.rank - 1] }}
+                    aria-label={`Platz ${e.rank}`}
+                  >
+                    {e.rank}
+                  </span>
+                </span>
+                <span className="mt-1 w-full truncate font-semibold">{e.isMe ? `${e.nickname} (du)` : e.nickname}</span>
+                <span className="-mt-1 text-sm font-semibold text-zinc-300 tabular-nums">{format(e.value)}</span>
+              </li>
+            )
+          })}
+        </ol>
+      )}
+      {rest.length > 0 && (
+        <ol className="mt-3 space-y-2" aria-label={podium.length > 0 ? 'Weitere Plätze' : 'Plätze'}>
+          {rest.map((e) => (
+            <li
+              key={`${e.nickname}-${e.isMe}`}
+              aria-current={e.isMe ? 'true' : undefined}
+              className={`flex min-h-14 items-center gap-3 rounded-[20px] px-3 py-2 ${
+                e.isMe ? 'border border-accent-400/60 bg-accent-500/20' : 'border border-white/10 bg-white/[0.06]'
+              }`}
+            >
+              <span
+                className="w-7 shrink-0 text-center font-bold text-zinc-400 tabular-nums"
+                aria-label={`Platz ${e.rank}`}
+              >
+                {e.rank}
+              </span>
+              <span
+                className="grid size-9 shrink-0 place-items-center rounded-full text-[15px] font-bold"
+                style={{ background: avatarColor(e.nickname) }}
+                aria-hidden="true"
+              >
+                {e.nickname.slice(0, 1).toUpperCase()}
+              </span>
+              <span className="min-w-0 flex-1 truncate font-semibold">
+                {e.nickname}
+                {e.isMe && <span className="ml-2 text-sm font-medium text-accent-200">(du)</span>}
+              </span>
+              <span className="shrink-0 font-semibold tabular-nums">{format(e.value)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
   )
 }
 
@@ -536,13 +584,13 @@ function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: 
       {error && (
         <p
           role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
+          className="rounded-2xl border border-red-500/30 bg-red-500/15 px-4 py-3 text-sm font-medium text-red-200"
         >
           {error}
         </p>
       )}
 
-      <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+      <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
         <button type="button" className="btn-secondary min-h-11 px-4 text-sm" onClick={() => void invite()}>
           <Share size={18} /> {shared ? 'Link kopiert' : 'Freunde einladen'}
         </button>
@@ -551,13 +599,13 @@ function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: 
         </button>
         <button
           type="button"
-          className="btn min-h-11 border border-red-300 px-4 text-sm text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950"
+          className="btn min-h-11 rounded-full border border-red-500/40 bg-red-500/10 px-4 text-sm text-red-300 hover:bg-red-500/20"
           onClick={() => setConfirm('delete')}
         >
           Konto löschen
         </button>
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-zinc-400">
         Zum Einladen brauchen deine Freunde zusätzlich den Beitrittscode – den gibst du ihnen selbst.
       </p>
 
@@ -592,10 +640,8 @@ function MyMembership({ rows, onChanged }: { rows: LeaderboardRow[]; onChanged: 
 
 function PrivacyNote() {
   return (
-    <details className="mt-6 px-1 text-sm text-slate-500 dark:text-slate-400">
-      <summary className="min-h-11 cursor-pointer py-2 font-medium text-slate-600 dark:text-slate-300">
-        Datenschutz
-      </summary>
+    <details className="mt-6 px-1 text-sm text-zinc-400">
+      <summary className="min-h-11 cursor-pointer py-2 font-medium text-zinc-300">Datenschutz</summary>
       <div className="space-y-2 pb-2">
         <p>
           Für die Bestenliste speichert die App deinen Spitznamen und deinen Lernstand (Spielergebnisse und

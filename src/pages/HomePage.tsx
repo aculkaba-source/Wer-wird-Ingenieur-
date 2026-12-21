@@ -1,23 +1,26 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
-import { Alert, ChevronRight, ClipboardCheck, Flame, Logo, Medal, Settings, Trophy } from '../components/icons.tsx'
-import { useAppData } from '../data/useAppData.ts'
+import { AppNav } from '../components/AppNav.tsx'
+import { CountUp } from '../components/CountUp.tsx'
+import { Alert, ChevronRight, ClipboardCheck, Logo, Play, Trophy } from '../components/icons.tsx'
+import { InstallHint } from '../components/InstallHint.tsx'
+import { ProgressBar } from '../components/Progress.tsx'
+import { MillionaireArt, SubjectArt } from '../components/SubjectArt.tsx'
+import { SyncBadge } from '../components/SyncBadge.tsx'
 import type { SubjectData } from '../data/loader.ts'
+import { useAppData } from '../data/useAppData.ts'
 import { useMotivation, type Motivation } from '../data/useMotivation.ts'
 import { useLeitnerStates, useToday } from '../data/useProgress.ts'
 import { useSettings } from '../data/useSettings.ts'
-import { CountUp } from '../components/CountUp.tsx'
-import { InstallHint } from '../components/InstallHint.tsx'
-import { ProgressBar } from '../components/Progress.tsx'
-import { SyncBadge } from '../components/SyncBadge.tsx'
 import type { GameResult } from '../db/db.ts'
 import { getBestScore, getRecentResults } from '../db/repo.ts'
 import { formatGrade } from '../lib/exam.ts'
 import { formatDateTime, pluralize } from '../lib/format.ts'
-import { ALL_SUBJECTS_ID, ALL_SUBJECTS_NAME } from '../lib/millionaire.ts'
 import { summarizeProgress, type LeitnerState } from '../lib/leitner.ts'
+import { ALL_SUBJECTS_ID, ALL_SUBJECTS_NAME } from '../lib/millionaire.ts'
 import { examCountdown, examDateOf, formatGoal, STREAK_MIN_ANSWERS } from '../lib/motivation.ts'
 import { formatEuro } from '../lib/numbers.ts'
+import { subjectColor } from '../lib/subjectTheme.ts'
 import { syncConfigured } from '../sync/client.ts'
 
 const MODE_NAMES: Record<string, string> = {
@@ -52,229 +55,148 @@ export function HomePage() {
   const playable = data.subjects.filter((s) => s.questions.length > 0).length
 
   return (
-    <main className="safe-page mx-auto max-w-4xl">
-      <header className="flex flex-wrap items-center justify-between gap-3 py-2">
-        <div className="flex items-center gap-3">
-          <Logo size={44} />
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Wer wird Ingenieur?</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Spielerisch lernen fürs Maschinenbaustudium</p>
-          </div>
+    <>
+      <AppNav current="home" />
+      <main className="pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        {playable >= 2 ? <MillionaireHero subjects={playable} /> : <PlainHeader />}
+
+        <div className="page-x">
+          <InstallHint />
         </div>
-        <div className="flex items-center gap-2">
-          <SyncBadge />
-          <Link
-            to="/einstellungen"
-            className="grid size-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-            aria-label="Einstellungen"
-            title="Einstellungen"
-          >
-            <Settings size={20} />
-          </Link>
-        </div>
-      </header>
 
-      <InstallHint />
-
-      {motivation && <Dashboard motivation={motivation} />}
-
-      {playable >= 2 && <MixedMillionaireCard subjects={playable} />}
-
-      <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold">Deine Fächer</h2>
-        <ul className="grid gap-3 md:grid-cols-2">
-          {data.subjects.map((s) => (
-            <li key={s.subject.id}>
-              <SubjectCard
-                data={s}
-                states={states}
-                today={today}
-                examDate={examDateOf(s.subject, settings?.examDates ?? {})}
-              />
-            </li>
-          ))}
-        </ul>
-        {data.subjects.length === 0 && (
-          <p className="card text-slate-600 dark:text-slate-300">
-            Noch keine Fächer. Trage sie in <code>public/data/subjects.json</code> ein.
-          </p>
-        )}
-      </section>
-
-      {recent.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-3 text-lg font-bold">Letzte Runden</h2>
-          <ul className="card divide-y divide-slate-100 p-0 dark:divide-slate-800">
-            {recent.map((r) => (
-              <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3">
-                <div className="min-w-0">
-                  <p className="truncate font-medium">
-                    {subjectName(r.subjectId)} · {MODE_NAMES[r.mode] ?? r.mode}
-                  </p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
-                    {formatDateTime(r.createdAt)}
-                    {roundNote(r) && ` · ${roundNote(r)}`}
-                  </p>
-                </div>
-                <span className="font-semibold tabular-nums">
-                  {r.mode === 'millionaire' ? '' : '+'}
-                  {formatEuro(r.score)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <footer className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link to="/einstellungen" className="btn-secondary">
-          <Settings size={18} />
-          Einstellungen
-        </Link>
-        <Link to="/fragen-check" className="btn-secondary">
-          <ClipboardCheck size={18} />
-          Fragen-Check
-          {errorCount > 0 && (
-            <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">{errorCount}</span>
-          )}
-        </Link>
-      </footer>
-    </main>
-  )
-}
-
-function Dashboard({ motivation: m }: { motivation: Motivation }) {
-  const goalProgress = m.konto / m.goal
-  const latest = m.badges
-    .filter((b) => b.earned)
-    .sort((a, b) => (b.earnedAt ?? '').localeCompare(a.earnedAt ?? ''))
-    .slice(0, 5)
-  return (
-    <div className="mt-4 grid gap-3 md:grid-cols-2">
-      <section className="card md:col-span-2" aria-label="Konto">
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <div>
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Dein Konto</p>
-            <p className="text-3xl font-bold tabular-nums sm:text-4xl" data-testid="konto">
-              <CountUp value={m.konto} memoryKey="konto" format={formatEuro} />
+        <section id="faecher" aria-labelledby="subjects-title" className="mt-4 scroll-mt-24">
+          <h2 id="subjects-title" className="page-x text-[22px] font-bold tracking-tight md:text-2xl">
+            Deine Fächer
+          </h2>
+          {data.subjects.length > 0 ? (
+            <ul className="shelf">
+              {data.subjects.map((s) => (
+                <li key={s.subject.id} className="snap-start">
+                  <SubjectTile
+                    data={s}
+                    states={states}
+                    today={today}
+                    examDate={examDateOf(s.subject, settings?.examDates ?? {})}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="page-x mt-3 text-zinc-300">
+              Noch keine Fächer. Trage sie in <code>public/data/subjects.json</code> ein.
             </p>
-          </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {pluralize(m.roundsPlayed, 'Runde', 'Runden')} gespielt
-          </p>
-        </div>
-        <div className="mt-4">
-          <div className="mb-1.5 flex flex-wrap justify-between gap-x-3 text-sm">
-            <span className="font-semibold">
-              {m.goal === 1_000_000 ? 'Weg zur Million' : `Nächstes Ziel: ${formatGoal(m.goal)}`}
-            </span>
-            <span className="text-slate-500 tabular-nums dark:text-slate-400">noch {formatEuro(m.goal - m.konto)}</span>
-          </div>
-          <ProgressBar value={goalProgress} label={`Fortschritt zum Ziel ${formatEuro(m.goal)}`} className="h-3" />
-        </div>
-      </section>
-
-      <section className="card flex items-center gap-4" aria-label="Streak">
-        <span
-          className={`grid size-14 shrink-0 place-items-center rounded-2xl ${
-            m.streak.current > 0
-              ? 'bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-300'
-              : 'bg-slate-100 text-slate-400 dark:bg-slate-800'
-          }`}
-        >
-          <Flame size={30} />
-        </span>
-        <div className="min-w-0">
-          <p className="text-2xl font-bold tabular-nums" data-testid="streak">
-            {pluralize(m.streak.current, 'Tag', 'Tage')}
-          </p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            {m.streak.todayDone
-              ? 'Heute geschafft – weiter so!'
-              : `Heute ${m.streak.today} von ${STREAK_MIN_ANSWERS} Fragen${m.streak.current > 0 ? ', damit die Serie hält' : ''}`}
-          </p>
-          {!m.streak.todayDone && (
-            <ProgressBar value={m.streak.today / STREAK_MIN_ANSWERS} label="Fragen heute" className="mt-2 max-w-48" />
           )}
-        </div>
-      </section>
+        </section>
 
-      <Link
-        to="/abzeichen"
-        className="card flex items-center gap-4 transition hover:border-accent-300 hover:shadow-md dark:hover:border-accent-700"
-        aria-label={`Abzeichen: ${m.earnedCount} von ${m.badges.length} erreicht`}
-      >
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-300">
-          <Medal size={30} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-2xl font-bold tabular-nums">
-            {m.earnedCount} <span className="text-base font-medium text-slate-500">von {m.badges.length}</span>
-          </p>
-          <p className="truncate text-sm text-slate-600 dark:text-slate-300">
-            {latest.length > 0 ? (
-              <span aria-hidden="true" className="text-lg">
-                {latest.map((b) => b.icon).join(' ')}
-              </span>
-            ) : (
-              'Abzeichen – spiel deine erste Runde'
+        {motivation && <Standing motivation={motivation} />}
+
+        {recent.length > 0 && (
+          <section aria-labelledby="recent-title" className="page-x mt-10">
+            <h2 id="recent-title" className="mb-3 text-[22px] font-bold tracking-tight md:text-2xl">
+              Letzte Runden
+            </h2>
+            <ul className="card divide-y divide-zinc-800 p-0">
+              {recent.map((r) => (
+                <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3.5">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold">
+                      {subjectName(r.subjectId)} · {MODE_NAMES[r.mode] ?? r.mode}
+                    </p>
+                    <p className="text-sm text-zinc-400">
+                      {formatDateTime(r.createdAt)}
+                      {roundNote(r) && ` · ${roundNote(r)}`}
+                    </p>
+                  </div>
+                  <span className="font-semibold tabular-nums">
+                    {r.mode === 'millionaire' ? '' : '+'}
+                    {formatEuro(r.score)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <footer className="page-x mt-10 flex flex-wrap justify-center gap-3">
+          <Link to="/fragen-check" className="btn-secondary">
+            <ClipboardCheck size={18} />
+            Fragen-Check
+            {errorCount > 0 && (
+              <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">{errorCount}</span>
             )}
-          </p>
-        </div>
-        <ChevronRight className="shrink-0 text-slate-400" />
-      </Link>
-
-      {syncConfigured && (
-        <Link
-          to="/bestenliste"
-          className="card flex items-center gap-4 py-4 transition hover:border-accent-300 hover:shadow-md md:col-span-2 dark:hover:border-accent-700"
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300">
-            <Trophy size={24} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold">Bestenliste</span>
-            <span className="block text-sm text-slate-600 dark:text-slate-300">
-              Wochenliga mit Freunden – wer sammelt diese Woche die meisten Punkte?
-            </span>
-          </span>
-          <ChevronRight className="shrink-0 text-slate-400" />
-        </Link>
-      )}
-    </div>
+          </Link>
+        </footer>
+      </main>
+    </>
   )
 }
 
-/** Millionär with questions from all subjects (the subjects keep their own Millionär too). */
-function MixedMillionaireCard({ subjects }: { subjects: number }) {
+/** The big stage at the top: the Millionär with questions from all subjects (each subject keeps its own too). */
+function MillionaireHero({ subjects }: { subjects: number }) {
   const best = useLiveQuery(() => getBestScore(ALL_SUBJECTS_ID, 'millionaire'), [], null)
   return (
-    <section className="mt-8" aria-label="Millionär mit allen Fächern">
-      <Link
-        to="/millionaer"
-        className="group block overflow-hidden rounded-2xl p-5 text-white shadow-md transition show-bg active:scale-[0.99]"
-      >
-        <span className="flex items-center gap-2 text-xl font-bold">
-          <Trophy size={22} className="text-show-gold" /> Millionär – alle Fächer
-        </span>
-        <span className="mt-1 block text-indigo-100">
-          15 Fragen quer durch alle {subjects} Fächer, gleichmäßig gemischt – mit steigender Schwierigkeit, drei Jokern
-          und zwei Sicherheitsstufen.
-        </span>
-        {best !== null && (
-          <span className="mt-2 block text-sm text-indigo-200">
-            Bester Gewinn mit allen Fächern: {formatEuro(best)}
-          </span>
-        )}
-        <span className="mt-4 inline-flex min-h-12 items-center rounded-full bg-show-gold px-6 font-bold text-slate-950 transition group-hover:brightness-110">
-          Spiel starten
-        </span>
-      </Link>
+    <section
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden"
+      style={{ background: subjectColor(ALL_SUBJECTS_ID) }}
+    >
+      <MillionaireArt className="pointer-events-none absolute top-[calc(env(safe-area-inset-top)+3.5rem)] left-1/2 w-[min(92%,26rem)] -translate-x-1/2 md:top-6 md:right-0 md:left-auto md:w-[56%] md:max-w-[40rem] md:translate-x-0" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-linear-to-r from-[#0b1233] from-30% to-transparent to-65% md:block"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-b from-transparent to-zinc-950 to-75% md:h-32 md:to-100%"
+      />
+      <div className="absolute top-[max(1rem,env(safe-area-inset-top))] right-[var(--page-pad)] md:hidden">
+        <SyncBadge compact />
+      </div>
+
+      <div className="page-x relative pt-[calc(env(safe-area-inset-top)+15.5rem)] pb-8 md:pt-[calc(env(safe-area-inset-top)+10rem)] md:pb-14">
+        <div className="flex max-w-xl flex-col gap-2.5 md:gap-3">
+          <p className="text-[13px] font-bold tracking-[0.12em] text-gold md:text-sm">MILLIONÄR</p>
+          <h1 id="hero-title" className="text-[40px] leading-none font-extrabold tracking-tight md:text-[52px]">
+            Alle Fächer
+          </h1>
+          <p className="text-[15px] leading-relaxed text-zinc-300 md:text-lg">
+            15 Fragen quer durch alle {subjects} Fächer – mit drei Jokern und zwei Sicherheitsstufen.
+            {best !== null && ` Dein Rekord: ${formatEuro(best)}`}
+          </p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <Link to="/millionaer" className="btn-primary">
+              <Play size={16} /> Spiel starten
+            </Link>
+            <a href="#faecher" className="btn-secondary hidden sm:inline-flex">
+              Nur ein Fach
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
 
-function SubjectCard({
+/** Header while fewer than two subjects have questions (no mixed Millionär yet). */
+function PlainHeader() {
+  return (
+    <header className="page-x flex items-center justify-between gap-3 pt-[max(1.25rem,env(safe-area-inset-top))] pb-2 md:pt-[calc(env(safe-area-inset-top)+5.75rem)]">
+      <div className="flex items-center gap-3">
+        <Logo size={44} />
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Wer wird Ingenieur?</h1>
+          <p className="text-sm text-zinc-400">Spielerisch lernen fürs Maschinenbaustudium</p>
+        </div>
+      </div>
+      <div className="md:hidden">
+        <SyncBadge compact />
+      </div>
+    </header>
+  )
+}
+
+/** A subject as a picture tile, like a film on the Apple TV: drawing, due questions and progress. */
+function SubjectTile({
   data: s,
   states,
   today,
@@ -288,88 +210,134 @@ function SubjectCard({
   const countdown = examCountdown(examDate, today)
   const errors = s.issues.filter((i) => i.severity === 'error').length
   const count = s.questions.length
-  const progress = states
-    ? summarizeProgress(
-        s.questions.map((q) => q.id),
-        states,
-        today,
-      )
-    : null
+  const progress =
+    states && count > 0
+      ? summarizeProgress(
+          s.questions.map((q) => q.id),
+          states,
+          today,
+        )
+      : null
+  const exam = countdown ? countdown.text : s.subject.examThisTerm ? 'Prüfung dieses Semester' : 'Prüfung später'
   return (
-    <Link
-      to={`/fach/${s.subject.id}`}
-      className="card flex min-h-24 items-center gap-4 transition hover:border-accent-300 hover:shadow-md active:scale-[0.99] dark:hover:border-accent-700"
-    >
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-lg font-semibold">{s.subject.name}</h3>
-          {countdown ? (
-            <CountdownTag text={countdown.text} days={countdown.days} />
-          ) : (
-            <ExamTag examThisTerm={s.subject.examThisTerm} />
-          )}
-        </div>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          {count > 0
-            ? `${pluralize(count, 'Frage', 'Fragen')} · ${pluralize(s.chapters.length, 'Kapitel', 'Kapitel')}`
-            : 'Noch keine Fragen'}
-        </p>
-        {progress && count > 0 && (
-          <div className="mt-3">
-            <ProgressBar value={progress.weighted} label={`Fortschritt ${s.subject.name}`} />
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-              <span className="text-slate-600 dark:text-slate-300">
-                {progress.mastered} von {count} gemeistert
-              </span>
-              <DueBadge due={progress.due} />
-            </div>
-          </div>
+    <Link to={`/fach/${s.subject.id}`} className="group flex w-60 flex-col gap-2.5 outline-none md:w-68">
+      <span
+        className={`relative block aspect-video overflow-hidden rounded-[18px] transition duration-300 group-hover:scale-[1.04] group-hover:shadow-2xl group-hover:shadow-black/60 group-focus-visible:scale-[1.04] group-focus-visible:ring-4 group-focus-visible:ring-white group-active:scale-[0.98] md:rounded-[22px] ${
+          count === 0 ? 'opacity-60' : ''
+        }`}
+        style={{ background: subjectColor(s.subject.id) }}
+      >
+        <SubjectArt subjectId={s.subject.id} className="absolute inset-0 size-full p-3 pb-5" />
+        {progress && progress.due > 0 && (
+          <span className="absolute top-2.5 right-2.5 rounded-full bg-black/40 px-2.5 py-1 text-xs font-semibold backdrop-blur-md md:text-[13px]">
+            {progress.due} fällig
+          </span>
         )}
+        {progress && (
+          <span className="absolute inset-x-3 bottom-3">
+            <ProgressBar value={progress.weighted} label={`Fortschritt ${s.subject.name}`} tone="light" />
+          </span>
+        )}
+      </span>
+      <span className="flex flex-col px-1">
+        <span className="text-base font-semibold md:text-[17px]">{s.subject.name}</span>
+        <span className="text-[13px] text-zinc-400 md:text-sm">
+          {progress ? `${progress.mastered} von ${count} gemeistert` : 'Noch keine Fragen'}
+        </span>
+        <span
+          className={`text-[13px] md:text-sm ${countdown && countdown.days <= 7 ? 'font-semibold text-red-300' : 'text-zinc-400'}`}
+          data-testid={countdown ? 'countdown' : undefined}
+        >
+          {exam}
+        </span>
         {errors > 0 && (
-          <p className="mt-1 flex items-center gap-1 text-sm font-medium text-red-600 dark:text-red-400">
-            <Alert size={16} /> {pluralize(errors, 'Fehler', 'Fehler')} in der Fragendatei
-          </p>
+          <span className="mt-0.5 flex items-center gap-1 text-[13px] font-medium text-red-300">
+            <Alert size={14} /> {pluralize(errors, 'Fehler', 'Fehler')} in der Fragendatei
+          </span>
         )}
-      </div>
-      <ChevronRight className="shrink-0 text-slate-400" />
+      </span>
     </Link>
   )
 }
 
-export function DueBadge({ due }: { due: number }) {
-  return due > 0 ? (
-    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">
-      {due} heute fällig
-    </span>
-  ) : (
-    <span className="text-xs text-slate-500 dark:text-slate-400">nichts fällig</span>
-  )
-}
-
-/** "Prüfung in 12 Tagen" – red in the last week */
-export function CountdownTag({ text, days }: { text: string; days: number }) {
+/** Account, streak, badges and leaderboard at a glance. */
+function Standing({ motivation: m }: { motivation: Motivation }) {
+  const latest = m.badges
+    .filter((b) => b.earned)
+    .sort((a, b) => (b.earnedAt ?? '').localeCompare(a.earnedAt ?? ''))
+    .slice(0, 5)
   return (
-    <span
-      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-        days <= 7
-          ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200'
-          : 'bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-200'
-      }`}
-      data-testid="countdown"
-    >
-      {text}
-    </span>
-  )
-}
+    <section aria-labelledby="standing-title" className="page-x mt-8">
+      <h2 id="standing-title" className="mb-3 text-[22px] font-bold tracking-tight md:mb-4 md:text-2xl">
+        Dein Stand
+      </h2>
+      <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+        <section className="card col-span-2 flex flex-col gap-1 lg:col-span-1" aria-label="Konto">
+          <p className="text-sm font-semibold text-accent-300">Konto</p>
+          <p className="text-[28px] leading-tight font-bold tracking-tight tabular-nums" data-testid="konto">
+            <CountUp value={m.konto} memoryKey="konto" format={formatEuro} />
+          </p>
+          <ProgressBar value={m.konto / m.goal} label={`Fortschritt zum Ziel ${formatEuro(m.goal)}`} className="mt-2" />
+          <p className="mt-1 text-sm text-zinc-400">
+            {m.goal === 1_000_000 ? 'Weg zur Million' : `Ziel ${formatGoal(m.goal)}`}: noch{' '}
+            {formatEuro(m.goal - m.konto)}
+          </p>
+        </section>
 
-export function ExamTag({ examThisTerm }: { examThisTerm: boolean }) {
-  return examThisTerm ? (
-    <span className="rounded-full bg-accent-50 px-2.5 py-0.5 text-xs font-medium text-accent-700 dark:bg-accent-950 dark:text-accent-200">
-      Prüfung dieses Semester
-    </span>
-  ) : (
-    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-      Prüfung später
-    </span>
+        <section className="card flex flex-col gap-1" aria-label="Streak">
+          <p className="text-sm font-semibold text-orange-300">Streak</p>
+          <p className="text-[28px] leading-tight font-bold tracking-tight tabular-nums" data-testid="streak">
+            {pluralize(m.streak.current, 'Tag', 'Tage')}
+          </p>
+          {m.streak.todayDone ? (
+            <p className="mt-1 text-sm text-zinc-400">Heute geschafft – weiter so!</p>
+          ) : (
+            <>
+              <ProgressBar value={m.streak.today / STREAK_MIN_ANSWERS} label="Fragen heute" className="mt-2" />
+              <p className="mt-1 text-sm text-zinc-400">
+                Heute {m.streak.today} von {STREAK_MIN_ANSWERS} Fragen
+              </p>
+            </>
+          )}
+        </section>
+
+        <Link
+          to="/abzeichen"
+          className="card flex flex-col gap-1 transition hover:bg-zinc-800"
+          aria-label={`Abzeichen: ${m.earnedCount} von ${m.badges.length} erreicht`}
+        >
+          <p className="flex items-center justify-between text-sm font-semibold text-violet-300">
+            Abzeichen <ChevronRight size={18} className="text-zinc-500" />
+          </p>
+          <p className="text-[28px] leading-tight font-bold tracking-tight tabular-nums">
+            {m.earnedCount} <span className="text-base font-medium text-zinc-400">von {m.badges.length}</span>
+          </p>
+          <p className="mt-1 line-clamp-2 text-sm text-zinc-400">
+            {latest.length > 0 ? (
+              <span aria-hidden="true" className="text-lg">
+                {latest.map((b) => b.icon).join(' ')}
+              </span>
+            ) : (
+              'Spiel deine erste Runde'
+            )}
+          </p>
+        </Link>
+
+        {syncConfigured && (
+          <Link
+            to="/bestenliste"
+            className="card col-span-2 flex flex-col gap-1 transition hover:bg-zinc-800 lg:col-span-1"
+          >
+            <p className="flex items-center justify-between text-sm font-semibold text-gold">
+              Bestenliste <ChevronRight size={18} className="text-zinc-500" />
+            </p>
+            <p className="flex items-center gap-2 text-[22px] leading-tight font-bold tracking-tight">
+              <Trophy size={22} className="text-gold" /> Wochenliga
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">Wer sammelt diese Woche die meisten Punkte?</p>
+          </Link>
+        )}
+      </div>
+    </section>
   )
 }

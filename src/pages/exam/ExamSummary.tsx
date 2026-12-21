@@ -40,41 +40,41 @@ export function ExamSummary({ subject, state, gradeScale, saved, saveError, onRe
   return (
     <main className="safe-page mx-auto max-w-3xl">
       <section className="card animate-pop text-center">
-        <Exam size={40} className="mx-auto text-accent-600 dark:text-accent-400" />
+        <Exam size={40} className="mx-auto text-accent-400" />
         <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">
           {state.finished?.timedOut ? 'Die Zeit ist abgelaufen' : 'Prüfung abgegeben'}
         </h1>
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-zinc-300">
           {subject.name} · {pluralize(score.total, 'Frage', 'Fragen')}
         </p>
 
         <div className="mt-6 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-slate-50 px-3 py-4 dark:bg-slate-800/60">
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Note</p>
+          <div className="rounded-2xl px-3 py-4 bg-zinc-800/60">
+            <p className="text-sm font-medium text-zinc-400">Note</p>
             <p
               className={`text-4xl font-extrabold tabular-nums sm:text-5xl ${
-                passed ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'
+                passed ? ' text-emerald-300' : ' text-red-300'
               }`}
               data-testid="exam-grade"
             >
               {formatGrade(score.grade)}
             </p>
           </div>
-          <div className="rounded-2xl bg-slate-50 px-3 py-4 dark:bg-slate-800/60">
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Ergebnis</p>
+          <div className="rounded-2xl px-3 py-4 bg-zinc-800/60">
+            <p className="text-sm font-medium text-zinc-400">Ergebnis</p>
             <p className="text-4xl font-extrabold tabular-nums sm:text-5xl">{Math.round(score.percent)} %</p>
           </div>
         </div>
 
-        <p className="mt-4 text-slate-700 dark:text-slate-200">
+        <p className="mt-4 text-zinc-200">
           {score.correct} von {score.total} richtig
           {unanswered > 0 && ` · ${pluralize(unanswered, 'Frage', 'Fragen')} nicht beantwortet`}
         </p>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-zinc-400">
           Bearbeitungszeit {formatClock(durationMs)} von {formatClock(state.deadline - state.startedAt)} Minuten
         </p>
-        {perfect && <p className="mt-3 text-lg font-bold text-emerald-700 dark:text-emerald-300">Fehlerfrei! 🎓</p>}
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
+        {perfect && <p className="mt-3 text-lg font-bold text-emerald-300">Fehlerfrei! 🎓</p>}
+        <p className="mt-3 text-sm text-zinc-300" aria-live="polite">
           {saveError
             ? 'Das Ergebnis konnte nicht gespeichert werden.'
             : saved
@@ -82,7 +82,7 @@ export function ExamSummary({ subject, state, gradeScale, saved, saveError, onRe
               : 'Wird gespeichert …'}
         </p>
         {saved && saved.changes.length > 0 && (
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Karteikasten:{' '}
             {[
               up > 0 && `${pluralize(up, 'Frage', 'Fragen')} ein Fach weiter`,
@@ -100,7 +100,7 @@ export function ExamSummary({ subject, state, gradeScale, saved, saveError, onRe
           <h2 className="mb-3 text-lg font-bold">Falsch oder nicht beantwortet</h2>
           {missed.map(({ item, entry, n }) => (
             <article key={item.question.id} className="card mb-3">
-              <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mb-2 text-sm text-zinc-400">
                 Frage {n} · {item.question.chapter}
               </p>
               <QuestionReview
@@ -135,7 +135,7 @@ export function ExamSummary({ subject, state, gradeScale, saved, saveError, onRe
           Zur Fachübersicht
         </Link>
         <Link to="/" className="btn-secondary">
-          Startseite
+          Übersicht
         </Link>
       </div>
     </main>

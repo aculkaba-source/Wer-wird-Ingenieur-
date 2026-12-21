@@ -219,7 +219,8 @@ Freunde (z. B. aus dem Semester) lernen mit derselben App und spornen sich gegen
 
 ## 9. Design: modern und clean
 
-- Ruhige Oberfläche mit Karten, viel Weißraum und einer Akzentfarbe. Hell- und Dunkelmodus folgen der Systemeinstellung.
+- Ruhige Oberfläche mit Karten, viel Weißraum und einer Akzentfarbe.
+- Entscheidung von Luca, Dezember 2026: Die Oberfläche ist an den Stil des Apple TV angelehnt (Variante B des Design-Entwurfs) und **immer dunkel**, unabhängig von der Systemeinstellung; einen hellen Modus gibt es nicht. Große Titelbilder, Reihen aus Kacheln zum Wischen und eine Leiste aus Glas mit Übersicht, Bestenliste, Abzeichen und Einstellungen (iPad und PC oben, iPhone unten). Jedes Fach hat eine eigene Farbe und eine eigene Strichzeichnung; ein neues Fach bekommt automatisch eine Ersatzfarbe und eine allgemeine Zeichnung, damit Abschnitt 4 (keine Codeänderung) gilt. Apple ist nur Vorbild: keine Apple-Logos, -Icons oder -Grafiken. Der Millionär-Modus behält seine Show-Optik unverändert.
 - Die **Show-Optik nur im Millionär-Modus:** dunkler Hintergrund, Antwortfelder in Rautenform, Gewinnleiter (iPad quer: rechts daneben; Hochformat und iPhone: einklappbar), dezente Animationen.
 - Touch-optimiert: große Antwortflächen (mindestens 48 px hoch), iPad im Hoch- und Querformat als Hauptziel, Safe Areas beachten.
 - Name und Optik sind nur an die TV-Sendung angelehnt: keine Original-Logos, -Grafiken, -Musik oder -Sounds verwenden. Eigene, dezente Sounds sind optional und standardmäßig aus.
